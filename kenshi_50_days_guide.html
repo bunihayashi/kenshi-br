@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kenshi — Guia dos 50 Dias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --color-bg: #ffffff;
+    --color-bg2: #f5f4f0;
+    --color-bg3: #eeede8;
+    --color-text: #1a1a18;
+    --color-text2: #5a5a56;
+    --color-text3: #9a9a94;
+    --color-border: rgba(0,0,0,0.12);
+    --color-border2: rgba(0,0,0,0.22);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --c-gold: #BA7517; --c-gold-bg: #FAEEDA; --c-gold-light: #FAC775;
+    --c-green-bg: #EAF3DE; --c-green: #3B6D11;
+    --c-blue-bg: #E6F1FB; --c-blue: #185FA5;
+    --c-red-bg: #FCEBEB; --c-red: #A32D2D;
+    --c-purple-bg: #EEEDFE; --c-purple: #534AB7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #1c1c1a; --color-bg2: #252522; --color-bg3: #2e2e2a;
+      --color-text: #e8e6de; --color-text2: #a0a09a; --color-text3: #666660;
+      --color-border: rgba(255,255,255,0.1); --color-border2: rgba(255,255,255,0.2);
+      --c-gold-bg: #2a1f00; --c-gold: #FAC775;
+      --c-green-bg: #0d1f05; --c-green: #90c45a;
+      --c-blue-bg: #051525; --c-blue: #6aaff5;
+      --c-red-bg: #1f0505; --c-red: #f09595;
+      --c-purple-bg: #12103a; --c-purple: #afa9ec;
+    }
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--color-bg); color: var(--color-text); line-height: 1.6; }
+  .container { max-width: 800px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  .hero { background: var(--color-bg2); border-radius: var(--radius-lg); border: 0.5px solid var(--color-border); padding: 1.5rem; margin-bottom: 1.5rem; }
+  .hero h1 { font-size: 22px; font-weight: 500; margin-bottom: 6px; }
+  .hero p { font-size: 14px; color: var(--color-text2); line-height: 1.6; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 1.25rem; flex-wrap: wrap; }
+  .tab { padding: 6px 16px; border-radius: 20px; font-size: 13px; border: 0.5px solid var(--color-border2); background: transparent; color: var(--color-text2); cursor: pointer; transition: all .15s; font-family: inherit; }
+  .tab:hover { background: var(--color-bg2); }
+  .tab.active { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
+  .phase { display: none; }
+  .phase.active { display: block; }
+  .phase-header { border-left: 3px solid var(--color-text); padding-left: 14px; margin-bottom: 1.25rem; }
+  .phase-header .days { font-size: 12px; color: var(--color-text3); }
+  .phase-header h2 { font-size: 18px; font-weight: 500; }
+  .phase-header .subtitle { font-size: 13px; color: var(--color-text2); margin-top: 3px; }
+  .section { margin-bottom: 1.5rem; }
+  .section-title { font-size: 11px; font-weight: 500; color: var(--color-text3); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .card { background: var(--color-bg2); border: 0.5px solid var(--color-border); border-radius: var(--radius-md); padding: 14px; }
+  .card h3 { font-size: 14px; font-weight: 500; margin-bottom: 5px; }
+  .card p { font-size: 13px; color: var(--color-text2); line-height: 1.5; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 9px; border-radius: 10px; margin-bottom: 7px; font-weight: 500; }
+  .badge.gold { background: var(--c-gold-bg); color: var(--c-gold); }
+  .badge.green { background: var(--c-green-bg); color: var(--c-green); }
+  .badge.blue { background: var(--c-blue-bg); color: var(--c-blue); }
+  .badge.red { background: var(--c-red-bg); color: var(--c-red); }
+  .badge.purple { background: var(--c-purple-bg); color: var(--c-purple); }
+  .timeline { position: relative; padding-left: 22px; }
+  .timeline::before { content: ''; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 1px; background: var(--color-border2); }
+  .tl-item { position: relative; margin-bottom: 14px; }
+  .tl-item::before { content: ''; position: absolute; left: -19px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-text); border: 2px solid var(--color-bg); }
+  .tl-day { font-size: 11px; color: var(--color-text3); margin-bottom: 2px; }
+  .tl-title { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+  .tl-body { font-size: 13px; color: var(--color-text2); line-height: 1.5; }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px; }
+  .stat { background: var(--color-bg2); border-radius: var(--radius-md); padding: 12px; text-align: center; border: 0.5px solid var(--color-border); }
+  .stat-val { font-size: 20px; font-weight: 500; }
+  .stat-lbl { font-size: 11px; color: var(--color-text2); margin-top: 3px; }
+  .tip { background: var(--c-gold-bg); border-left: 3px solid var(--c-gold-light); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 11px 15px; font-size: 13px; color: var(--c-gold); line-height: 1.6; margin-bottom: 12px; }
+  .warn { background: var(--c-red-bg); border-left: 3px solid var(--c-red); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 11px 15px; font-size: 13px; color: var(--c-red); line-height: 1.6; margin-bottom: 12px; }
+  .skill-row { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+  .skill-name { font-size: 13px; min-width: 130px; }
+  .skill-bar-wrap { flex: 1; height: 5px; background: var(--color-border2); border-radius: 3px; overflow: hidden; }
+  .skill-bar { height: 100%; border-radius: 3px; background: var(--color-text); }
+  .skill-val { font-size: 12px; color: var(--color-text2); min-width: 50px; text-align: right; }
+  .checklist { list-style: none; }
+  .checklist li { display: flex; gap: 10px; font-size: 13px; padding: 6px 0; border-bottom: 0.5px solid var(--color-border); color: var(--color-text2); line-height: 1.5; }
+  .checklist li::before { content: '○'; color: var(--color-text3); flex-shrink: 0; }
+  .race-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .race-table th { text-align: left; padding: 7px 10px; font-weight: 500; border-bottom: 0.5px solid var(--color-border2); }
+  .race-table td { padding: 7px 10px; border-bottom: 0.5px solid var(--color-border); color: var(--color-text2); }
+  .race-table tr:last-child td { border-bottom: none; }
+  @media (max-width: 500px) { .cards { grid-template-columns: 1fr; } .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* ===== UNIFIED SITE NAV ===== */
+.site-nav{position:sticky;top:0;z-index:500;background:rgba(10,9,8,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(200,184,154,.18)}
+.site-nav-inner{display:flex;align-items:center;padding:0 1.5rem;min-height:48px}
+.site-nav-brand{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:.06em;color:#f5ede0;text-decoration:none;padding:13px 0;flex-shrink:0;margin-right:18px}
+.site-nav-brand em{color:#d4784a;font-style:normal}
+.site-nav-vbar{width:1px;height:22px;background:rgba(200,184,154,.2);flex-shrink:0;margin-right:4px}
+.site-nav-links{display:flex;align-items:center;flex:1;overflow-x:auto;scrollbar-width:none}
+.site-nav-links::-webkit-scrollbar{display:none}
+.site-nav-link{position:relative;display:inline-flex;align-items:center;padding:14px 16px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8c7a62;text-decoration:none;white-space:nowrap;transition:color .18s;flex-shrink:0}
+.site-nav-link::after{content:'';position:absolute;bottom:0;left:8px;right:8px;height:2px;background:#d4784a;transform:scaleX(0);transform-origin:center;transition:transform .22s cubic-bezier(.4,0,.2,1)}
+.site-nav-link:hover{color:#f0e4cc}
+.site-nav-link.active{color:#d4784a}
+.site-nav-link.active::after{transform:scaleX(1)}
+.site-nav-vsep{width:1px;height:16px;background:rgba(200,184,154,.12);flex-shrink:0}
+/* ===== PARTNER TICKER ===== */
+.partner-ticker{background:#080706;border-bottom:1px solid rgba(200,184,154,.08);display:flex;align-items:center;height:34px;overflow:hidden;flex-shrink:0}
+.ticker-badge{flex-shrink:0;display:flex;align-items:center;gap:7px;padding:0 14px;height:100%;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#d4784a;border-right:1px solid rgba(212,120,74,.22);background:linear-gradient(90deg,rgba(184,92,42,.14),rgba(184,92,42,.04));white-space:nowrap}
+.ticker-badge-dot{width:5px;height:5px;border-radius:50%;background:#d4784a;animation:td-pulse 2.4s ease-in-out infinite;flex-shrink:0}
+@keyframes td-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.65)}}
+.ticker-track{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,black 56px,black calc(100% - 56px),transparent);mask-image:linear-gradient(to right,transparent,black 56px,black calc(100% - 56px),transparent)}
+.ticker-scroll{display:flex;align-items:center;width:max-content;animation:td-scroll 40s linear infinite}
+.ticker-scroll:hover{animation-play-state:paused}
+@keyframes td-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{display:inline-flex;align-items:center;gap:9px;padding:0 28px;text-decoration:none;transition:opacity .2s;flex-shrink:0}
+.ticker-item:hover{opacity:.7}
+.ticker-yt-logo{display:flex;align-items:center;justify-content:center;width:22px;height:15px;background:#FF0000;border-radius:3px;flex-shrink:0}
+.ticker-yt-logo svg{width:10px;height:10px;fill:#fff}
+.ticker-tag{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:#8c7a62;background:rgba(200,184,154,.08);border:.5px solid rgba(200,184,154,.12);border-radius:2px;padding:1px 5px;flex-shrink:0}
+.ticker-name{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;color:#f0e4cc;letter-spacing:.02em;flex-shrink:0}
+.ticker-arrow{color:#d4784a;font-size:11px;flex-shrink:0}
+.ticker-sep{color:rgba(200,184,154,.25);font-size:11px;flex-shrink:0}
+.ticker-desc{font-family:'IBM Plex Sans',sans-serif;font-size:11px;color:#8c7a62;flex-shrink:0}
+.ticker-gem{color:rgba(212,120,74,.3);font-size:13px;padding:0 20px;flex-shrink:0}
+@media(max-width:640px){.site-nav-brand{font-size:17px}.site-nav-link{padding:12px 10px;font-size:10px}.ticker-desc,.ticker-sep{display:none}.ticker-badge{padding:0 10px;font-size:8px}}
+</style>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-inner">
+    <a href="index.html" class="site-nav-brand">KENSHI<em>BR</em></a>
+    <div class="site-nav-vbar"></div>
+    <div class="site-nav-links">
+      <a href="index.html" class="site-nav-link active">Início</a>
+      <div class="site-nav-vsep"></div>
+      <a href="mapa.html" class="site-nav-link">Mapa</a>
+      <div class="site-nav-vsep"></div>
+      <a href="itens-hub.html" class="site-nav-link">Itens</a>
+      <div class="site-nav-vsep"></div>
+      <a href="kenshi_toolkit.html" class="site-nav-link">Toolkit</a>
+    </div>
+  </div>
+</nav>
+<div class="partner-ticker">
+  <div class="ticker-badge"><div class="ticker-badge-dot"></div>Parceiros</div>
+  <div class="ticker-track">
+    <div class="ticker-scroll">
+      <a href="https://www.youtube.com/@APranchetaDoTT" target="_blank" rel="noopener" class="ticker-item"><div class="ticker-yt-logo"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.03 0 11.83 0 11.83s0 3.8.5 5.64a3.02 3.02 0 0 0 2.12 2.14C4.46 20.16 12 20.16 12 20.16s7.54 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14c.5-1.84.5-5.64.5-5.64s0-3.8-.5-5.64zM9.75 15.02V8.64l6.28 3.19-6.28 3.19z"/></svg></div><span class="ticker-tag">Canal</span><span class="ticker-name">A Prancheta do TT</span><span class="ticker-arrow">↗</span><span class="ticker-sep">—</span><span class="ticker-desc">Estratégia, Builds e Lore de Kenshi</span></a>
+      <span class="ticker-gem">✦</span>
+      <a href="https://www.youtube.com/@APranchetaDoTT" target="_blank" rel="noopener" class="ticker-item"><div class="ticker-yt-logo"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.03 0 11.83 0 11.83s0 3.8.5 5.64a3.02 3.02 0 0 0 2.12 2.14C4.46 20.16 12 20.16 12 20.16s7.54 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14c.5-1.84.5-5.64.5-5.64s0-3.8-.5-5.64zM9.75 15.02V8.64l6.28 3.19-6.28 3.19z"/></svg></div><span class="ticker-tag">Canal</span><span class="ticker-name">A Prancheta do TT</span><span class="ticker-arrow">↗</span><span class="ticker-sep">—</span><span class="ticker-desc">Estratégia, Builds e Lore de Kenshi</span></a>
+      <span class="ticker-gem">✦</span>
+    </div>
+  </div>
+</div>
+<div class="container">
+
+  <div class="hero">
+    <h1>Kenshi — Guia dos 50 Dias</h1>
+    <p>Do zero absoluto ao domínio do mundo. Estratégia otimizada para novatos e intermediários, sem spoilers pesados. Use as abas para navegar por cada fase.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showPhase('start',0)">Início</button>
+    <button class="tab" onclick="showPhase('dias1',1)">Dias 1–5</button>
+    <button class="tab" onclick="showPhase('dias2',2)">Dias 6–15</button>
+    <button class="tab" onclick="showPhase('dias3',3)">Dias 16–30</button>
+    <button class="tab" onclick="showPhase('dias4',4)">Dias 31–50</button>
+    <button class="tab" onclick="showPhase('skills',5)">Treinos</button>
+    <button class="tab" onclick="showPhase('dinheiro',6)">Dinheiro</button>
+    <button class="tab" onclick="showPhase('armadura',7)">Armadura</button>
+  </div>
+
+  <!-- INÍCIO -->
+  <div class="phase active" id="phase-start">
+    <div class="phase-header">
+      <div class="days">Antes de começar</div>
+      <h2>Setup e Mentalidade</h2>
+      <div class="subtitle">O que saber antes de criar seu personagem</div>
+    </div>
+    <div class="section">
+      <div class="section-title">Mentalidade fundamental</div>
+      <div class="tip">Você não está jogando um RPG tradicional. Não há quests, não há herói. Você é uma facção. Cada pessoa que recrutar tem valor igual ao seu personagem inicial. Se ele morrer, o jogo continua.</div>
+      <div class="warn">Não lute nas primeiras horas. Sério. Você vai morrer. A estratégia dos primeiros dias é 100% sobrevivência e geração de renda, não combate.</div>
+    </div>
+    <div class="section">
+      <div class="section-title">Start recomendado</div>
+      <div class="cards">
+        <div class="card"><div class="badge green">Melhor para iniciantes</div><h3>The Wanderer</h3><p>Como o jogo foi feito para ser jogado. Começo equilibrado, sem penalidades específicas.</p></div>
+        <div class="card"><div class="badge blue">Alternativo</div><h3>Cannibal Hunters</h3><p>Grupo inicial com 2 personagens. Mais seguro no começo, mas requer mais experiência.</p></div>
+        <div class="card"><div class="badge gold">Difícil</div><h3>Qualquer outro</h3><p>Todos os outros starts têm quirks e são mais difíceis. Evite na primeira run.</p></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">Raça — o que importa de verdade</div>
+      <table class="race-table">
+        <tr><th>Raça</th><th>Vantagem</th><th>Desvantagem</th><th>Rec.</th></tr>
+        <tr><td>Greenlander</td><td>Sem bônus/penalidades. Universal</td><td>Nada de especial</td><td><span class="badge green">Iniciante</span></td></tr>
+        <tr><td>Scorchlander</td><td>+10% dex, ótimo ferreiro</td><td>Perseguido pela Holy Nation</td><td><span class="badge blue">Bom</span></td></tr>
+        <tr><td>Shek</td><td>125hp base, ótimo em combate</td><td>Penalidade em quase tudo fora combate</td><td><span class="badge gold">Tanque</span></td></tr>
+        <tr><td>Skeleton</td><td>150hp, imune a ácido, sem fome</td><td>Cura especial, detestado por fações</td><td><span class="badge purple">Avançado</span></td></tr>
+        <tr><td>Hive Worker</td><td>Velocidade, atletismo</td><td>75hp base, perde membros fácil</td><td><span class="badge blue">Ladrão</span></td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <div class="section-title">Mods recomendados (opcionais)</div>
+      <ul class="checklist">
+        <li>Limite de recrutamento 256 — sem mods você para em 30</li>
+        <li>Brocas de cobre — faz sentido, só tinha de ferro</li>
+        <li>Mapa de biomas in-game — essencial para orientação</li>
+        <li>Pocket Change — pequenas melhorias econômicas</li>
+        <li>Martial Arts Always Attack — IA de AM melhorada</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DIAS 1-5 -->
+  <div class="phase" id="phase-dias1">
+    <div class="phase-header">
+      <div class="days">Dias 1 a 5</div>
+      <h2>Sobreviver e Ganhar Grana</h2>
+      <div class="subtitle">Objetivo: 3.000–8.000 cats, 1–2 recrutas, kit médico cheio</div>
+    </div>
+    <div class="section">
+      <div class="section-title">Metas numéricas ao fim do dia 5</div>
+      <div class="stat-grid">
+        <div class="stat"><div class="stat-val">5k</div><div class="stat-lbl">Cats mínimos</div></div>
+        <div class="stat"><div class="stat-val">2</div><div class="stat-lbl">Recrutas</div></div>
+        <div class="stat"><div class="stat-val">3+</div><div class="stat-lbl">Med kits</div></div>
+        <div class="stat"><div class="stat-val">1</div><div class="stat-lbl">Mochila boa</div></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">Cronograma hora a hora</div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-day">Hora 1</div><div class="tl-title">Vá ao bar imediatamente</div><div class="tl-body">Todo bar tem 0–3 recrutas gratuitos ou baratos. Olhe antes de gastar qualquer dinheiro. Recrute qualquer um gratuito ou que custe até 1.000 cats.</div></div>
+        <div class="tl-item"><div class="tl-day">Hora 1–3</div><div class="tl-title">Mineração de cobre perto da cidade</div><div class="tl-body">Encontre o nó de cobre mais próximo da cidade. Coloque todos minerando. Fique DENTRO ou PERTO da cidade — guardas protegem. Cobre vale mais que ferro.</div></div>
+        <div class="tl-item"><div class="tl-day">Dia 2</div><div class="tl-title">Loot de bandidos</div><div class="tl-body">Atraia bandidos para perto dos guardas. Quando caírem, saqueia tudo. Priorize armas, armaduras e med kits. Venda tudo que não precisar.</div></div>
+        <div class="tl-item"><div class="tl-day">Dia 3–4</div><div class="tl-title">Compre mochila de madeira</div><div class="tl-body">Mochila de Madeira empilha itens. Essencial para carregar minério/loot sem sobrecarregar. Compre no comerciante de aventureiros.</div></div>
+        <div class="tl-item"><div class="tl-day">Dia 5</div><div class="tl-title">Compre comida e kit médico</div><div class="tl-body">Sempre tenha nutrição 250+ e pelo menos 2 kits médicos por personagem. Morrer de fome é vergonhoso e evitável.</div></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">Regras de sobrevivência dias 1–5</div>
+      <ul class="checklist">
+        <li>Nunca lute sozinho contra grupos — use os guardas da cidade</li>
+        <li>Se alguém cair, tenha um "medic secreto" longe da briga (modo passivo)</li>
+        <li>Fique sempre perto de uma cidade — é seu respawn de emergência</li>
+        <li>Não tente roubar ainda — seu skill é 0, você VAI ser pego</li>
+        <li>Compre carne no bar — melhor custo/nutrição do jogo</li>
+        <li>Durma em camas do bar quando ferido — cura 8x mais rápido</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DIAS 6-15 -->
+  <div class="phase" id="phase-dias2">
+    <div class="phase-header">
+      <div class="days">Dias 6 a 15</div>
+      <h2>Crescimento e Primeira Base</h2>
+      <div class="subtitle">Objetivo: casa própria, armeiro lvl 20+, 25.000+ cats</div>
+    </div>
+    <div class="section">
+      <div class="section-title">Metas ao fim do dia 15</div>
+      <div class="stat-grid">
+        <div class="stat"><div class="stat-val">25k</div><div class="stat-lbl">Cats</div></div>
+        <div class="stat"><div class="stat-val">5–8</div><div class="stat-lbl">Membros</div></div>
+        <div class="stat"><div class="stat-val">20+</div><div class="stat-lbl">Lvl Armeiro</div></div>
+        <div class="stat"><div class="stat-val">1</div><div class="stat-lbl">Casa comprada</div></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">Roteiro dias 6–15</div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-day">Dia 6–7</div><div class="tl-title">Compre uma casa na cidade</div><div class="tl-body">Longhouse ou Y-House. Construa um Research Bench. Pesquise tudo que puder, começando pelo banco de pesquisa nível 2.</div></div>
+        <div class="tl-item"><div class="tl-day">Dia 8–10</div><div class="tl-title">Comece a forjar armaduras de couro</div><div class="tl-body">Pesquise armaduras de couro + fabricação de armas. Scorchlanders têm bônus para ferraria. Cajados e couro de comerciante são os mais rentáveis no início.</div></div>
+        <div class="tl-item"><div class="tl-day">Dia 10–12</div><div class="tl-title">Compre livros de pesquisa</div><div class="tl-body">Cada livro de Ciência Antiga desbloqueia máquinas melhores. Priorize: mineração avançada, refinaria de ferro, armaduras nível 2.</div></div>
+        <div class="tl-item"><div class="tl-day">Dia 13–15</div><div class="tl-title">Treine atletismo e força</div><div class="tl-body">Personagens com atletismo 50+ fogem de qualquer inimigo. Carregue outro membro nas costas para treinar força. Mova a squad pela cidade continuamente.</div></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">Divisão de funções da squad</div>
+      <div class="cards">
+        <div class="card"><div class="badge gold">1–2 pessoas</div><h3>Mineradores</h3><p>Mineram cobre ou ferro. Ficam perto da cidade. Renda passiva enquanto você faz outras coisas.</p></div>
+        <div class="card"><div class="badge green">1 pessoa</div><h3>Armeiro/Ferreiro</h3><p>Forja bandanas, cajados e couro de comerciante. Renda escalável. Nível 50+ começa a lucrar sério.</p></div>
+        <div class="card"><div class="badge blue">1 pessoa</div><h3>Pesquisador</h3><p>No Research Bench 24/7. Ciência sobe rápido, desbloqueia máquinas melhores.</p></div>
+        <div class="card"><div class="badge purple">Resto</div><h3>Atletas em treino</h3><p>Carregando uns aos outros pela cidade. Força + atletismo sobem passivamente.</p></div>
+      </div>
+    </div>
+    <div class="tip">Dica de ouro: venda itens roubados na Guilda dos Ladrões, depois compre de volta imediatamente. A tag "roubado" some e você pode vender no preço cheio nas lojas normais.</div>
+  </div>
+
+  <!-- DIAS 16-30 -->
+  <div class="phase" id="phase-dias3">
+    <div class="phase-header">
+      <div class="days">Dias 16 a 30</div>
+      <h2>Construção da Base Principal</h2>
+      <div class="subtitle">Objetivo: base fora da cidade, produção automatizada, squad de combate</div>
+    </div>
+    <div class="section">
+      <div class="section-title">Metas ao fim do dia 30</div>
+      <div class="stat-grid">
+        <div class="stat"><div class="stat-val">100k</div><div class="stat-lbl">Cats</div></div>
+        <div class="stat"><div class="stat-val">15+</div><div class="stat-lbl">Membros</div></div>
+        <div class="stat"><div class="stat-val">50+</div><div class="stat-lbl">Atletismo</div></div>
+        <div class="stat"><div class="stat-val">40+</div><div class="stat-lbl">Força squad</div></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">Os 3 melhores lugares para base</div>
+      <div class="cards">
+        <div class="card"><div class="badge gold">Melhor</div><h3>Perto do campo de escravos (Frontier)</h3><p>Todos os recursos: ferro, cobre, pedra, energia, água, culturas. Cidades próximas para comércio. Recruta escravos libertados.</p></div>
+        <div class="card"><div class="badge green">Seguro</div><h3>Leste da Costa do Leviatã</h3><p>Poucos perigos, boa localização. Menos cidades para comércio, mas tranquilo para crescer.</p></div>
+        <div class="card"><div class="badge blue">Equilibrado</div><h3>Entre Swamp e Shem</h3><p>Quase todos recursos. Pouco perigo. Menos lucrativo para viagens longas.</p></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">Como transportar materiais para a nova base</div>
+      <div class="tip">Truque do carregador: um personagem carrega outro (peso fixo de 30kg independente do que o carregado leva). O carregado leva 3 mochilas cheias de materiais. Na prática você transporta uma casa inteira de materiais com quase nenhuma sobrecarga real.</div>
+      <ul class="checklist">
+        <li>Carregador precisa: atletismo 50+, força 40+, pernas de batedor se possível</li>
+        <li>Carregado: qualquer um — até recrutas novatos funcionam</li>
+        <li>Mochilas de comerciante para itens empilháveis (ferro, pedra)</li>
+        <li>Mochilas grandes para itens não empilháveis</li>
+        <li>Garrus e Touros têm carga enorme — use-os nessa fase</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="section-title">Infraestrutura da base (ordem de construção)</div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-day">Primeira semana na base</div><div class="tl-title">Mineração + defesa básica</div><div class="tl-body">Nó de ferro + refinaria manual. Muros simples. Camas. Armazenamento de ferro e cobre.</div></div>
+        <div class="tl-item"><div class="tl-day">Segunda semana</div><div class="tl-title">Produção escalada</div><div class="tl-body">Forja de armaduras nível 2. Banco de pesquisa nível 2. Automatize mineração com armazenamento conectado. Drills de ferro automatizados.</div></div>
+        <div class="tl-item"><div class="tl-day">Fim do dia 30</div><div class="tl-title">Barras de Aço</div><div class="tl-body">A meta máxima: Steel Bars. 51 barras por dia por refinaria = ~33.000 cats/dia. Um personagem gerencia 2–3 refinarias. Riqueza passiva.</div></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">Ladrão furtivo — missão Black Scratch</div>
+      <div class="tip">Antes de sair da cidade: treine um ladrão furtivo e mande-o para a Grande Biblioteca em Black Scratch. Ele rouba TODOS os projetos. Isso desbloqueia blueprints de armas e armaduras de alto nível sem gastar uma fortuna.</div>
+    </div>
+  </div>
+
+  <!-- DIAS 31-50 -->
+  <div class="phase" id="phase-dias4">
+    <div class="phase-header">
+      <div class="days">Dias 31 a 50</div>
+      <h2>Dominação Total</h2>
+      <div class="subtitle">Objetivo: squad invencível, armadura Masterwork, exploração de ruínas</div>
+    </div>
+    <div class="section">
+      <div class="section-title">Metas ao fim do dia 50</div>
+      <div class="stat-grid">
+        <div class="stat"><div class="stat-val">500k+</div><div class="stat-lbl">Cats</div></div>
+        <div class="stat"><div class="stat-val">30+</div><div class="stat-lbl">Membros</div></div>
+        <div class="stat"><div class="stat-val">70+</div><div class="stat-lbl">Skill combate</div></div>
+        <div class="stat"><div class="stat-val">Edgewalker</div><div class="stat-lbl">Qualidade arma</div></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">Composição da squad de combate ideal</div>
+      <div class="cards">
+        <div class="card"><div class="badge red">1–2 pessoas</div><h3>O Tanque</h3><p>Heavy Armour + Foreign Sabre (+8 Melee Defense). Modo Taunt. Segura todos os inimigos enquanto os outros atacam.</p></div>
+        <div class="card"><div class="badge gold">2–4 pessoas</div><h3>Glass Cannons</h3><p>Armadura leve/média + Falling Sun ou Combat Cleaver. Alta dex + ataque. Destroem enquanto o tank distrai.</p></div>
+        <div class="card"><div class="badge blue">2–3 pessoas</div><h3>Arqueiros</h3><p>Oldworld Bow MkII + armadura leve. Amolecem inimigos à distância. Cuidado com fogo amigo.</p></div>
+        <div class="card"><div class="badge green">1 pessoa</div><h3>Medic Secreto</h3><p>Fica atrás em modo Passivo. Quando todos caírem, aguarda inimigos saírem e cura o grupo.</p></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">Ruínas prioritárias para explorar (dias 31–50)</div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-day">Prioridade 1</div><div class="tl-title">Ancient Tech Labs (The Iron Trail / Shun)</div><div class="tl-body">17 livros de Ciência Antiga + 4 AI Cores. As ruínas mais ricas do jogo. Exigem squad forte para limpar as Security Spiders.</div></div>
+        <div class="tl-item"><div class="tl-day">Prioridade 2</div><div class="tl-title">Scraphouse (Deadlands)</div><div class="tl-body">Falling Sun Edgewalker, 13 livros de ciência, 3 AI Cores, mapa das Ashlands. Uma das melhores locações do jogo.</div></div>
+        <div class="tl-item"><div class="tl-day">Prioridade 3</div><div class="tl-title">Narko's Trap (Iron Valleys)</div><div class="tl-body">13 livros + 3 AI Cores + Falling Sun e mais armas Skeleton Smiths. Excelente early-endgame.</div></div>
+        <div class="tl-item"><div class="tl-day">Geração de renda</div><div class="tl-title">Fog Prince Head Hunting</div><div class="tl-body">6.000 cats por cabeça. Fácil com furtividade alta. Vá a Mongrel — os guardas Shinobi ajudam. Renda sólida com baixo risco.</div></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">Método para limpar Ancient Labs</div>
+      <ul class="checklist">
+        <li>Método "Isca": entre, ative 1–2 Security Spiders, corra para fora. Repita até limpar.</li>
+        <li>Método "Covarde de Besta": entre em furtividade, atire no Spider, fique correndo em círculos. Spiders correm 11mph.</li>
+        <li>Feche a porta depois de iscar para evitar que mais spiders saiam.</li>
+        <li>Security Spiders dropam Skeleton Muscles: ~1.944 cats cada.</li>
+      </ul>
+    </div>
+    <div class="tip">Dica final: equipe toda a squad em Black Desert City (Scraphouse) e depois no Armour King perto de território Okran. São dois dos melhores vendedores de equipamento do jogo.</div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="phase" id="phase-skills">
+    <div class="phase-header">
+      <div class="days">Referência</div>
+      <h2>Guia de Treino de Skills</h2>
+      <div class="subtitle">Ordem ideal e métodos mais eficientes</div>
+    </div>
+    <div class="section">
+      <div class="section-title">Ordem recomendada para treinar combate</div>
+      <div class="tip">Treinar Defesa Corpo a Corpo alta cedo reduz o XP que você ganha em outras skills de combate. Deixe por último.</div>
+      <div style="padding: 4px 0;">
+        <div class="skill-row"><span class="skill-name">1. Atletismo</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:95%"></div></div><span class="skill-val">Primeiro</span></div>
+        <div class="skill-row"><span class="skill-name">2. Furtividade</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div><span class="skill-val">Segundo</span></div>
+        <div class="skill-row"><span class="skill-name">3. Resistência</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div><span class="skill-val">Terceiro</span></div>
+        <div class="skill-row"><span class="skill-name">4. Ataque Corpo a Corpo</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:70%"></div></div><span class="skill-val">Quarto</span></div>
+        <div class="skill-row"><span class="skill-name">5. Defesa Corpo a Corpo</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:55%"></div></div><span class="skill-val">Por último</span></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">Métodos por skill</div>
+      <div class="cards">
+        <div class="card"><h3>Atletismo</h3><p>Corra sem sobrecarga (0%) para 1.5x de XP. Carregue alguém para treinar força ao mesmo tempo. Marche dentro de cidades para segurança.</p></div>
+        <div class="card"><h3>Furtividade</h3><p>Agrupe bandidos perto de uma cidade, ative modo furtivo — 150% mais XP. Deixe os guardas te protegerem enquanto treina.</p></div>
+        <div class="card"><h3>Resistência</h3><p>Fogmen são amigos! Vá treinar resistência com eles. Jogue personagens em lutas que você SABE que vai perder mas sobreviver.</p></div>
+        <div class="card"><h3>Esquiva</h3><p>Durma na cama com a melhor armadura anti-corte. Agroe um inimigo fraco (Starving Bandit com wakizashi enferrujada). Ser atingido dormindo treina esquiva + resistência.</p></div>
+        <div class="card"><h3>Besta + Percepção</h3><p>Coloque um inimigo sem pernas atrás de 3 personagens. Os atiradores miram mas não conseguem atirar. Treinam para sempre sem gastar flechas — só 1 flecha necessária.</p></div>
+        <div class="card"><h3>Artes Marciais</h3><p>Treine contra oponentes de nível similar. Use armadura que reduz AM para ganhar mais XP. Lute contra Baby Crabs no Howler's Maze — bônus 1.66x de ser cercado.</p></div>
+        <div class="card"><h3>Arrombamento</h3><p>Entre em uma gaiola, arrome por dentro para sair, entre de novo. A gaiola trava sozinha. Repita. Postos de polícia têm várias gaiolas disponíveis.</p></div>
+        <div class="card"><h3>Roubo</h3><p>Só ganha XP com chance de falha (abaixo de 98%). Território Canibal: cofres sem timer de 20s — roube, devolva, roube de novo em pausa. Treino infinito.</p></div>
+        <div class="card"><h3>Assassinato</h3><p>Falhar = 3x mais XP que sucesso. Tente nocautear inimigos com pernas quebradas (rastejam). Fog Heavies durante a "refeição" deles são perfeitos — falhar não os agroe.</p></div>
+      </div>
+    </div>
+    <div class="warn">Sistema SOL (Stronger Opponent Logic): você ganha +0.1x de XP para cada nível abaixo do seu oponente (máx 6x ao lutar 1 contra 8+). E -0.04x para cada nível acima. Sempre lute contra oponentes mais fortes que você.</div>
+  </div>
+
+  <!-- DINHEIRO -->
+  <div class="phase" id="phase-dinheiro">
+    <div class="phase-header">
+      <div class="days">Referência</div>
+      <h2>Estratégias de Dinheiro</h2>
+      <div class="subtitle">Do início ao late game — sem spoilers pesados</div>
+    </div>
+    <div class="section">
+      <div class="section-title">Progressão de renda</div>
+      <div class="cards">
+        <div class="card"><div class="badge gold">Early (dias 1–10)</div><h3>Loot + Mineração</h3><p>Atraia bandidos para guardas, saqueia os caídos. Mine cobre perto da cidade. Fácil, passivo, sem risco.</p></div>
+        <div class="card"><div class="badge green">Mid (dias 10–25)</div><h3>Ferraria + Bandanas</h3><p>Bandanas de grau Specialist vendem por 692 cats. Heart Protectors com Engineering Research são a melhor relação custo/lucro do jogo.</p></div>
+        <div class="card"><div class="badge blue">Late (dias 25+)</div><h3>Barras de Aço</h3><p>51 barras/dia/refinaria = 33.000 cats. 1 personagem gerencia 2–3 refinarias. Carregue num Garru: 100.000 cats por inventário.</p></div>
+        <div class="card"><div class="badge purple">Sempre</div><h3>Rota de Comércio</h3><p>Hub → Swamps (Cactus Rum) → United Cities (Sake) → Hub (Grog). ~7.000 cats por rotação. Combine com Hashish para maximizar.</p></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">Exploits legítimos de dinheiro</div>
+      <ul class="checklist">
+        <li>Forno de Itens: remove tag "roubado" de qualquer item. Vende pelo preço cheio depois.</li>
+        <li>Guilda dos Ladrões: vende itens roubados, compra de volta. Tag some. Vende nas lojas normais.</li>
+        <li>Lojistas nocauteados: pegue a mochila deles — as maiores do jogo. Ótimas para carregar loot.</li>
+        <li>Cabeças de Fog Prince: 6.000 cats cada. Vende para qualquer comerciante. Furtividade alta = risco zero.</li>
+        <li>Beak Thing Eggs: 4.200 cats cada. 10 ovos = 42.000 cats. Corra muito rápido ao sair.</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="section-title">Rota de comércio detalhada (álcool + hashish)</div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-day">Parada 1</div><div class="tl-title">Blister Hill → cidades Holy Nation</div><div class="tl-body">Compre Bloodrum em todas as cidades da Holy Nation que encontrar.</div></div>
+        <div class="tl-item"><div class="tl-day">Parada 2</div><div class="tl-title">Squin + Stenn Desert Waystation</div><div class="tl-body">Compre Cactus Rum aqui.</div></div>
+        <div class="tl-item"><div class="tl-day">Parada 3</div><div class="tl-title">The Swamp</div><div class="tl-body">Venda o Cactus Rum. Compre Hashish e Sake.</div></div>
+        <div class="tl-item"><div class="tl-day">Parada 4</div><div class="tl-title">Flats Lagoon</div><div class="tl-body">Venda Hashish (markup altíssimo). Compre mais Sake.</div></div>
+        <div class="tl-item"><div class="tl-day">Parada 5</div><div class="tl-title">Heng</div><div class="tl-body">Venda Bloodrum nos Shinobi Thieves, venda Sake nos bares. Compre mais Cactus Rum. Repita o ciclo.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARMADURA -->
+  <div class="phase" id="phase-armadura">
+    <div class="phase-header">
+      <div class="days">Referência</div>
+      <h2>Sistema de Armadura Explicado</h2>
+      <div class="subtitle">Cobertura, resistência, eficiência e penetração</div>
+    </div>
+    <div class="section">
+      <div class="section-title">Os 4 conceitos fundamentais</div>
+      <div class="cards">
+        <div class="card"><div class="badge blue">Cobertura</div><h3>Coverage %</h3><p>Chance de a armadura aplicar resistência em um hit. 100% = sempre protege. Sobreposição de peças: calculado em sequência Cabeça → Armadura → Calça → Camisa → Botas.</p></div>
+        <div class="card"><div class="badge green">Resistência</div><h3>Cut/Blunt %</h3><p>Porcentagem do dano negada. 75% cut = 75% do dano de corte negado. Direto ao ponto.</p></div>
+        <div class="card"><div class="badge gold">Eficiência</div><h3>Efficiency %</h3><p>O mais importante! Dano negado que NÃO é convertido em dano contundente. 100% = perfeito. 40% = 60% do dano "negado" vira dano blunt imediato ignorando outras camadas.</p></div>
+        <div class="card"><div class="badge red">Penetração</div><h3>Armour Pen</h3><p>Armas com +pen reduzem sua resistência. Armas com -pen (Katanas!) AUMENTAM efetividade da armadura. Katanas são mais seguras de usar do que parecem.</p></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">Qualidade de armadura (ordem crescente)</div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-day">Pior</div><div class="tl-title">Prototype / Shoddy (branco/cinza)</div><div class="tl-body">Praticamente inútil. Venda imediatamente.</div></div>
+        <div class="tl-item"><div class="tl-day">Médio</div><div class="tl-title">Standard / High (azul/verde)</div><div class="tl-body">Suficiente para o mid game. Compre se não tiver melhor.</div></div>
+        <div class="tl-item"><div class="tl-day">Bom</div><div class="tl-title">Specialist (amarelo)</div><div class="tl-body">Equivale a armadura de grau alto. Compre no Scraphouse ou Armour King.</div></div>
+        <div class="tl-item"><div class="tl-day">Melhor</div><div class="tl-title">Masterwork (amarelo brilhante)</div><div class="tl-body">O topo. Drops de chefes e locações especiais. Faz diferença enorme no late game.</div></div>
+      </div>
+    </div>
+    <div class="warn">A maioria das penalidades de armadura SE ACUMULAM. Samurai Armour (-10 AM) + Samurai Legplates (-10 AM) = -20 AM. Calcule antes de equipar para não destruir sua build de artes marciais ou furtividade.</div>
+    <div class="section">
+      <div class="section-title">Setup recomendado por papel</div>
+      <div class="cards">
+        <div class="card"><div class="badge red">Tanque</div><h3>Heavy Armour</h3><p>Foco em cobertura alta e eficiência no slot Chest/Head. Foreign Sabre (+8 Melee Defense). Aceite as penalidades de velocidade.</p></div>
+        <div class="card"><div class="badge gold">DPS</div><h3>Dustcoat + Samurai Clothpants</h3><p>Alta cobertura, bônus de stats, boa proteção. Plated Longboots. Falling Sun como arma principal.</p></div>
+        <div class="card"><div class="badge purple">Ladrão/Furtivo</div><h3>Ninja/Assassin Rags</h3><p>Bônus de furtividade, Artes Marciais +6 (Assassin Rags). Thieves Backpack — sem penalidade de furtividade.</p></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showPhase(id, tabIdx) {
+  document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+  document.getElementById('phase-' + id).classList.add('active');
+  document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i === tabIdx));
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>

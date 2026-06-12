@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kenshi BR — Itens & Armas</title>
+<meta name="description" content="Guia completo de armas de Kenshi. Compare sabres, filtre por atributos e encontre a melhor arma para seu estilo de jogo.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & ROOT ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sand:#c8b89a;--sand-l:#f0e4cc;--sand-d:#8c7a62;
+  --rust:#b85c2a;--rust-l:#d4784a;--rust-d:#7a3a18;
+  --ash:#1e1b18;--ash-l:#2e2a24;--ash-m:#3d3830;
+  --bone:#f5ede0;--bone-d:#e0d4c0;
+  --ink:#0f0e0c;
+  --green:#3a7a42;--green-l:#5aaa62;--green-bg:#0d1f0e;
+  --blue:#2a5878;--blue-l:#5a9aca;--blue-bg:#05121a;
+  --red:#8c3030;--red-l:#c05050;--red-bg:#1a0606;
+  --purple:#534AB7;--purple-l:#8a82d8;--purple-bg:#10103a;
+  --gold:#c08030;--gold-l:#e0b060;--gold-bg:#1a1200;
+  --teal:#1a7a62;--teal-l:#3abaa0;--teal-bg:#021510;
+  --border:rgba(200,184,154,0.15);
+  --border2:rgba(200,184,154,0.28);
+  --r:6px;--r-lg:10px;
+}
+
+/* ===== BASE ===== */
+html{scroll-behavior:smooth}
+body{
+  font-family:'IBM Plex Sans',sans-serif;
+  background:var(--ash);
+  color:var(--bone);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ===== GRAIN TEXTURE ===== */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  pointer-events:none;z-index:9999;
+  opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px;
+}
+
+/* ===== HERO ===== */
+.hero{
+  position:relative;
+  min-height:220px;
+  display:flex;align-items:flex-end;
+  padding:2.5rem 2rem 2rem;
+  background:var(--ash);
+  border-bottom:1px solid var(--border2);
+  overflow:hidden;
+}
+.hero::after{
+  content:'';
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at 70% 50%, rgba(184,92,42,0.12) 0%, transparent 65%),
+             radial-gradient(ellipse at 20% 80%, rgba(200,184,154,0.06) 0%, transparent 50%);
+}
+.hero-lines{
+  position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(200,184,154,0.04) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(200,184,154,0.04) 40px);
+}
+.hero-content{position:relative;z-index:1}
+.hero-eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;color:var(--rust-l);
+  letter-spacing:.2em;text-transform:uppercase;
+  margin-bottom:10px;
+}
+.hero h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(48px,7vw,90px);
+  line-height:.9;
+  letter-spacing:.03em;
+  color:var(--bone);
+}
+.hero h1 em{color:var(--rust-l);font-style:normal}
+.hero-sub{
+  font-size:14px;color:var(--sand-d);
+  margin-top:12px;max-width:520px;line-height:1.6;
+}
+.hero-badge{
+  position:absolute;right:2rem;bottom:2rem;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;color:var(--ash-m);
+  background:var(--sand);
+  padding:4px 10px;border-radius:2px;
+  letter-spacing:.12em;text-transform:uppercase;
+  z-index:1;
+}
+
+/* ===== NAV ===== */
+.nav{
+  display:flex;align-items:center;gap:0;
+  background:var(--ash-l);
+  border-bottom:1px solid var(--border2);
+  position:sticky;top:0;z-index:100;
+  overflow-x:auto;
+}
+.nav a,.nav-btn{
+  padding:14px 20px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--sand-d);
+  border:none;background:transparent;cursor:pointer;
+  transition:all .15s;
+  white-space:nowrap;
+  position:relative;
+  flex-shrink:0;
+  text-decoration:none;
+}
+.nav a::after,.nav-btn::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--rust-l);transform:scaleX(0);
+  transition:transform .2s;
+}
+.nav a:hover,.nav-btn:hover{color:var(--bone);background:rgba(200,184,154,0.05)}
+.nav a.active,.nav-btn.active{color:var(--rust-l)}
+.nav a.active::after,.nav-btn.active::after{transform:scaleX(1)}
+.nav-sep{width:1px;height:30px;background:var(--border);flex-shrink:0}
+
+/* ===== WRAP ===== */
+.wrap{max-width:1100px;margin:0 auto;padding:2rem 1.25rem 4rem}
+
+/* ===== PAGE HEADER ===== */
+.pg-header{margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.pg-header .eye{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;color:var(--rust-l);
+  letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;
+}
+.pg-header h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(32px,5vw,52px);
+  line-height:1;letter-spacing:.03em;color:var(--bone);
+}
+.pg-header p{font-size:14px;color:var(--sand-d);margin-top:6px;line-height:1.6;max-width:600px}
+
+/* ===== CATALOG TABS ===== */
+.catalog-tabs{
+  display:flex;
+  gap:.75rem;
+  flex-wrap:wrap;
+  margin:-.5rem 0 1.25rem;
+}
+.catalog-tab{
+  padding:12px 18px;
+  border:0.5px solid var(--border2);
+  border-radius:var(--r);
+  background:var(--ash-l);
+  color:var(--sand-d);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.catalog-tab:hover{
+  color:var(--bone);
+  border-color:rgba(212,120,74,.3);
+  transform:translateY(-1px);
+}
+.catalog-tab.active{
+  color:var(--bone);
+  background:rgba(184,92,42,.14);
+  border-color:rgba(212,120,74,.45);
+  box-shadow:inset 0 0 0 1px rgba(212,120,74,.12);
+}
+
+/* ===== BADGES ===== */
+.badge{display:inline-block;font-size:11px;padding:2px 9px;border-radius:10px;
+  margin-bottom:7px;font-weight:500;font-family:'IBM Plex Mono',monospace;letter-spacing:.04em}
+.badge.gold{background:var(--gold-bg);color:var(--gold-l);border:0.5px solid rgba(224,176,96,.2)}
+.badge.green{background:var(--green-bg);color:var(--green-l);border:0.5px solid rgba(90,170,98,.2)}
+.badge.blue{background:var(--blue-bg);color:var(--blue-l);border:0.5px solid rgba(90,154,202,.2)}
+.badge.red{background:var(--red-bg);color:var(--red-l);border:0.5px solid rgba(192,80,80,.2)}
+.badge.purple{background:var(--purple-bg);color:var(--purple-l);border:0.5px solid rgba(138,130,216,.2)}
+.badge.teal{background:var(--teal-bg);color:var(--teal-l);border:0.5px solid rgba(58,186,160,.2)}
+.badge.rust{background:rgba(184,92,42,.12);color:var(--rust-l);border:0.5px solid rgba(212,120,74,.2)}
+
+/* ===== CONTROLS PANEL ===== */
+.controls-panel{
+  background:var(--ash-l);
+  border:0.5px solid var(--border2);
+  border-radius:var(--r-lg);
+  padding:1.25rem;
+  margin-bottom:1.5rem;
+}
+.controls-title{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;font-weight:700;
+  color:var(--sand-d);text-transform:uppercase;
+  letter-spacing:.1em;margin-bottom:14px;
+  display:flex;align-items:center;gap:8px;
+}
+.controls-title svg{width:14px;height:14px;fill:var(--rust-l)}
+
+.controls-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:1rem;
+}
+
+/* ===== FORM ELEMENTS ===== */
+label{display:block;font-family:'IBM Plex Mono',monospace;
+  font-size:11px;color:var(--sand-d);margin-bottom:5px;letter-spacing:.06em;text-transform:uppercase}
+select{
+  width:100%;background:var(--ash);border:0.5px solid var(--border2);
+  border-radius:var(--r);color:var(--bone);
+  font-family:'IBM Plex Sans',sans-serif;font-size:14px;
+  padding:8px 12px;transition:border-color .15s;
+  appearance:none;cursor:pointer;
+}
+select:focus{outline:none;border-color:var(--rust-l)}
+
+/* ===== SORT BAR ===== */
+.sort-bar{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  margin-bottom:1.25rem;
+  padding:10px 14px;
+  background:var(--ash-m);
+  border:0.5px solid var(--border);
+  border-radius:var(--r);
+}
+.sort-bar label{margin:0;font-size:10px;white-space:nowrap}
+.sort-btn{
+  padding:5px 12px;
+  border:0.5px solid var(--border2);
+  border-radius:var(--r);
+  background:transparent;
+  color:var(--sand-d);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  cursor:pointer;
+  transition:all .15s;
+  white-space:nowrap;
+}
+.sort-btn:hover{background:var(--ash-l);color:var(--bone)}
+.sort-btn.active{background:var(--rust);color:var(--bone);border-color:var(--rust)}
+.sort-dir{
+  width:28px;height:28px;
+  border:0.5px solid var(--border2);
+  border-radius:var(--r);
+  background:transparent;
+  color:var(--sand-d);
+  font-size:14px;
+  cursor:pointer;
+  transition:all .15s;
+  display:flex;align-items:center;justify-content:center;
+}
+.sort-dir:hover{background:var(--ash-l);color:var(--bone)}
+.results-count{
+  margin-left:auto;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;color:var(--sand-d);
+}
+
+/* ===== WEAPON CARDS GRID ===== */
+.weapons-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:1rem;
+}
+
+/* ===== WEAPON CARD ===== */
+.weapon-card{
+  background:var(--ash-l);
+  border:0.5px solid var(--border);
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  cursor:pointer;
+  transition:all .25s ease;
+  position:relative;
+}
+.weapon-card:hover{
+  border-color:var(--rust-l);
+  transform:translateY(-3px);
+  box-shadow:0 8px 32px rgba(0,0,0,.35),0 0 0 1px rgba(216,120,74,.15);
+}
+
+.weapon-card-header{
+  display:flex;align-items:center;gap:14px;
+  padding:16px 16px 0;
+}
+.weapon-card-img{
+  width:72px;height:72px;
+  background:var(--ash-m);
+  border:0.5px solid var(--border);
+  border-radius:var(--r);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  flex-shrink:0;
+  position:relative;
+}
+.weapon-card-img img{
+  width:60px;height:60px;
+  object-fit:contain;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.4));
+  transition:transform .3s ease;
+}
+.weapon-card:hover .weapon-card-img img{
+  transform:scale(1.1) rotate(-5deg);
+}
+.weapon-card-info{flex:1;min-width:0}
+.weapon-card-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:24px;letter-spacing:.03em;
+  color:var(--bone);line-height:1.1;
+}
+.weapon-card-class{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;color:var(--rust-l);
+  text-transform:uppercase;letter-spacing:.1em;
+  margin-top:2px;
+}
+
+.weapon-card-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+  padding:14px 16px;
+}
+.wc-stat{
+  background:var(--ash-m);
+  border-radius:4px;
+  padding:8px 6px;
+  text-align:center;
+  border:0.5px solid var(--border);
+}
+.wc-stat-val{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:20px;color:var(--bone);
+  line-height:1;letter-spacing:.02em;
+}
+.wc-stat-val.positive{color:var(--green-l)}
+.wc-stat-val.negative{color:var(--red-l)}
+.wc-stat-val.neutral{color:var(--sand-d)}
+.wc-stat-lbl{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9px;color:var(--sand-d);
+  text-transform:uppercase;letter-spacing:.06em;
+  margin-top:2px;
+}
+
+.weapon-card-bars{
+  padding:0 16px 14px;
+}
+.wc-bar-row{
+  display:flex;align-items:center;gap:8px;
+  margin-bottom:5px;
+}
+.wc-bar-row:last-child{margin-bottom:0}
+.wc-bar-label{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9px;color:var(--sand-d);
+  text-transform:uppercase;
+  min-width:40px;letter-spacing:.04em;
+}
+.wc-bar-track{
+  flex:1;height:4px;
+  background:var(--ash-m);
+  border-radius:2px;
+  overflow:hidden;
+}
+.wc-bar-fill{
+  height:100%;
+  border-radius:2px;
+  transition:width .4s ease;
+}
+.wc-bar-fill.cut{background:var(--rust-l)}
+.wc-bar-fill.blunt{background:var(--sand-d)}
+.wc-bar-fill.blood{background:var(--red-l)}
+.wc-bar-fill.range{background:var(--blue-l)}
+.wc-bar-fill.speed{background:var(--teal-l)}
+.wc-bar-fill.precision{background:var(--gold-l)}
+.wc-bar-fill.reload{background:var(--purple-l)}
+.wc-bar-val{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;color:var(--bone);
+  min-width:32px;text-align:right;
+}
+
+.weapon-card-footer{
+  padding:8px 16px;
+  border-top:0.5px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.weapon-card-reach{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;color:var(--sand-d);
+}
+.weapon-card-bonus{
+  font-size:11px;color:var(--teal-l);
+  max-width:200px;
+  text-align:right;
+  line-height:1.3;
+}
+
+/* ===== DETAIL MODAL ===== */
+.modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(15,14,12,.85);
+  backdrop-filter:blur(6px);
+  z-index:1000;
+  display:none;
+  align-items:center;justify-content:center;
+  padding:2rem;
+  animation:fadeIn .2s ease;
+}
+.modal-overlay.open{display:flex}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.modal-content{
+  background:var(--ash-l);
+  border:1px solid var(--border2);
+  border-radius:var(--r-lg);
+  max-width:640px;width:100%;
+  max-height:90vh;
+  overflow-y:auto;
+  animation:slideUp .25s ease;
+  position:relative;
+}
+.modal-close{
+  position:absolute;top:12px;right:12px;
+  width:32px;height:32px;
+  border:0.5px solid var(--border2);
+  border-radius:50%;
+  background:var(--ash-m);
+  color:var(--sand-d);
+  font-size:16px;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s;
+  z-index:2;
+}
+.modal-close:hover{background:var(--rust);color:var(--bone);border-color:var(--rust)}
+
+.modal-hero{
+  padding:2rem 2rem 1.5rem;
+  display:flex;align-items:center;gap:24px;
+  border-bottom:0.5px solid var(--border);
+  background:linear-gradient(135deg, var(--ash-m) 0%, var(--ash-l) 100%);
+}
+.modal-img{
+  width:100px;height:100px;
+  background:var(--ash);
+  border:0.5px solid var(--border2);
+  border-radius:var(--r-lg);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.modal-img img{width:80px;height:80px;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))}
+.modal-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(36px,5vw,48px);
+  letter-spacing:.03em;color:var(--bone);
+  line-height:1;
+}
+.modal-subtitle{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;color:var(--rust-l);
+  text-transform:uppercase;letter-spacing:.12em;
+  margin-top:4px;
+}
+.modal-desc{
+  font-size:13px;color:var(--sand-d);
+  line-height:1.6;margin-top:8px;
+  max-width:350px;
+}
+
+.modal-body{padding:1.5rem 2rem 2rem}
+
+.modal-stats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(100px,1fr));
+  gap:8px;
+  margin-bottom:1.5rem;
+}
+.modal-stat{
+  background:var(--ash-m);
+  border:0.5px solid var(--border);
+  border-radius:var(--r);
+  padding:12px 8px;
+  text-align:center;
+}
+.modal-stat-val{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:28px;color:var(--bone);
+  letter-spacing:.02em;line-height:1;
+}
+.modal-stat-val.positive{color:var(--green-l)}
+.modal-stat-val.negative{color:var(--red-l)}
+.modal-stat-lbl{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9px;color:var(--sand-d);
+  text-transform:uppercase;letter-spacing:.06em;
+  margin-top:4px;
+}
+
+.modal-section-title{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;font-weight:700;
+  color:var(--sand-d);text-transform:uppercase;
+  letter-spacing:.1em;margin-bottom:10px;
+}
+
+.modal-bar-row{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:8px;
+}
+.modal-bar-label{
+  font-size:13px;min-width:140px;color:var(--bone);
+}
+.modal-bar-track{
+  flex:1;height:6px;
+  background:var(--ash-m);
+  border-radius:3px;
+  overflow:hidden;
+}
+.modal-bar-fill{
+  height:100%;border-radius:3px;
+  transition:width .5s ease;
+}
+.modal-bar-fill.cut{background:linear-gradient(90deg,var(--rust-d),var(--rust-l))}
+.modal-bar-fill.blunt{background:linear-gradient(90deg,#5a5040,var(--sand-d))}
+.modal-bar-fill.blood{background:linear-gradient(90deg,var(--red),var(--red-l))}
+.modal-bar-fill.reach{background:linear-gradient(90deg,var(--blue),var(--blue-l))}
+.modal-bar-fill.attack{background:linear-gradient(90deg,var(--red),var(--red-l))}
+.modal-bar-fill.defense{background:linear-gradient(90deg,var(--green),var(--green-l))}
+.modal-bar-fill.speed{background:linear-gradient(90deg,var(--teal),var(--teal-l))}
+.modal-bar-fill.precision{background:linear-gradient(90deg,var(--gold),var(--gold-l))}
+.modal-bar-fill.reload{background:linear-gradient(90deg,var(--purple),var(--purple-l))}
+.modal-bar-val{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;color:var(--sand-d);
+  min-width:44px;text-align:right;
+}
+
+.modal-bonuses{
+  margin-top:1rem;
+  padding:12px 14px;
+  background:rgba(26,122,98,.08);
+  border:0.5px solid rgba(58,186,160,.2);
+  border-radius:var(--r);
+}
+.modal-bonuses-title{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;font-weight:700;
+  color:var(--teal-l);text-transform:uppercase;
+  letter-spacing:.08em;margin-bottom:6px;
+}
+.modal-bonus-item{
+  font-size:13px;color:var(--teal-l);
+  line-height:1.5;
+  padding-left:12px;
+  position:relative;
+}
+.modal-bonus-item::before{
+  content:'▸';position:absolute;left:0;color:var(--teal-l);
+}
+
+.modal-sources{
+  margin-top:1rem;
+  padding:12px 14px;
+  background:rgba(42,88,120,.12);
+  border:0.5px solid rgba(90,154,202,.22);
+  border-radius:var(--r);
+}
+.modal-sources-title{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;font-weight:700;
+  color:var(--blue-l);text-transform:uppercase;
+  letter-spacing:.08em;margin-bottom:10px;
+}
+.modal-sources-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:10px;
+}
+.modal-source-card{
+  display:block;
+  padding:10px;
+  border-radius:var(--r);
+  border:0.5px solid rgba(90,154,202,.18);
+  background:rgba(5,18,26,.35);
+  color:var(--bone);
+  text-decoration:none;
+}
+.modal-source-card:hover{border-color:rgba(90,154,202,.45)}
+.modal-source-zone{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;color:var(--blue-l);
+  text-transform:uppercase;letter-spacing:.06em;
+}
+.modal-source-local{
+  margin-top:4px;
+  font-size:14px;font-weight:600;color:var(--bone);
+}
+.modal-source-meta{
+  margin-top:6px;
+  font-size:12px;color:var(--sand-d);line-height:1.5;
+}
+
+/* ===== COMPARISON TABLE ===== */
+.compare-section{margin-top:2.5rem}
+.compare-table{
+  width:100%;border-collapse:collapse;font-size:13px;
+}
+.compare-table th{
+  text-align:left;padding:10px 12px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;color:var(--sand-d);text-transform:uppercase;letter-spacing:.06em;
+  border-bottom:1px solid var(--border2);font-weight:400;
+  cursor:pointer;user-select:none;
+  transition:color .15s;
+  white-space:nowrap;
+}
+.compare-table th:hover{color:var(--rust-l)}
+.compare-table th.sorted{color:var(--rust-l)}
+.compare-table th .sort-arrow{
+  display:inline-block;margin-left:4px;font-size:8px;
+  opacity:0;transition:opacity .15s;
+}
+.compare-table th.sorted .sort-arrow{opacity:1}
+.compare-table td{
+  padding:9px 12px;border-bottom:0.5px solid var(--border);
+  color:var(--sand-d);vertical-align:middle;
+  transition:all .15s;
+}
+.compare-table tr:hover td{background:rgba(200,184,154,.04);color:var(--bone)}
+.compare-table tr:last-child td{border-bottom:none}
+.compare-table .hl{color:var(--bone);font-weight:600}
+.compare-table .good{color:var(--green-l)}
+.compare-table .bad{color:var(--red-l)}
+.compare-table .med{color:var(--gold-l)}
+.compare-table .weapon-row{cursor:pointer}
+.compare-table .weapon-thumb{
+  width:28px;height:28px;object-fit:contain;
+  vertical-align:middle;margin-right:8px;
+  filter:drop-shadow(0 1px 3px rgba(0,0,0,.3));
+}
+
+/* ===== VIEW TOGGLE ===== */
+.view-toggle{
+  display:flex;gap:4px;
+  background:var(--ash-m);
+  border:0.5px solid var(--border2);
+  border-radius:var(--r);
+  padding:3px;
+}
+.view-btn{
+  padding:5px 10px;
+  border:none;border-radius:4px;
+  background:transparent;
+  color:var(--sand-d);
+  font-size:14px;
+  cursor:pointer;
+  transition:all .15s;
+  display:flex;align-items:center;justify-content:center;
+}
+.view-btn:hover{color:var(--bone)}
+.view-btn.active{background:var(--rust);color:var(--bone)}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--ash-l)}
+::-webkit-scrollbar-thumb{background:var(--ash-m);border-radius:2px}
+::-webkit-scrollbar-thumb:hover{background:var(--sand-d)}
+
+/* ===== INFO CALLOUTS ===== */
+.tip{background:rgba(192,128,48,.1);border-left:3px solid var(--gold-l);
+  border-radius:0 var(--r) var(--r) 0;padding:11px 15px;
+  font-size:13px;color:var(--gold-l);line-height:1.6;margin-bottom:12px}
+.info-box{background:rgba(42,88,120,.12);border-left:3px solid var(--blue-l);
+  border-radius:0 var(--r) var(--r) 0;padding:11px 15px;
+  font-size:13px;color:var(--blue-l);line-height:1.6;margin-bottom:1.5rem}
+
+/* ===== EXTRA SECTIONS ===== */
+.catalog-extra{margin-bottom:1.5rem}
+.extra-block{
+  background:var(--ash-l);
+  border:0.5px solid var(--border2);
+  border-radius:var(--r-lg);
+  padding:1.25rem;
+  margin-bottom:1rem;
+}
+.extra-kicker{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;
+  color:var(--rust-l);
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  margin-bottom:8px;
+}
+.extra-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:32px;
+  letter-spacing:.03em;
+  color:var(--bone);
+  line-height:1;
+}
+.extra-desc{
+  margin-top:8px;
+  font-size:13px;
+  color:var(--sand-d);
+  line-height:1.6;
+  max-width:720px;
+}
+.ammo-grid,
+.note-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1rem;
+  margin-top:1rem;
+}
+.ammo-card,
+.note-card{
+  background:var(--ash);
+  border:0.5px solid var(--border);
+  border-radius:var(--r);
+  padding:14px;
+}
+.ammo-card-top{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.ammo-thumb{
+  width:56px;
+  height:56px;
+  border-radius:var(--r);
+  background:var(--ash-m);
+  border:0.5px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.ammo-thumb img{
+  width:42px;
+  height:42px;
+  object-fit:contain;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.35));
+}
+.ammo-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:22px;
+  letter-spacing:.03em;
+  color:var(--bone);
+  line-height:1;
+}
+.ammo-used{
+  margin-top:4px;
+  font-size:11px;
+  color:var(--sand-d);
+  line-height:1.5;
+}
+.ammo-meta{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+  margin-top:12px;
+}
+.ammo-stat{
+  background:var(--ash-m);
+  border:0.5px solid var(--border);
+  border-radius:4px;
+  padding:8px 6px;
+  text-align:center;
+}
+.ammo-stat-val{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:18px;
+  color:var(--bone);
+  line-height:1;
+}
+.ammo-stat-lbl{
+  margin-top:3px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9px;
+  color:var(--sand-d);
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+.note-card h3{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:24px;
+  letter-spacing:.03em;
+  color:var(--bone);
+}
+.note-card p{
+  margin-top:6px;
+  font-size:13px;
+  color:var(--sand-d);
+  line-height:1.6;
+}
+
+/* ===== NO RESULTS ===== */
+.no-results{
+  text-align:center;padding:3rem 1rem;
+  color:var(--sand-d);
+}
+.no-results-icon{font-size:48px;margin-bottom:12px;opacity:.4}
+.no-results-text{font-size:14px;line-height:1.6}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .weapons-grid{grid-template-columns:1fr}
+  .controls-grid{grid-template-columns:1fr 1fr}
+  .modal-hero{flex-direction:column;text-align:center;gap:16px}
+  .modal-desc{max-width:100%}
+  .hero{min-height:180px;padding:1.5rem 1rem 1.5rem}
+  .nav a,.nav-btn{padding:12px 12px;font-size:11px}
+  .sort-bar{flex-direction:column;align-items:stretch;gap:8px}
+  .results-count{margin-left:0}
+  .ammo-meta{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:480px){
+  .controls-grid{grid-template-columns:1fr}
+  .weapon-card-stats{grid-template-columns:repeat(3,1fr)}
+  .modal-stats-grid{grid-template-columns:repeat(3,1fr)}
+  .catalog-tabs{flex-direction:column}
+}
+
+/* ===== TRANSITIONS FOR CARDS ===== */
+.weapon-card{
+  opacity:0;
+  animation:cardIn .35s ease forwards;
+}
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.weapon-card:nth-child(1){animation-delay:.05s}
+.weapon-card:nth-child(2){animation-delay:.1s}
+.weapon-card:nth-child(3){animation-delay:.15s}
+.weapon-card:nth-child(4){animation-delay:.2s}
+.weapon-card:nth-child(5){animation-delay:.25s}
+.weapon-card:nth-child(6){animation-delay:.3s}
+
+/* ===== RANK INDICATOR ===== */
+.rank-badge{
+  position:absolute;top:12px;right:12px;
+  width:28px;height:28px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:14px;letter-spacing:.03em;
+  z-index:1;
+}
+.rank-1{background:var(--gold);color:var(--ink)}
+.rank-2{background:var(--sand-d);color:var(--ink)}
+.rank-3{background:rgba(184,92,42,.8);color:var(--bone)}
+.rank-other{background:var(--ash-m);color:var(--sand-d);border:0.5px solid var(--border2)}
+
+/* ===== UNIFIED SITE NAV ===== */
+.site-nav{position:sticky;top:0;z-index:500;background:rgba(10,9,8,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(200,184,154,.18)}
+.site-nav-inner{display:flex;align-items:center;padding:0 1.5rem;min-height:48px}
+.site-nav-brand{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:.06em;color:#f5ede0;text-decoration:none;padding:13px 0;flex-shrink:0;margin-right:18px}
+.site-nav-brand em{color:#d4784a;font-style:normal}
+.site-nav-vbar{width:1px;height:22px;background:rgba(200,184,154,.2);flex-shrink:0;margin-right:4px}
+.site-nav-links{display:flex;align-items:center;flex:1;overflow-x:auto;scrollbar-width:none}
+.site-nav-links::-webkit-scrollbar{display:none}
+.site-nav-link{position:relative;display:inline-flex;align-items:center;padding:14px 16px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8c7a62;text-decoration:none;white-space:nowrap;transition:color .18s;flex-shrink:0}
+.site-nav-link::after{content:'';position:absolute;bottom:0;left:8px;right:8px;height:2px;background:#d4784a;transform:scaleX(0);transform-origin:center;transition:transform .22s cubic-bezier(.4,0,.2,1)}
+.site-nav-link:hover{color:#f0e4cc}
+.site-nav-link.active{color:#d4784a}
+.site-nav-link.active::after{transform:scaleX(1)}
+.site-nav-vsep{width:1px;height:16px;background:rgba(200,184,154,.12);flex-shrink:0}
+/* ===== PARTNER TICKER ===== */
+.partner-ticker{background:#080706;border-bottom:1px solid rgba(200,184,154,.08);display:flex;align-items:center;height:34px;overflow:hidden;flex-shrink:0}
+.ticker-badge{flex-shrink:0;display:flex;align-items:center;gap:7px;padding:0 14px;height:100%;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#d4784a;border-right:1px solid rgba(212,120,74,.22);background:linear-gradient(90deg,rgba(184,92,42,.14),rgba(184,92,42,.04));white-space:nowrap}
+.ticker-badge-dot{width:5px;height:5px;border-radius:50%;background:#d4784a;animation:td-pulse 2.4s ease-in-out infinite;flex-shrink:0}
+@keyframes td-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.65)}}
+.ticker-track{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,black 56px,black calc(100% - 56px),transparent);mask-image:linear-gradient(to right,transparent,black 56px,black calc(100% - 56px),transparent)}
+.ticker-scroll{display:flex;align-items:center;width:max-content;animation:td-scroll 40s linear infinite}
+.ticker-scroll:hover{animation-play-state:paused}
+@keyframes td-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{display:inline-flex;align-items:center;gap:9px;padding:0 28px;text-decoration:none;transition:opacity .2s;flex-shrink:0}
+.ticker-item:hover{opacity:.7}
+.ticker-yt-logo{display:flex;align-items:center;justify-content:center;width:22px;height:15px;background:#FF0000;border-radius:3px;flex-shrink:0}
+.ticker-yt-logo svg{width:10px;height:10px;fill:#fff}
+.ticker-tag{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:#8c7a62;background:rgba(200,184,154,.08);border:.5px solid rgba(200,184,154,.12);border-radius:2px;padding:1px 5px;flex-shrink:0}
+.ticker-name{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;color:#f0e4cc;letter-spacing:.02em;flex-shrink:0}
+.ticker-arrow{color:#d4784a;font-size:11px;flex-shrink:0}
+.ticker-sep{color:rgba(200,184,154,.25);font-size:11px;flex-shrink:0}
+.ticker-desc{font-family:'IBM Plex Sans',sans-serif;font-size:11px;color:#8c7a62;flex-shrink:0}
+.ticker-gem{color:rgba(212,120,74,.3);font-size:13px;padding:0 20px;flex-shrink:0}
+@media(max-width:640px){.site-nav-brand{font-size:17px}.site-nav-link{padding:12px 10px;font-size:10px}.ticker-desc,.ticker-sep{display:none}.ticker-badge{padding:0 10px;font-size:8px}}
+</style>
+</head>
+<body>
+
+<!-- ===== UNIFIED SITE NAV ===== -->
+<nav class="site-nav">
+  <div class="site-nav-inner">
+    <a href="index.html" class="site-nav-brand">KENSHI<em>BR</em></a>
+    <div class="site-nav-vbar"></div>
+    <div class="site-nav-links">
+      <a href="index.html" class="site-nav-link">Início</a>
+      <div class="site-nav-vsep"></div>
+      <a href="mapa.html" class="site-nav-link">Mapa</a>
+      <div class="site-nav-vsep"></div>
+      <a href="itens-hub.html" class="site-nav-link active">Itens</a>
+      <div class="site-nav-vsep"></div>
+      <a href="kenshi_toolkit.html" class="site-nav-link">Toolkit</a>
+    </div>
+  </div>
+</nav>
+<div class="partner-ticker">
+  <div class="ticker-badge"><div class="ticker-badge-dot"></div>Parceiros</div>
+  <div class="ticker-track">
+    <div class="ticker-scroll">
+      <a href="https://www.youtube.com/@APranchetaDoTT" target="_blank" rel="noopener" class="ticker-item"><div class="ticker-yt-logo"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.03 0 11.83 0 11.83s0 3.8.5 5.64a3.02 3.02 0 0 0 2.12 2.14C4.46 20.16 12 20.16 12 20.16s7.54 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14c.5-1.84.5-5.64.5-5.64s0-3.8-.5-5.64zM9.75 15.02V8.64l6.28 3.19-6.28 3.19z"/></svg></div><span class="ticker-tag">Canal</span><span class="ticker-name">A Prancheta do TT</span><span class="ticker-arrow">↗</span><span class="ticker-sep">—</span><span class="ticker-desc">Estratégia, Builds e Lore de Kenshi</span></a>
+      <span class="ticker-gem">✦</span>
+      <a href="https://www.youtube.com/@APranchetaDoTT" target="_blank" rel="noopener" class="ticker-item"><div class="ticker-yt-logo"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.03 0 11.83 0 11.83s0 3.8.5 5.64a3.02 3.02 0 0 0 2.12 2.14C4.46 20.16 12 20.16 12 20.16s7.54 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14c.5-1.84.5-5.64.5-5.64s0-3.8-.5-5.64zM9.75 15.02V8.64l6.28 3.19-6.28 3.19z"/></svg></div><span class="ticker-tag">Canal</span><span class="ticker-name">A Prancheta do TT</span><span class="ticker-arrow">↗</span><span class="ticker-sep">—</span><span class="ticker-desc">Estratégia, Builds e Lore de Kenshi</span></a>
+      <span class="ticker-gem">✦</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">// kenshi.br — itens & armas</div>
+    <h1>ITEN<em>S</em></h1>
+    <p class="hero-sub">Catálogo comparativo de armas corpo a corpo e à distância. Alterne entre abas, compare atributos e monte loadouts mais inteligentes para o squad.</p>
+  </div>
+  <div class="hero-badge">katanas + sabres + hastes + pesadas + hackers + impacto + bestas</div>
+</div>
+
+
+<div class="wrap">
+
+  <!-- PAGE HEADER -->
+  <div class="pg-header">
+    <div class="eye" id="catalog-eye">// catalogo de armas</div>
+    <h2 id="catalog-title">Sabres</h2>
+    <p id="catalog-desc">Armas de lamina pesada focadas em dano de corte com bonus defensivo. Ideais para tanques e combatentes de linha de frente.</p>
+  </div>
+
+  <div class="catalog-tabs" id="catalog-tabs">
+    <button class="catalog-tab active" data-catalog="katanas" onclick="setCatalog('katanas')">Katanas</button>
+    <button class="catalog-tab" data-catalog="sabres" onclick="setCatalog('sabres')">Sabres</button>
+    <button class="catalog-tab" data-catalog="polearms" onclick="setCatalog('polearms')">Armas de Haste</button>
+    <button class="catalog-tab" data-catalog="heavy" onclick="setCatalog('heavy')">Pesadas</button>
+    <button class="catalog-tab" data-catalog="hackers" onclick="setCatalog('hackers')">Hackers</button>
+    <button class="catalog-tab" data-catalog="blunt" onclick="setCatalog('blunt')">Impacto</button>
+    <button class="catalog-tab" data-catalog="ranged" onclick="setCatalog('ranged')">À Distância</button>
+  </div>
+
+  <div class="info-box" id="catalog-tip"></div>
+
+  <div class="catalog-extra" id="catalog-extra"></div>
+
+  <!-- CONTROLS -->
+  <div class="controls-panel" id="controls-panel">
+    <div class="controls-title">
+      <svg viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>
+      Filtros & Ordenação
+    </div>
+    <div class="controls-grid" id="controls-grid"></div>
+  </div>
+
+  <!-- SORT BUTTONS BAR -->
+  <div class="sort-bar">
+    <label>Vista:</label>
+    <div class="view-toggle">
+      <button class="view-btn active" id="view-cards" onclick="setView('cards')" title="Cards">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 11h5V5H4v6zm0 7h5v-6H4v6zm6 0h5v-6h-5v6zm6 0h5v-6h-5v6zm-6-7h5V5h-5v6zm6-6v6h5V5h-5z"/></svg>
+      </button>
+      <button class="view-btn" id="view-table" onclick="setView('table')" title="Tabela">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3v18h18V3H3zm8 16H5v-6h6v6zm0-8H5V5h6v6zm8 8h-6v-6h6v6zm0-8h-6V5h6v6z"/></svg>
+      </button>
+    </div>
+    <span class="results-count" id="results-count">0 armas encontradas</span>
+  </div>
+
+  <!-- CARDS VIEW -->
+  <div class="weapons-grid" id="weapons-grid">
+    <!-- Rendered by JS -->
+  </div>
+
+  <!-- TABLE VIEW -->
+  <div style="overflow-x:auto;display:none" id="weapons-table-wrap">
+    <table class="compare-table" id="weapons-table">
+      <thead>
+        <tr id="weapons-head"></tr>
+      </thead>
+      <tbody id="weapons-tbody"></tbody>
+    </table>
+  </div>
+
+  <!-- COMPARISON SECTION -->
+  <div class="compare-section">
+    <div class="pg-header" style="margin-top:2rem">
+      <div class="eye">// comparativo rapido</div>
+      <h2 id="ranking-title">Ranking por Atributo</h2>
+      <p id="ranking-desc">Veja qual arma lidera em cada categoria. Clique nos cabecalhos da tabela para reordenar.</p>
+    </div>
+
+    <div style="overflow-x:auto">
+      <table class="compare-table" id="ranking-table">
+        <thead>
+          <tr id="ranking-head"></tr>
+        </thead>
+        <tbody id="ranking-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===== DETAIL MODAL ===== -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()" title="Fechar">✕</button>
+    <div class="modal-hero">
+      <div class="modal-img" id="modal-img"></div>
+      <div>
+        <div class="modal-subtitle" id="modal-class"></div>
+        <div class="modal-title" id="modal-name"></div>
+        <div class="modal-desc" id="modal-desc"></div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section-title">Atributos Principais</div>
+      <div class="modal-stats-grid" id="modal-stats"></div>
+
+      <div class="modal-section-title" style="margin-top:1.25rem">Multiplicadores de Dano</div>
+      <div id="modal-bars"></div>
+
+      <div id="modal-bonuses-wrap"></div>
+      <div id="modal-sources-wrap"></div>
+    </div>
+  </div>
+</div>
+
+<script src="kenshi-reference-data.js"></script>
+<script src="kenshi-map-data.js"></script>
+<script src="itens-data.js"></script>
+<script src="itens.js"></script>
+</body>
+</html>

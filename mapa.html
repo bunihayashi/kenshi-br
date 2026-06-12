@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kenshi BR - Mapa Interativo</title>
+<meta name="description" content="Mapa interativo de Kenshi com itens, artefatos e locais ligados ao resto do site.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sand:#c8b89a;--sand-l:#f0e4cc;--sand-d:#8c7a62;
+  --rust:#b85c2a;--rust-l:#d4784a;--rust-d:#7a3a18;
+  --ash:#1e1b18;--ash-l:#2e2a24;--ash-m:#3d3830;
+  --bone:#f5ede0;--bone-d:#e0d4c0;
+  --green:#3a7a42;--green-l:#5aaa62;
+  --blue:#2a5878;--blue-l:#5a9aca;
+  --gold:#c08030;--gold-l:#e0b060;
+  --teal:#1a7a62;--teal-l:#3abaa0;
+  --border:rgba(200,184,154,.15);
+  --border2:rgba(200,184,154,.28);
+  --r:8px;--r-lg:16px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'IBM Plex Sans',sans-serif;
+  background:var(--ash);
+  color:var(--bone);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  pointer-events:none;z-index:9999;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px;
+}
+
+/* Header & Nav (Premium aesthetics) */
+.hero{
+  position:relative;
+  min-height:200px;
+  display:flex;align-items:flex-end;
+  padding:2.5rem 2rem 1.5rem;
+  background:var(--ash);
+  border-bottom:1px solid var(--border2);
+  overflow:hidden;
+}
+.hero::after{
+  content:'';
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 80% 30%, rgba(90,154,202,.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 90%, rgba(212,120,74,.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero-lines{
+  position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(200,184,154,.04) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(200,184,154,.04) 40px);
+}
+.hero-content{position:relative;z-index:1}
+.hero-eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;color:var(--blue-l);
+  letter-spacing:.2em;text-transform:uppercase;
+  margin-bottom:10px;
+}
+.hero h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(48px,8vw,80px);
+  line-height:.92;letter-spacing:.03em;
+  text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+.hero h1 em{color:var(--rust-l);font-style:normal}
+.hero-sub{
+  max-width:640px;
+  margin-top:12px;
+  color:var(--sand-d);
+  font-size:15px;line-height:1.6;
+}
+.hero-badge{
+  position:absolute;right:2rem;bottom:2rem;
+  z-index:1;
+  padding:6px 12px;border-radius:4px;
+  background:rgba(200,184,154,0.1);
+  border: 1px solid var(--border2);
+  color:var(--sand-l);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  backdrop-filter: blur(8px);
+}
+.nav{
+  display:flex;align-items:center;gap:0;
+  background:rgba(46,42,36,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom:1px solid var(--border2);
+  position:sticky;top:0;z-index:100;
+  overflow-x:auto;
+}
+.nav a{
+  position:relative;
+  display:block;
+  flex-shrink:0;
+  padding:16px 24px;
+  color:var(--sand-d);
+  text-decoration:none;
+  white-space:nowrap;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+  transition:all .2s ease;
+}
+.nav a::after{
+  content:'';
+  position:absolute;left:0;right:0;bottom:0;height:2px;
+  background:var(--rust-l);transform:scaleX(0);
+  transition:transform .3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.nav a:hover{color:var(--bone);background:rgba(200,184,154,.08)}
+.nav a.active{color:var(--rust-l);background:rgba(212,120,74,.05)}
+.nav a.active::after{transform:scaleX(1)}
+.nav-sep{width:1px;height:30px;background:var(--border);flex-shrink:0}
+
+/* Map Shell & Layout */
+.wrap{
+  max-width:1600px;
+  margin:0 auto;
+  padding:1.5rem 1.25rem 2rem;
+}
+.top-note{
+  margin-bottom:1rem;
+  padding:14px 18px;
+  border-left:4px solid var(--rust-l);
+  border-radius:0 var(--r) var(--r) 0;
+  background:rgba(212,120,74,.08);
+  color:var(--bone-d);
+  font-size:14px;line-height:1.6;
+}
+.map-shell{
+  display:grid;
+  grid-template-columns:360px minmax(0,1fr);
+  gap:1.5rem;
+  align-items:start;
+}
+
+/* Sidebar & Panels */
+.sidebar{
+  position:sticky;top:82px;
+  display:flex;flex-direction:column;gap:1.25rem;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  padding-right: 8px;
+}
+.sidebar::-webkit-scrollbar { width: 6px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+.panel{
+  background:rgba(46,42,36,0.6);
+  backdrop-filter: blur(16px);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:1.25rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+.panel-kicker{
+  margin-bottom:10px;
+  color:var(--rust-l);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  display: flex; align-items: center; gap: 8px;
+}
+.panel-kicker::before {
+  content: ''; width: 12px; height: 1px; background: var(--rust-l);
+}
+.panel h2,.panel h3{
+  font-family:'Bebas Neue',sans-serif;
+  letter-spacing:.04em;
+  line-height:1;
+}
+.panel h2{font-size:36px; padding-bottom: 12px; border-bottom: 1px solid var(--border);}
+.panel h3{font-size:30px}
+
+/* Controls */
+.control-grid{
+  display:grid;gap:1rem; margin-top: 1rem;
+}
+label{
+  display:block;
+  margin-bottom:6px;
+  color:var(--sand-d);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+}
+input,select,button{font:inherit;}
+input,select{
+  width:100%;
+  padding:12px 14px;
+  color:var(--bone);
+  background:rgba(18,15,13,0.6);
+  border:1px solid var(--border2);
+  border-radius:var(--r);
+  transition: all 0.2s;
+}
+input:focus,select:focus{
+  outline:none;border-color:var(--rust-l); background:rgba(18,15,13,0.8);
+  box-shadow: 0 0 0 3px rgba(212,120,74,0.15);
+}
+.control-actions{
+  display:flex;gap:.75rem;flex-wrap:wrap; margin-top: 1rem;
+}
+.primary-btn,.mini-btn{
+  border:none;
+  border-radius:var(--r);
+  cursor:pointer;
+  transition:all .2s;
+}
+.primary-btn{
+  padding:12px 16px;
+  background:linear-gradient(135deg, var(--rust) 0%, var(--rust-d) 100%);
+  color:var(--bone);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  box-shadow: 0 4px 12px rgba(184, 92, 42, 0.2);
+}
+.primary-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(184, 92, 42, 0.3);
+  filter:brightness(1.1);
+}
+.mini-btn{
+  padding:8px 12px;
+  background:rgba(61,56,48,0.5);
+  color:var(--bone);
+  border:1px solid var(--border);
+  font-size:13px;
+}
+.mini-btn:hover { background: var(--ash-m); border-color: var(--sand-d); }
+
+.summary-line{
+  margin-top:12px;
+  color:var(--sand-l);
+  font-size:14px;line-height:1.5;
+}
+.legend{
+  display:flex;gap:10px;flex-wrap:wrap;
+  margin-top:16px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border2);
+}
+.legend-item{
+  display:flex;align-items:center;gap:8px;
+  padding:6px 10px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:rgba(200,184,154,.04);
+  color:var(--bone-d);
+  font-size:12px; transition: all 0.2s;
+}
+.legend-item:hover { background:rgba(200,184,154,.08); border-color: var(--sand-d); }
+.legend-dot{
+  width:12px;height:12px;border-radius:999px;display:inline-block;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Results */
+.results-list{
+  display:grid;gap:1rem;
+  max-height:28rem;overflow:auto;
+  padding-right:6px;
+}
+.results-list::-webkit-scrollbar { width: 4px; }
+.results-list::-webkit-scrollbar-track { background: transparent; }
+.results-list::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+.result-card{
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  background:rgba(18,15,13,0.4);
+  color:inherit;
+  text-align:left;
+  padding:14px;
+  cursor:pointer;
+  transition:all .2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+.result-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--card-color, var(--border2));
+  transition: width 0.2s;
+}
+.result-card:hover,.result-card.active{
+  border-color:rgba(212,120,74,.4);
+  background:rgba(200,184,154,.03);
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(0,0,0,.3);
+}
+.result-card.active::before { width: 6px; background: var(--rust-l); }
+
+.result-card-top{
+  display:flex;gap:8px;flex-wrap:wrap;
+  margin-bottom:10px; padding-left: 8px;
+}
+.type-pill,.zone-pill{
+  display:inline-flex;align-items:center;
+  min-height:24px;
+  padding:4px 10px;border-radius:4px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;letter-spacing:.06em;text-transform:uppercase;
+  font-weight: bold;
+}
+.zone-pill{
+  background:rgba(200,184,154,.1);
+  color:var(--sand-l);
+}
+.result-card-title{
+  color:var(--bone);
+  font-size:18px;font-weight:600;
+  padding-left: 8px; margin-bottom: 6px;
+}
+.result-card-body{
+  color:var(--sand-d);
+  font-size:13px;line-height:1.5;
+  padding-left: 8px;
+}
+.result-card-meta{
+  display:flex;justify-content:space-between;gap:12px;
+  margin-top:12px; padding-top: 10px;
+  border-top: 1px solid var(--border);
+  color:var(--rust-l);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px; margin-left: 8px;
+}
+
+/* Detail Panel */
+.detail-empty,.empty-state{
+  padding:20px;
+  border:1px dashed var(--border2);
+  border-radius:var(--r);
+  color:var(--sand-d);
+  background: rgba(0,0,0,0.1);
+  font-size:14px;line-height:1.6; text-align: center;
+}
+.detail-header{
+  display:flex;justify-content:space-between;gap:12px;align-items:flex-start;
+  margin-bottom: 12px;
+}
+.detail-kicker{
+  color:var(--blue-l);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:8px;
+}
+.detail-link{
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 8px 12px;
+  background: rgba(224, 176, 96, 0.1);
+  border: 1px solid rgba(224, 176, 96, 0.3);
+  border-radius: 4px;
+  color:var(--gold-l);
+  text-decoration:none;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;white-space:nowrap;
+  transition: all 0.2s;
+}
+.detail-link:hover {
+  background: rgba(224, 176, 96, 0.2);
+  transform: translateY(-1px);
+}
+.detail-copy{
+  color:var(--bone-d);
+  font-size:15px;line-height:1.6;
+  padding: 12px; background: rgba(0,0,0,0.2); border-radius: var(--r);
+}
+.detail-section{margin-top:1.25rem}
+.detail-label{
+  margin-bottom:10px;
+  color:var(--sand-l);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  border-bottom: 1px solid var(--border); padding-bottom: 6px;
+}
+.loot-grid,.detail-actions{
+  display:flex;gap:10px;flex-wrap:wrap;
+}
+.loot-chip{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid var(--border2);
+  border-radius:4px;
+  padding:8px 12px;
+  background:rgba(30,27,24,0.8);
+  color:var(--bone);
+  cursor:pointer;
+  font-size:13px; font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.loot-chip:hover {
+  border-color: var(--rust-l); background: rgba(212,120,74,0.1);
+  transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.loot-chip span{
+  color:var(--gold-l);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+}
+.empty-inline{color:var(--sand-d);font-size:14px; font-style: italic;}
+
+/* Leaflet Map Area */
+.map-stage{
+  height: calc(100vh - 100px);
+  position: sticky; top: 84px;
+  background:#0f0d0b;
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  position:relative;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+.map-stage::after{
+  content:'';
+  position:absolute;inset:0;
+  pointer-events:none; z-index: 500;
+  border-radius: var(--r-lg);
+  box-shadow: inset 0 0 60px rgba(0,0,0,0.5);
+}
+#kenshi-map{
+  width:100%;
+  height:100%;
+  background:#0b0a09;
+  z-index: 10;
+}
+.map-caption{
+  position:absolute;left:20px;bottom:24px;z-index:1000;
+  max-width:340px;
+  padding:12px 16px;
+  border:1px solid rgba(200,184,154,.2);
+  border-radius:var(--r);
+  background:rgba(20,18,15,.85);
+  backdrop-filter: blur(8px);
+  color:var(--sand-l);
+  font-size:13px;line-height:1.6;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+/* Leaflet Customizations */
+.leaflet-container {
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: #0b0a09;
+}
+.leaflet-control-zoom {
+  border: 1px solid rgba(200,184,154,0.3) !important;
+  border-radius: 6px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5) !important;
+}
+.leaflet-control-zoom a {
+  background: rgba(30,27,24,0.9) !important;
+  color: var(--bone) !important;
+  border-bottom: 1px solid rgba(200,184,154,0.2) !important;
+}
+.leaflet-control-zoom a:hover {
+  background: rgba(60,55,50,0.9) !important;
+  color: var(--rust-l) !important;
+}
+
+/* Custom Marker Styles */
+.custom-marker {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex !important; align-items: center; justify-content: center;
+}
+.custom-marker:hover {
+  transform: scale(1.15); z-index: 1000 !important;
+}
+.marker-core {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  border: 2px solid #1e1b18;
+  box-shadow: 0 0 10px rgba(0,0,0,0.8);
+  position: relative;
+  transition: all 0.2s;
+}
+.custom-marker.active-marker .marker-core {
+  transform: scale(1.4);
+  border-color: var(--bone);
+  box-shadow: 0 0 20px rgba(212,120,74,0.8);
+}
+.custom-marker.dimmed {
+  opacity: 0.3; filter: grayscale(80%);
+}
+.marker-label {
+  position: absolute;
+  top: 18px; left: 50%; transform: translateX(-50%);
+  background: rgba(15,14,12,0.9);
+  border: 1px solid;
+  padding: 4px 8px; border-radius: 4px;
+  color: var(--bone);
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+  font-weight: bold; text-transform: uppercase; white-space: nowrap;
+  pointer-events: none; opacity: 0; transition: opacity 0.2s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+}
+.custom-marker:hover .marker-label,
+.custom-marker.always-show-label .marker-label,
+.custom-marker.active-marker .marker-label {
+  opacity: 1;
+}
+
+/* Leaflet Popup Styling to match theme */
+.leaflet-popup-content-wrapper {
+  background: rgba(30,27,24,0.95);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  color: var(--bone);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  padding: 0;
+}
+.leaflet-popup-tip {
+  background: rgba(30,27,24,0.95);
+  border-top: 1px solid var(--border2); border-left: 1px solid var(--border2);
+}
+.leaflet-popup-content { margin: 14px; line-height: 1.5; font-size: 14px; }
+.popup-title {
+  font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--rust-l); margin-bottom: 4px;
+  letter-spacing: 0.05em; line-height: 1;
+}
+.popup-zone { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--sand-d); text-transform: uppercase; margin-bottom: 8px;}
+.popup-btn {
+  display: block; width: 100%; text-align: center;
+  margin-top: 10px; padding: 6px 0;
+  background: rgba(200,184,154,0.1); border: 1px solid var(--border); border-radius: 4px;
+  color: var(--gold-l); font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-decoration: none; text-transform: uppercase;
+}
+.popup-btn:hover { background: rgba(200,184,154,0.2); color: var(--bone); }
+.leaflet-container a.leaflet-popup-close-button {
+  color: var(--sand-d); padding: 8px 8px 0 0; font-size: 16px;
+}
+.leaflet-container a.leaflet-popup-close-button:hover { color: var(--rust-l); }
+
+
+@media (max-width: 1040px){
+  .map-shell{grid-template-columns:1fr}
+  .sidebar{position:static; max-height: none;}
+  .map-stage{height:65vh; position: relative; top: 0;}
+}
+@media (max-width: 640px){
+  .hero{padding:2rem 1rem 1.5rem}
+  .hero-badge{display:none}
+  .wrap{padding:1rem}
+  .panel h2{font-size:28px}
+  .detail-header{flex-direction:column}
+  .map-caption{right:20px;max-width:none}
+}
+
+/* ===== UNIFIED SITE NAV ===== */
+.site-nav{position:sticky;top:0;z-index:500;background:rgba(10,9,8,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(200,184,154,.18)}
+.site-nav-inner{display:flex;align-items:center;padding:0 1.5rem;min-height:48px}
+.site-nav-brand{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:.06em;color:#f5ede0;text-decoration:none;padding:13px 0;flex-shrink:0;margin-right:18px}
+.site-nav-brand em{color:#d4784a;font-style:normal}
+.site-nav-vbar{width:1px;height:22px;background:rgba(200,184,154,.2);flex-shrink:0;margin-right:4px}
+.site-nav-links{display:flex;align-items:center;flex:1;overflow-x:auto;scrollbar-width:none}
+.site-nav-links::-webkit-scrollbar{display:none}
+.site-nav-link{position:relative;display:inline-flex;align-items:center;padding:14px 16px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8c7a62;text-decoration:none;white-space:nowrap;transition:color .18s;flex-shrink:0}
+.site-nav-link::after{content:'';position:absolute;bottom:0;left:8px;right:8px;height:2px;background:#d4784a;transform:scaleX(0);transform-origin:center;transition:transform .22s cubic-bezier(.4,0,.2,1)}
+.site-nav-link:hover{color:#f0e4cc}
+.site-nav-link.active{color:#d4784a}
+.site-nav-link.active::after{transform:scaleX(1)}
+.site-nav-vsep{width:1px;height:16px;background:rgba(200,184,154,.12);flex-shrink:0}
+/* ===== PARTNER TICKER ===== */
+.partner-ticker{background:#080706;border-bottom:1px solid rgba(200,184,154,.08);display:flex;align-items:center;height:34px;overflow:hidden;flex-shrink:0}
+.ticker-badge{flex-shrink:0;display:flex;align-items:center;gap:7px;padding:0 14px;height:100%;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#d4784a;border-right:1px solid rgba(212,120,74,.22);background:linear-gradient(90deg,rgba(184,92,42,.14),rgba(184,92,42,.04));white-space:nowrap}
+.ticker-badge-dot{width:5px;height:5px;border-radius:50%;background:#d4784a;animation:td-pulse 2.4s ease-in-out infinite;flex-shrink:0}
+@keyframes td-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.65)}}
+.ticker-track{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,black 56px,black calc(100% - 56px),transparent);mask-image:linear-gradient(to right,transparent,black 56px,black calc(100% - 56px),transparent)}
+.ticker-scroll{display:flex;align-items:center;width:max-content;animation:td-scroll 40s linear infinite}
+.ticker-scroll:hover{animation-play-state:paused}
+@keyframes td-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{display:inline-flex;align-items:center;gap:9px;padding:0 28px;text-decoration:none;transition:opacity .2s;flex-shrink:0}
+.ticker-item:hover{opacity:.7}
+.ticker-yt-logo{display:flex;align-items:center;justify-content:center;width:22px;height:15px;background:#FF0000;border-radius:3px;flex-shrink:0}
+.ticker-yt-logo svg{width:10px;height:10px;fill:#fff}
+.ticker-tag{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:#8c7a62;background:rgba(200,184,154,.08);border:.5px solid rgba(200,184,154,.12);border-radius:2px;padding:1px 5px;flex-shrink:0}
+.ticker-name{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;color:#f0e4cc;letter-spacing:.02em;flex-shrink:0}
+.ticker-arrow{color:#d4784a;font-size:11px;flex-shrink:0}
+.ticker-sep{color:rgba(200,184,154,.25);font-size:11px;flex-shrink:0}
+.ticker-desc{font-family:'IBM Plex Sans',sans-serif;font-size:11px;color:#8c7a62;flex-shrink:0}
+.ticker-gem{color:rgba(212,120,74,.3);font-size:13px;padding:0 20px;flex-shrink:0}
+@media(max-width:640px){.site-nav-brand{font-size:17px}.site-nav-link{padding:12px 10px;font-size:10px}.ticker-desc,.ticker-sep{display:none}.ticker-badge{padding:0 10px;font-size:8px}}
+</style>
+</head>
+<body>
+
+<!-- ===== UNIFIED SITE NAV ===== -->
+<nav class="site-nav">
+  <div class="site-nav-inner">
+    <a href="index.html" class="site-nav-brand">KENSHI<em>BR</em></a>
+    <div class="site-nav-vbar"></div>
+    <div class="site-nav-links">
+      <a href="index.html" class="site-nav-link">Início</a>
+      <div class="site-nav-vsep"></div>
+      <a href="mapa.html" class="site-nav-link active">Mapa</a>
+      <div class="site-nav-vsep"></div>
+      <a href="itens-hub.html" class="site-nav-link">Itens</a>
+      <div class="site-nav-vsep"></div>
+      <a href="kenshi_toolkit.html" class="site-nav-link">Toolkit</a>
+    </div>
+  </div>
+</nav>
+<div class="partner-ticker">
+  <div class="ticker-badge"><div class="ticker-badge-dot"></div>Parceiros</div>
+  <div class="ticker-track">
+    <div class="ticker-scroll">
+      <a href="https://www.youtube.com/@APranchetaDoTT" target="_blank" rel="noopener" class="ticker-item"><div class="ticker-yt-logo"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.03 0 11.83 0 11.83s0 3.8.5 5.64a3.02 3.02 0 0 0 2.12 2.14C4.46 20.16 12 20.16 12 20.16s7.54 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14c.5-1.84.5-5.64.5-5.64s0-3.8-.5-5.64zM9.75 15.02V8.64l6.28 3.19-6.28 3.19z"/></svg></div><span class="ticker-tag">Canal</span><span class="ticker-name">A Prancheta do TT</span><span class="ticker-arrow">↗</span><span class="ticker-sep">—</span><span class="ticker-desc">Estratégia, Builds e Lore de Kenshi</span></a>
+      <span class="ticker-gem">✦</span>
+      <a href="https://www.youtube.com/@APranchetaDoTT" target="_blank" rel="noopener" class="ticker-item"><div class="ticker-yt-logo"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.03 0 11.83 0 11.83s0 3.8.5 5.64a3.02 3.02 0 0 0 2.12 2.14C4.46 20.16 12 20.16 12 20.16s7.54 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14c.5-1.84.5-5.64.5-5.64s0-3.8-.5-5.64zM9.75 15.02V8.64l6.28 3.19-6.28 3.19z"/></svg></div><span class="ticker-tag">Canal</span><span class="ticker-name">A Prancheta do TT</span><span class="ticker-arrow">↗</span><span class="ticker-sep">—</span><span class="ticker-desc">Estratégia, Builds e Lore de Kenshi</span></a>
+      <span class="ticker-gem">✦</span>
+    </div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">// kenshi.br - mapa de exploraçao</div>
+    <h1>MAPA <em>ESTRATÉGICO</em></h1>
+    <p class="hero-sub">Planeje sua jornada, localize blueprints raros, acampamentos hostis e cidades vitais para a sobrevivência em Kenshi. Cada marcador te conecta ao guia.</p>
+  </div>
+  <div class="hero-badge">versão topográfica HD</div>
+</div>
+
+
+<div class="wrap">
+  <div class="top-note" id="map-note">
+    <strong>Dica:</strong> Explore o mapa livremente ou use a barra lateral para filtrar loots lendários como 'Falling Sun' e 'AI Cores'.
+  </div>
+
+  <div class="map-shell">
+    <aside class="sidebar">
+      <section class="panel">
+        <div class="panel-kicker">Filtros de Busca</div>
+        <h2>Explorar o Mundo</h2>
+        <div class="control-grid">
+          <div>
+            <label for="map-search">Buscar Local / Item</label>
+            <input id="map-search" type="text" placeholder="Ex: Mongrel, AI Core...">
+          </div>
+          <div>
+            <label for="map-zone">Zona (Bioma)</label>
+            <select id="map-zone">
+              <option value="">Todas as Zonas</option>
+            </select>
+          </div>
+          <div>
+            <label for="map-kind">Tipo de Saque</label>
+            <select id="map-kind">
+              <option value="">Qualquer Drop</option>
+            </select>
+          </div>
+          <div>
+            <label for="map-point-type">Classificação Geográfica</label>
+            <select id="map-point-type">
+              <option value="">Todos os Marcadores</option>
+            </select>
+          </div>
+        </div>
+        <div class="control-actions">
+          <button class="primary-btn" id="clear-filters">Limpar Todos Filtros</button>
+        </div>
+        <div class="summary-line" id="results-count">0 locais encontrados</div>
+        <div class="summary-line" id="results-meta">0 drops vinculados à busca</div>
+        <div class="legend" id="map-legend"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-kicker">Banco de Dados</div>
+        <div id="detail-panel" class="detail-empty">Nenhum marcador selecionado.<br><br>Clique no mapa ou busque na lista abaixo.</div>
+      </section>
+
+      <section class="panel" style="padding: 0; background: transparent; border: none; box-shadow: none;">
+        <div class="results-list" id="results-list"></div>
+      </section>
+    </aside>
+
+    <section class="map-stage">
+      <div id="kenshi-map"></div>
+      <div class="map-caption">
+        <strong>Navegação Padrão:</strong> Arraste e gire o scroll para zoom.<br>
+        Os atalhos nas informações te levam direto para o catálogo de itens do site.
+      </div>
+    </section>
+  </div>
+
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<!-- Project Files -->
+<script src="kenshi-reference-data.js"></script>
+<script src="armaduras-data.js"></script>
+<script src="kenshi-map-data.js"></script>
+<script src="mapa.js"></script>
+</body>
+</html>

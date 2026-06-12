@@ -1,0 +1,5 @@
+# Temp / scratch files
+tmp/
+
+# Stray binaries that don't belong in the repo
+*.exe

@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kenshi BR — Guias & Calculadoras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & ROOT ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sand:#c8b89a;--sand-l:#f0e4cc;--sand-d:#8c7a62;
+  --rust:#b85c2a;--rust-l:#d4784a;--rust-d:#7a3a18;
+  --ash:#1e1b18;--ash-l:#2e2a24;--ash-m:#3d3830;
+  --bone:#f5ede0;--bone-d:#e0d4c0;
+  --ink:#0f0e0c;
+  --green:#3a7a42;--green-l:#5aaa62;--green-bg:#0d1f0e;
+  --blue:#2a5878;--blue-l:#5a9aca;--blue-bg:#05121a;
+  --red:#8c3030;--red-l:#c05050;--red-bg:#1a0606;
+  --purple:#534AB7;--purple-l:#8a82d8;--purple-bg:#10103a;
+  --gold:#c08030;--gold-l:#e0b060;--gold-bg:#1a1200;
+  --teal:#1a7a62;--teal-l:#3abaa0;--teal-bg:#021510;
+  --border:rgba(200,184,154,0.15);
+  --border2:rgba(200,184,154,0.28);
+  --r:6px;--r-lg:10px;
+}
+
+/* ===== BASE ===== */
+html{scroll-behavior:smooth}
+body{
+  font-family:'IBM Plex Sans',sans-serif;
+  background:var(--ash);
+  color:var(--bone);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ===== GRAIN TEXTURE ===== */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  pointer-events:none;z-index:9999;
+  opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px;
+}
+
+/* ===== HERO ===== */
+.hero{
+  position:relative;
+  min-height:240px;
+  display:flex;align-items:flex-end;
+  padding:2.5rem 2rem 2rem;
+  background:var(--ash);
+  border-bottom:1px solid var(--border2);
+  overflow:hidden;
+}
+.hero::after{
+  content:'';
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at 70% 50%, rgba(184,92,42,0.12) 0%, transparent 65%),
+             radial-gradient(ellipse at 20% 80%, rgba(200,184,154,0.06) 0%, transparent 50%);
+}
+.hero-lines{
+  position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(200,184,154,0.04) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(200,184,154,0.04) 40px);
+}
+.hero-content{position:relative;z-index:1}
+.hero-eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;color:var(--rust-l);
+  letter-spacing:.2em;text-transform:uppercase;
+  margin-bottom:10px;
+}
+.hero h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(56px,8vw,100px);
+  line-height:.9;
+  letter-spacing:.03em;
+  color:var(--bone);
+}
+.hero h1 em{color:var(--rust-l);font-style:normal}
+.hero-sub{
+  font-size:14px;color:var(--sand-d);
+  margin-top:12px;max-width:480px;line-height:1.6;
+}
+.hero-badge{
+  position:absolute;right:2rem;bottom:2rem;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;color:var(--ash-m);
+  background:var(--sand);
+  padding:4px 10px;border-radius:2px;
+  letter-spacing:.12em;text-transform:uppercase;
+  z-index:1;
+}
+
+/* ===== NAV ===== */
+.nav{
+  display:flex;align-items:center;gap:0;
+  background:var(--ash-l);
+  border-bottom:1px solid var(--border2);
+  overflow-x:auto;
+}
+.nav-btn{
+  padding:14px 20px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--sand-d);
+  border:none;background:transparent;cursor:pointer;
+  transition:all .15s;
+  white-space:nowrap;
+  position:relative;
+  flex-shrink:0;
+}
+.nav-btn::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--rust-l);transform:scaleX(0);
+  transition:transform .2s;
+}
+.nav-btn:hover{color:var(--bone);background:rgba(200,184,154,0.05)}
+.nav-btn.active{color:var(--rust-l)}
+.nav-btn.active::after{transform:scaleX(1)}
+.nav-sep{width:1px;height:30px;background:var(--border);flex-shrink:0}
+
+/* ===== SECTIONS ===== */
+.section{display:none;min-height:60vh}
+.section.active{display:block}
+.wrap{max-width:900px;margin:0 auto;padding:2rem 1.25rem 4rem}
+
+/* ===== SHARED COMPONENTS ===== */
+.pg-header{margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.pg-header .eye{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;color:var(--rust-l);
+  letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;
+}
+.pg-header h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(32px,5vw,52px);
+  line-height:1;letter-spacing:.03em;color:var(--bone);
+}
+.pg-header p{font-size:14px;color:var(--sand-d);margin-top:6px;line-height:1.6;max-width:600px}
+
+/* TABS */
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:1.5rem;
+  background:var(--ash-m);border:0.5px solid var(--border2);
+  border-radius:var(--r-lg);padding:5px}
+.tab{padding:7px 16px;border-radius:var(--r);font-family:'IBM Plex Sans',sans-serif;
+  font-size:12px;font-weight:500;border:none;background:transparent;
+  color:var(--sand-d);cursor:pointer;transition:all .15s;white-space:nowrap}
+.tab:hover:not(.active){background:var(--ash-l);color:var(--bone)}
+.tab.active{background:var(--rust);color:var(--bone)}
+
+/* PHASES */
+.phase{display:none}.phase.active{display:block}
+
+/* CARD */
+.card{
+  background:var(--ash-l);border:0.5px solid var(--border);
+  border-radius:var(--r-lg);padding:1.25rem;
+}
+.card-eye{font-family:'IBM Plex Mono',monospace;font-size:10px;
+  color:var(--sand-d);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.card h3{font-size:14px;font-weight:600;margin-bottom:5px;color:var(--bone)}
+.card p{font-size:13px;color:var(--sand-d);line-height:1.5}
+
+/* CALLOUTS */
+.tip{background:rgba(192,128,48,.1);border-left:3px solid var(--gold-l);
+  border-radius:0 var(--r) var(--r) 0;padding:11px 15px;
+  font-size:13px;color:var(--gold-l);line-height:1.6;margin-bottom:12px}
+.warn{background:rgba(140,48,48,.15);border-left:3px solid var(--red-l);
+  border-radius:0 var(--r) var(--r) 0;padding:11px 15px;
+  font-size:13px;color:var(--red-l);line-height:1.6;margin-bottom:12px}
+.info{background:rgba(42,88,120,.12);border-left:3px solid var(--blue-l);
+  border-radius:0 var(--r) var(--r) 0;padding:11px 15px;
+  font-size:13px;color:var(--blue-l);line-height:1.6;margin-bottom:12px}
+
+/* BADGE */
+.badge{display:inline-block;font-size:11px;padding:2px 9px;border-radius:10px;
+  margin-bottom:7px;font-weight:500;font-family:'IBM Plex Mono',monospace;letter-spacing:.04em}
+.badge.gold{background:var(--gold-bg);color:var(--gold-l);border:0.5px solid rgba(224,176,96,.2)}
+.badge.green{background:var(--green-bg);color:var(--green-l);border:0.5px solid rgba(90,170,98,.2)}
+.badge.blue{background:var(--blue-bg);color:var(--blue-l);border:0.5px solid rgba(90,154,202,.2)}
+.badge.red{background:var(--red-bg);color:var(--red-l);border:0.5px solid rgba(192,80,80,.2)}
+.badge.purple{background:var(--purple-bg);color:var(--purple-l);border:0.5px solid rgba(138,130,216,.2)}
+.badge.teal{background:var(--teal-bg);color:var(--teal-l);border:0.5px solid rgba(58,186,160,.2)}
+.badge.rust{background:rgba(184,92,42,.12);color:var(--rust-l);border:0.5px solid rgba(212,120,74,.2)}
+
+/* SECTION TITLE */
+.sec{margin-bottom:1.75rem}
+.sec-t{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;
+  color:var(--sand-d);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+
+/* TIMELINE */
+.tl{position:relative;padding-left:22px}
+.tl::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;
+  width:1px;background:var(--border2)}
+.tl-i{position:relative;margin-bottom:16px}
+.tl-i::before{content:'';position:absolute;left:-19px;top:6px;width:8px;height:8px;
+  border-radius:50%;background:var(--rust-l);border:2px solid var(--ash)}
+.tl-tag{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--rust-l);
+  margin-bottom:2px;letter-spacing:.06em;text-transform:uppercase}
+.tl-t{font-size:14px;font-weight:600;margin-bottom:3px;color:var(--bone)}
+.tl-b{font-size:13px;color:var(--sand-d);line-height:1.5}
+
+/* STATS GRID */
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-bottom:12px}
+.s{background:var(--ash-m);border-radius:var(--r);padding:12px 8px;text-align:center;
+  border:0.5px solid var(--border)}
+.sv{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--bone);letter-spacing:.03em}
+.sl{font-size:11px;color:var(--sand-d);margin-top:2px;font-family:'IBM Plex Mono',monospace}
+
+/* CHECKLIST */
+.chk{list-style:none}
+.chk li{display:flex;gap:10px;font-size:13px;padding:7px 0;
+  border-bottom:0.5px solid var(--border);color:var(--sand-d);line-height:1.5}
+.chk li::before{content:'◌';color:var(--rust-l);flex-shrink:0;font-size:12px;margin-top:1px}
+
+/* RACE TABLE */
+.race-table{width:100%;border-collapse:collapse;font-size:13px}
+.race-table th{text-align:left;padding:8px 10px;font-family:'IBM Plex Mono',monospace;
+  font-size:10px;color:var(--sand-d);text-transform:uppercase;letter-spacing:.06em;
+  border-bottom:0.5px solid var(--border2);font-weight:400}
+.race-table td{padding:7px 10px;border-bottom:0.5px solid var(--border);
+  color:var(--sand-d);vertical-align:middle}
+.race-table tr:hover td{background:rgba(200,184,154,.04);color:var(--bone)}
+.race-table tr:last-child td{border-bottom:none}
+
+/* SKILL BARS */
+.sk-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.sk-n{font-size:13px;min-width:150px;color:var(--bone)}
+.sk-b{flex:1;height:4px;background:var(--border2);border-radius:2px;overflow:hidden}
+.sk-f{height:100%;border-radius:2px;background:var(--rust-l)}
+.sk-v{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--sand-d);min-width:44px;text-align:right}
+
+/* DATA TABLE */
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table th{text-align:left;padding:8px 10px;font-family:'IBM Plex Mono',monospace;
+  font-size:10px;color:var(--sand-d);text-transform:uppercase;letter-spacing:.06em;
+  border-bottom:0.5px solid var(--border2);font-weight:400}
+.data-table td{padding:8px 10px;border-bottom:0.5px solid var(--border);
+  color:var(--sand-d);vertical-align:middle}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:rgba(200,184,154,.04);color:var(--bone)}
+.data-table .hl{color:var(--bone);font-weight:600}
+.data-table .good{color:var(--green-l)}
+.data-table .bad{color:var(--red-l)}
+.data-table .med{color:var(--gold-l)}
+
+/* FORM ELEMENTS */
+label{display:block;font-family:'IBM Plex Mono',monospace;
+  font-size:11px;color:var(--sand-d);margin-bottom:5px;letter-spacing:.06em;text-transform:uppercase}
+input[type=number],select{
+  width:100%;background:var(--ash);border:0.5px solid var(--border2);
+  border-radius:var(--r);color:var(--bone);
+  font-family:'IBM Plex Sans',sans-serif;font-size:14px;
+  padding:8px 12px;transition:border-color .15s;
+}
+input[type=number]:focus,select:focus{outline:none;border-color:var(--rust-l)}
+select{appearance:none;cursor:pointer}
+input[type=range]{-webkit-appearance:none;width:100%;height:3px;
+  background:var(--ash-m);border:none;padding:0;cursor:pointer;margin:8px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;
+  border-radius:50%;background:var(--rust-l);cursor:pointer;transition:background .15s}
+input[type=range]::-webkit-slider-thumb:hover{background:var(--sand-l)}
+
+/* SLIDER ROW */
+.sl-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.sl-val{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:700;color:var(--rust-l)}
+
+/* RESULT BOX */
+.result{
+  background:var(--ash-m);border:0.5px solid var(--border2);
+  border-radius:var(--r-lg);padding:1.25rem;margin-top:1rem;
+}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:1rem}
+.rval{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:.03em;line-height:1;color:var(--bone)}
+.rlbl{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--sand-d);
+  margin-top:2px;text-transform:uppercase;letter-spacing:.08em}
+
+/* DMG BAR */
+.dmg-bar-wrap{height:18px;background:var(--ash-m);border-radius:3px;
+  overflow:hidden;display:flex;margin-bottom:6px}
+.dmg-seg{height:100%;transition:width .3s ease;display:flex;align-items:center;
+  justify-content:center;font-size:10px;font-family:'IBM Plex Mono',monospace;
+  font-weight:700;overflow:hidden;white-space:nowrap}
+.dmg-seg.blocked{background:var(--green)}
+.dmg-seg.cut{background:var(--rust-l)}
+.dmg-seg.blunt-conv{background:var(--sand-d)}
+.dmg-leg{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.dmg-leg-item{display:flex;align-items:center;gap:5px;
+  font-size:11px;color:var(--sand-d);font-family:'IBM Plex Mono',monospace}
+.dmg-leg-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+
+/* XP BAR */
+.xp-bar-wrap{height:20px;background:var(--ash-m);border-radius:3px;overflow:hidden;margin-top:8px}
+.xp-bar{height:100%;background:var(--rust-l);transition:width .4s ease;
+  display:flex;align-items:center;padding:0 8px}
+.xp-bar span{font-size:11px;font-family:'IBM Plex Mono',monospace;color:white;white-space:nowrap}
+
+/* RACE BAR */
+.race-bar{height:5px;background:var(--ash-m);border-radius:3px;
+  overflow:hidden;display:inline-block;width:60px;vertical-align:middle;margin-right:5px}
+.race-bar-fill{height:100%;border-radius:3px;background:var(--rust-l)}
+
+/* COLLAPSE METHOD BOX */
+.method-box{border:0.5px solid var(--border);border-radius:var(--r-lg);margin-bottom:8px;overflow:hidden}
+.method-hd{padding:12px 14px;background:var(--ash-m);display:flex;
+  align-items:center;gap:8px;cursor:pointer;user-select:none;transition:background .15s}
+.method-hd:hover{background:rgba(200,184,154,.06)}
+.method-hd h3{font-size:14px;font-weight:500;flex:1;margin:0;color:var(--bone)}
+.method-hd .arr{font-size:11px;color:var(--sand-d);transition:transform .2s;flex-shrink:0}
+.method-bd{padding:14px;border-top:0.5px solid var(--border);display:none}
+.method-bd.open{display:block}
+.method-bd p{font-size:13px;color:var(--sand-d);line-height:1.6}
+.method-bd ul{padding-left:16px;margin-top:8px}
+.method-bd li{font-size:13px;color:var(--sand-d);line-height:1.5;margin-bottom:5px}
+
+/* PHASE TABLE */
+.phase-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.phase-tbl th{text-align:left;padding:8px 10px;font-family:'IBM Plex Mono',monospace;
+  font-size:10px;color:var(--sand-d);text-transform:uppercase;letter-spacing:.05em;
+  border-bottom:0.5px solid var(--border2);font-weight:400}
+.phase-tbl td{padding:7px 10px;border-bottom:0.5px solid var(--border);
+  color:var(--sand-d);vertical-align:top}
+.phase-tbl tr:last-child td{border-bottom:none}
+.phase-tbl .hl{color:var(--bone);font-weight:600}
+
+/* FILTER ROW */
+.filter-row{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1rem;align-items:flex-end}
+.filter-row>*{flex:1;min-width:140px}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--ash-l)}
+::-webkit-scrollbar-thumb{background:var(--ash-m);border-radius:2px}
+::-webkit-scrollbar-thumb:hover{background:var(--sand-d)}
+
+/* RESP */
+@media(max-width:600px){
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .sg{grid-template-columns:repeat(3,1fr)}
+  .cards{grid-template-columns:1fr}
+  .nav-btn{padding:12px 12px;font-size:11px}
+  .hero{min-height:180px;padding:1.5rem 1rem 1.5rem}
+}
+
+/* ===== UNIFIED SITE NAV ===== */
+.site-nav{position:sticky;top:0;z-index:500;background:rgba(10,9,8,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(200,184,154,.18)}
+.site-nav-inner{display:flex;align-items:center;padding:0 1.5rem;min-height:48px}
+.site-nav-brand{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:.06em;color:#f5ede0;text-decoration:none;padding:13px 0;flex-shrink:0;margin-right:18px}
+.site-nav-brand em{color:#d4784a;font-style:normal}
+.site-nav-vbar{width:1px;height:22px;background:rgba(200,184,154,.2);flex-shrink:0;margin-right:4px}
+.site-nav-links{display:flex;align-items:center;flex:1;overflow-x:auto;scrollbar-width:none}
+.site-nav-links::-webkit-scrollbar{display:none}
+.site-nav-link{position:relative;display:inline-flex;align-items:center;padding:14px 16px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8c7a62;text-decoration:none;white-space:nowrap;transition:color .18s;flex-shrink:0}
+.site-nav-link::after{content:'';position:absolute;bottom:0;left:8px;right:8px;height:2px;background:#d4784a;transform:scaleX(0);transform-origin:center;transition:transform .22s cubic-bezier(.4,0,.2,1)}
+.site-nav-link:hover{color:#f0e4cc}
+.site-nav-link.active{color:#d4784a}
+.site-nav-link.active::after{transform:scaleX(1)}
+.site-nav-vsep{width:1px;height:16px;background:rgba(200,184,154,.12);flex-shrink:0}
+/* ===== PARTNER TICKER ===== */
+.partner-ticker{background:#080706;border-bottom:1px solid rgba(200,184,154,.08);display:flex;align-items:center;height:34px;overflow:hidden;flex-shrink:0}
+.ticker-badge{flex-shrink:0;display:flex;align-items:center;gap:7px;padding:0 14px;height:100%;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#d4784a;border-right:1px solid rgba(212,120,74,.22);background:linear-gradient(90deg,rgba(184,92,42,.14),rgba(184,92,42,.04));white-space:nowrap}
+.ticker-badge-dot{width:5px;height:5px;border-radius:50%;background:#d4784a;animation:td-pulse 2.4s ease-in-out infinite;flex-shrink:0}
+@keyframes td-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.65)}}
+.ticker-track{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,black 56px,black calc(100% - 56px),transparent);mask-image:linear-gradient(to right,transparent,black 56px,black calc(100% - 56px),transparent)}
+.ticker-scroll{display:flex;align-items:center;width:max-content;animation:td-scroll 40s linear infinite}
+.ticker-scroll:hover{animation-play-state:paused}
+@keyframes td-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{display:inline-flex;align-items:center;gap:9px;padding:0 28px;text-decoration:none;transition:opacity .2s;flex-shrink:0}
+.ticker-item:hover{opacity:.7}
+.ticker-yt-logo{display:flex;align-items:center;justify-content:center;width:22px;height:15px;background:#FF0000;border-radius:3px;flex-shrink:0}
+.ticker-yt-logo svg{width:10px;height:10px;fill:#fff}
+.ticker-tag{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:#8c7a62;background:rgba(200,184,154,.08);border:.5px solid rgba(200,184,154,.12);border-radius:2px;padding:1px 5px;flex-shrink:0}
+.ticker-name{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;color:#f0e4cc;letter-spacing:.02em;flex-shrink:0}
+.ticker-arrow{color:#d4784a;font-size:11px;flex-shrink:0}
+.ticker-sep{color:rgba(200,184,154,.25);font-size:11px;flex-shrink:0}
+.ticker-desc{font-family:'IBM Plex Sans',sans-serif;font-size:11px;color:#8c7a62;flex-shrink:0}
+.ticker-gem{color:rgba(212,120,74,.3);font-size:13px;padding:0 20px;flex-shrink:0}
+@media(max-width:640px){.site-nav-brand{font-size:17px}.site-nav-link{padding:12px 10px;font-size:10px}.ticker-desc,.ticker-sep{display:none}.ticker-badge{padding:0 10px;font-size:8px}}
+</style>
+</head>
+<body>
+
+<!-- ===== UNIFIED SITE NAV ===== -->
+<nav class="site-nav">
+  <div class="site-nav-inner">
+    <a href="index.html" class="site-nav-brand">KENSHI<em>BR</em></a>
+    <div class="site-nav-vbar"></div>
+    <div class="site-nav-links">
+      <a href="index.html" class="site-nav-link active">Início</a>
+      <div class="site-nav-vsep"></div>
+      <a href="mapa.html" class="site-nav-link">Mapa</a>
+      <div class="site-nav-vsep"></div>
+      <a href="itens-hub.html" class="site-nav-link">Itens</a>
+      <div class="site-nav-vsep"></div>
+      <a href="kenshi_toolkit.html" class="site-nav-link">Toolkit</a>
+    </div>
+  </div>
+</nav>
+<div class="partner-ticker">
+  <div class="ticker-badge"><div class="ticker-badge-dot"></div>Parceiros</div>
+  <div class="ticker-track">
+    <div class="ticker-scroll">
+      <a href="https://www.youtube.com/@APranchetaDoTT" target="_blank" rel="noopener" class="ticker-item"><div class="ticker-yt-logo"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.03 0 11.83 0 11.83s0 3.8.5 5.64a3.02 3.02 0 0 0 2.12 2.14C4.46 20.16 12 20.16 12 20.16s7.54 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14c.5-1.84.5-5.64.5-5.64s0-3.8-.5-5.64zM9.75 15.02V8.64l6.28 3.19-6.28 3.19z"/></svg></div><span class="ticker-tag">Canal</span><span class="ticker-name">A Prancheta do TT</span><span class="ticker-arrow">↗</span><span class="ticker-sep">—</span><span class="ticker-desc">Estratégia, Builds e Lore de Kenshi</span></a>
+      <span class="ticker-gem">✦</span>
+      <a href="https://www.youtube.com/@APranchetaDoTT" target="_blank" rel="noopener" class="ticker-item"><div class="ticker-yt-logo"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.03 0 11.83 0 11.83s0 3.8.5 5.64a3.02 3.02 0 0 0 2.12 2.14C4.46 20.16 12 20.16 12 20.16s7.54 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14c.5-1.84.5-5.64.5-5.64s0-3.8-.5-5.64zM9.75 15.02V8.64l6.28 3.19-6.28 3.19z"/></svg></div><span class="ticker-tag">Canal</span><span class="ticker-name">A Prancheta do TT</span><span class="ticker-arrow">↗</span><span class="ticker-sep">—</span><span class="ticker-desc">Estratégia, Builds e Lore de Kenshi</span></a>
+      <span class="ticker-gem">✦</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">// kenshi.br — guias &amp; calculadoras</div>
+    <h1>KEN<em>SHI</em></h1>
+    <p class="hero-sub">Guia dos 50 dias · Calculadoras de mecânicas · Treinamento completo. Tudo em português, tudo em um só lugar.</p>
+  </div>
+  <div class="hero-badge">v2.0 — PT-BR</div>
+</div>
+
+<nav class="nav" id="main-nav">
+  <button class="nav-btn active" onclick="showSection('guia50',0)">📅 Guia 50 Dias</button>
+  <div class="nav-sep"></div>
+  <button class="nav-btn" onclick="showSection('treino',1)">⚔️ Treino</button>
+  <div class="nav-sep"></div>
+  <button class="nav-btn" onclick="showSection('toolkit',2)">🔧 Calculadoras</button>
+  <div class="nav-sep"></div>
+  <button class="nav-btn" onclick="showSection('artefatos',3)">🗺️ Artefatos</button>
+  <div class="nav-sep"></div>
+  <button class="nav-btn" onclick="showSection('simulador',4)">🛡️ Simulador</button>
+</nav>
+
+<!-- ================================================================ -->
+<!-- SECTION 1: GUIA 50 DIAS -->
+<!-- ================================================================ -->
+<div class="section active" id="section-guia50">
+<div class="wrap">
+  <div class="pg-header">
+    <div class="eye">// guia principal</div>
+    <h2>Guia dos 50 Dias</h2>
+    <p>Do zero absoluto ao domínio do mundo. Estratégia otimizada para novatos e intermediários, sem spoilers pesados.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="sp50('start',0)">Início</button>
+    <button class="tab" onclick="sp50('dias1',1)">Dias 1–5</button>
+    <button class="tab" onclick="sp50('dias2',2)">Dias 6–15</button>
+    <button class="tab" onclick="sp50('dias3',3)">Dias 16–30</button>
+    <button class="tab" onclick="sp50('dias4',4)">Dias 31–50</button>
+    <button class="tab" onclick="sp50('dinheiro50',5)">Dinheiro</button>
+    <button class="tab" onclick="sp50('armadura50',6)">Armadura</button>
+  </div>
+
+  <!-- INICIO -->
+  <div class="phase active" id="g50-start">
+    <div class="sec">
+      <div class="sec-t">Mentalidade fundamental</div>
+      <div class="tip">Você não está jogando um RPG tradicional. Não há quests, não há herói. Você é uma facção. Cada pessoa que recrutar tem valor igual ao seu personagem inicial. Se ele morrer, o jogo continua.</div>
+      <div class="warn">Não lute nas primeiras horas. Sério. Você vai morrer. A estratégia dos primeiros dias é 100% sobrevivência e geração de renda, não combate.</div>
+    </div>
+    <div class="sec">
+      <div class="sec-t">Start recomendado</div>
+      <div class="cards">
+        <div class="card"><div class="badge green">Melhor para iniciantes</div><h3>The Wanderer</h3><p>Como o jogo foi feito para ser jogado. Começo equilibrado, sem penalidades específicas.</p></div>
+        <div class="card"><div class="badge blue">Alternativo</div><h3>Cannibal Hunters</h3><p>Grupo inicial com 2 personagens. Mais seguro no começo, mas requer mais experiência.</p></div>
+        <div class="card"><div class="badge gold">Difícil</div><h3>Qualquer outro</h3><p>Todos os outros starts têm quirks e são mais difíceis. Evite na primeira run.</p></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-t">Raça — o que importa de verdade</div>
+      <div style="overflow-x:auto">
+      <table class="race-table">
+        <tr><th>Raça</th><th>Vantagem</th><th>Desvantagem</th><th>Rec.</th></tr>
+        <tr><td>Greenlander</td><td>Universal, sem bônus/penalidades</td><td>Nada de especial</td><td><span class="badge green">Iniciante</span></td></tr>
+        <tr><td>Scorchlander</td><td>+10% dex, ótimo ferreiro</td><td>Perseguido pela Holy Nation</td><td><span class="badge blue">Bom</span></td></tr>
+        <tr><td>Shek</td><td>125hp base, ótimo em combate</td><td>Penalidade em quase tudo fora combate</td><td><span class="badge gold">Tanque</span></td></tr>
+        <tr><td>Skeleton</td><td>150hp, imune a ácido, sem fome</td><td>Cura especial, detestado por fações</td><td><span class="badge purple">Avançado</span></td></tr>
+        <tr><td>Hive Worker</td><td>Velocidade, atletismo</td><td>75hp base, perde membros fácil</td><td><span class="badge blue">Ladrão</span></td></tr>
+      </table>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-t">Mods recomendados (opcionais)</div>
+      <ul class="chk">
+        <li>Limite de recrutamento 256 — sem mods você para em 30</li>
+        <li>Brocas de cobre — faz sentido, só tinha de ferro</li>
+        <li>Mapa de biomas in-game — essencial para orientação</li>
+        <li>Pocket Change — pequenas melhorias econômicas</li>
+        <li>Martial Arts Always Attack — IA de AM melhorada</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DIAS 1-5 -->
+  <div class="phase" id="g50-dias1">
+    <div class="sec">
+      <div class="sec-t">Metas ao fim do dia 5</div>
+      <div class="sg">
+        <div class="s"><div class="sv">5k</div><div class="sl">Cats mín.</div></div>
+        <div class="s"><div class="sv">2</div><div class="sl">Recrutas</div></div>
+        <div class="s"><div class="sv">3+</div><div class="sl">Med kits</div></div>
+        <div class="s"><div class="sv">1</div><div class="sl">Mochila</div></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-t">Cronograma</div>
+      <div class="tl">
+        <div class="tl-i"><div class="tl-tag">Hora 1</div><div class="tl-t">Vá ao bar imediatamente</div><div class="tl-b">Todo bar tem 0–3 recrutas gratuitos ou baratos. Olhe antes de gastar dinheiro. Recrute qualquer um gratuito ou até 1.000 cats.</div></div>
+        <div class="tl-i"><div class="tl-tag">Hora 1–3</div><div class="tl-t">Mineração de cobre perto da cidade</div><div class="tl-b">Encontre o nó de cobre mais próximo da cidade. Coloque todos minerando. Fique DENTRO ou PERTO — guardas protegem. Cobre vale mais que ferro.</div></div>
+        <div class="tl-i"><div class="tl-tag">Dia 2</div><div class="tl-t">Loot de bandidos</div><div class="tl-b">Atraia bandidos para perto dos guardas. Quando caírem, saqueia tudo. Priorize armas, armaduras e med kits. Venda tudo que não precisar.</div></div>
+        <div class="tl-i"><div class="tl-tag">Dia 3–4</div><div class="tl-t">Compre mochila de madeira</div><div class="tl-b">Mochila de Madeira empilha itens. Essencial para carregar minério/loot sem sobrecarregar.</div></div>
+        <div class="tl-i"><div class="tl-tag">Dia 5</div><div class="tl-t">Comida e kit médico</div><div class="tl-b">Sempre tenha nutrição 250+ e pelo menos 2 kits médicos por personagem. Morrer de fome é evitável.</div></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-t">Regras de sobrevivência dias 1–5</div>
+      <ul class="chk">
+        <li>Nunca lute sozinho contra grupos — use os guardas da cidade</li>
+        <li>Se alguém cair, tenha um "medic secreto" longe da briga (modo passivo)</li>
+        <li>Fique sempre perto de uma cidade — é seu respawn de emergência</li>
+        <li>Não tente roubar ainda — seu skill é 0, você VAI ser pego</li>
+        <li>Compre carne no bar — melhor custo/nutrição do jogo</li>
+        <li>Durma em camas do bar quando ferido — cura 8x mais rápido</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DIAS 6-15 -->
+  <div class="phase" id="g50-dias2">
+    <div class="sec">
+      <div class="sec-t">Metas ao fim do dia 15</div>
+      <div class="sg">
+        <div class="s"><div class="sv">25k</div><div class="sl">Cats</div></div>
+        <div class="s"><div class="sv">5–8</div><div class="sl">Membros</div></div>
+        <div class="s"><div class="sv">20+</div><div class="sl">Armeiro</div></div>
+        <div class="s"><div class="sv">1</div><div class="sl">Casa</div></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-t">Roteiro dias 6–15</div>
+      <div class="tl">
+        <div class="tl-i"><div class="tl-tag">Dia 6–7</div><div class="tl-t">Compre uma casa na cidade</div><div class="tl-b">Longhouse ou Y-House. Construa um Research Bench. Pesquise tudo que puder, começando pelo banco nível 2.</div></div>
+        <div class="tl-i"><div class="tl-tag">Dia 8–10</div><div class="tl-t">Comece a forjar armaduras de couro</div><div class="tl-b">Pesquise armaduras de couro + fabricação de armas. Scorchlanders têm bônus para ferraria. Cajados e couro de comerciante são os mais rentáveis no início.</div></div>
+        <div class="tl-i"><div class="tl-tag">Dia 10–12</div><div class="tl-t">Compre livros de pesquisa</div><div class="tl-b">Cada livro de Ciência Antiga desbloqueia máquinas melhores. Priorize: mineração avançada, refinaria de ferro, armaduras nível 2.</div></div>
+        <div class="tl-i"><div class="tl-tag">Dia 13–15</div><div class="tl-t">Treine atletismo e força</div><div class="tl-b">Carregue outro membro nas costas para treinar força. Mova a squad pela cidade continuamente.</div></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-t">Divisão de funções</div>
+      <div class="cards">
+        <div class="card"><div class="badge gold">1–2 pessoas</div><h3>Mineradores</h3><p>Mine cobre ou ferro perto da cidade. Renda passiva enquanto você faz outras coisas.</p></div>
+        <div class="card"><div class="badge green">1 pessoa</div><h3>Armeiro</h3><p>Forja bandanas, cajados e couro de comerciante. Nível 50+ começa a lucrar sério.</p></div>
+        <div class="card"><div class="badge blue">1 pessoa</div><h3>Pesquisador</h3><p>No Research Bench 24/7. Ciência sobe rápido, desbloqueia máquinas melhores.</p></div>
+        <div class="card"><div class="badge purple">Resto</div><h3>Atletas em treino</h3><p>Carregando uns aos outros pela cidade. Força + atletismo sobem passivamente.</p></div>
+      </div>
+    </div>
+    <div class="tip">Venda itens roubados na Guilda dos Ladrões, depois compre de volta imediatamente. A tag "roubado" some e você pode vender pelo preço cheio nas lojas normais.</div>
+  </div>
+
+  <!-- DIAS 16-30 -->
+  <div class="phase" id="g50-dias3">
+    <div class="sec">
+      <div class="sec-t">Metas ao fim do dia 30</div>
+      <div class="sg">
+        <div class="s"><div class="sv">100k</div><div class="sl">Cats</div></div>
+        <div class="s"><div class="sv">15+</div><div class="sl">Membros</div></div>
+        <div class="s"><div class="sv">50+</div><div class="sl">Atletismo</div></div>
+        <div class="s"><div class="sv">40+</div><div class="sl">Força</div></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-t">Os 3 melhores lugares para base</div>
+      <div class="cards">
+        <div class="card"><div class="badge gold">Melhor</div><h3>Perto do campo de escravos (Frontier)</h3><p>Todos os recursos: ferro, cobre, pedra, energia, água. Cidades próximas para comércio. Recruta escravos libertados.</p></div>
+        <div class="card"><div class="badge green">Seguro</div><h3>Leste da Costa do Leviatã</h3><p>Poucos perigos, boa localização. Menos cidades para comércio, mas tranquilo para crescer.</p></div>
+        <div class="card"><div class="badge blue">Equilibrado</div><h3>Entre Swamp e Shem</h3><p>Quase todos recursos. Pouco perigo. Menos lucrativo para viagens longas.</p></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-t">Como transportar materiais para a base</div>
+      <div class="tip">Truque do carregador: um personagem carrega outro (30kg fixo independente do que o carregado leva). O carregado leva 3 mochilas cheias. Na prática você transporta uma casa inteira de materiais com quase nenhuma sobrecarga real.</div>
+      <ul class="chk">
+        <li>Carregador precisa: atletismo 50+, força 40+, pernas de batedor se possível</li>
+        <li>Carregado: qualquer um — até recrutas novatos funcionam</li>
+        <li>Mochilas de comerciante para itens empilháveis</li>
+        <li>Garrus e Touros têm carga enorme — use-os nessa fase</li>
+      </ul>
+    </div>
+    <div class="sec">
+      <div class="sec-t">Infraestrutura da base</div>
+      <div class="tl">
+        <div class="tl-i"><div class="tl-tag">Semana 1</div><div class="tl-t">Mineração + defesa básica</div><div class="tl-b">Nó de ferro + refinaria manual. Muros simples. Camas. Armazenamento.</div></div>
+        <div class="tl-i"><div class="tl-tag">Semana 2</div><div class="tl-t">Produção escalada</div><div class="tl-b">Forja de armaduras nível 2. Banco de pesquisa nível 2. Automatize mineração com armazenamento conectado.</div></div>
+        <div class="tl-i"><div class="tl-tag">Fim do dia 30</div><div class="tl-t">Barras de Aço</div><div class="tl-b">Meta máxima: Steel Bars. 51 barras/dia/refinaria = ~33.000 cats/dia. Um personagem gerencia 2–3 refinarias.</div></div>
+      </div>
+    </div>
+    <div class="tip">Antes de sair: treine um ladrão furtivo e mande-o para a Grande Biblioteca em Black Scratch para roubar TODOS os projetos. Desbloqueia blueprints de alto nível de graça.</div>
+  </div>
+
+  <!-- DIAS 31-50 -->
+  <div class="phase" id="g50-dias4">
+    <div class="sec">
+      <div class="sec-t">Metas ao fim do dia 50</div>
+      <div class="sg">
+        <div class="s"><div class="sv">500k</div><div class="sl">Cats</div></div>
+        <div class="s"><div class="sv">30+</div><div class="sl">Membros</div></div>
+        <div class="s"><div class="sv">70+</div><div class="sl">Combate</div></div>
+        <div class="s"><div class="sv">Edge</div><div class="sl">Qualidade</div></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-t">Composição da squad ideal</div>
+      <div class="cards">
+        <div class="card"><div class="badge red">1–2</div><h3>O Tanque</h3><p>Heavy Armour + Foreign Sabre (+8 Melee Defense). Modo Taunt. Segura todos os inimigos.</p></div>
+        <div class="card"><div class="badge gold">2–4</div><h3>Glass Cannons</h3><p>Armadura leve/média + Falling Sun ou Combat Cleaver. Alta dex + ataque. Destroem enquanto o tank distrai.</p></div>
+        <div class="card"><div class="badge blue">2–3</div><h3>Arqueiros</h3><p>Oldworld Bow MkII + armadura leve. Amolecem inimigos à distância.</p></div>
+        <div class="card"><div class="badge green">1</div><h3>Medic Secreto</h3><p>Fica atrás em modo Passivo. Quando todos caírem, aguarda inimigos saírem e cura o grupo.</p></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-t">Ruínas prioritárias (dias 31–50)</div>
+      <div class="tl">
+        <div class="tl-i"><div class="tl-tag">Prioridade 1</div><div class="tl-t">Ancient Tech Labs (The Iron Trail / Shun)</div><div class="tl-b">17 livros de Ciência Antiga + 4 AI Cores. As ruínas mais ricas. Exigem squad forte para limpar as Security Spiders.</div></div>
+        <div class="tl-i"><div class="tl-tag">Prioridade 2</div><div class="tl-t">Scraphouse (Deadlands)</div><div class="tl-b">Falling Sun Edgewalker, 13 livros, 3 AI Cores, mapa das Ashlands. Uma das melhores locações.</div></div>
+        <div class="tl-i"><div class="tl-tag">Prioridade 3</div><div class="tl-t">Narko's Trap (Iron Valleys)</div><div class="tl-b">13 livros + 3 AI Cores + Falling Sun e mais armas Skeleton Smiths.</div></div>
+        <div class="tl-i"><div class="tl-tag">Renda</div><div class="tl-t">Fog Prince Head Hunting</div><div class="tl-b">6.000 cats por cabeça. Fácil com furtividade alta. Vá a Mongrel — guardas Shinobi ajudam.</div></div>
+      </div>
+    </div>
+    <div class="tip">Equipe toda a squad em Black Desert City (Scraphouse) e depois no Armour King perto de território Okran. São dois dos melhores vendedores de equipamento do jogo.</div>
+  </div>
+
+  <!-- DINHEIRO -->
+  <div class="phase" id="g50-dinheiro50">
+    <div class="sec">
+      <div class="sec-t">Progressão de renda</div>
+      <div class="cards">
+        <div class="card"><div class="badge gold">Early (dias 1–10)</div><h3>Loot + Mineração</h3><p>Atraia bandidos para guardas, saqueia os caídos. Mine cobre perto da cidade.</p></div>
+        <div class="card"><div class="badge green">Mid (dias 10–25)</div><h3>Ferraria + Bandanas</h3><p>Bandanas Specialist: 692 cats. Heart Protectors com Engineering Research são a melhor relação custo/lucro.</p></div>
+        <div class="card"><div class="badge blue">Late (dias 25+)</div><h3>Barras de Aço</h3><p>51 barras/dia/refinaria = 33.000 cats. Carregue num Garru: 100.000 cats por inventário.</p></div>
+        <div class="card"><div class="badge purple">Sempre</div><h3>Rota de Comércio</h3><p>Hub → Swamps (Cactus Rum) → United Cities (Sake) → Hub (Grog). ~7.000 cats por rotação.</p></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-t">Exploits legítimos</div>
+      <ul class="chk">
+        <li>Forno de Itens: remove tag "roubado". Vende pelo preço cheio depois.</li>
+        <li>Guilda dos Ladrões: venda, compre de volta. Tag some.</li>
+        <li>Lojistas nocauteados: pegue a mochila — as maiores do jogo sem mods.</li>
+        <li>Cabeças de Fog Prince: 6.000 cats cada. Furtividade alta = risco zero.</li>
+        <li>Beak Thing Eggs: 4.200 cats cada. 10 ovos = 42.000 cats. Corra muito.</li>
+      </ul>
+    </div>
+    <div class="sec">
+      <div class="sec-t">Rota de comércio completa (álcool + hashish)</div>
+      <div class="tl">
+        <div class="tl-i"><div class="tl-tag">Parada 1</div><div class="tl-t">Blister Hill → cidades Holy Nation</div><div class="tl-b">Compre Bloodrum em todas as cidades da Holy Nation.</div></div>
+        <div class="tl-i"><div class="tl-tag">Parada 2</div><div class="tl-t">Squin + Stenn Desert Waystation</div><div class="tl-b">Compre Cactus Rum aqui.</div></div>
+        <div class="tl-i"><div class="tl-tag">Parada 3</div><div class="tl-t">The Swamp</div><div class="tl-b">Venda Cactus Rum. Compre Hashish e Sake.</div></div>
+        <div class="tl-i"><div class="tl-tag">Parada 4</div><div class="tl-t">Flats Lagoon</div><div class="tl-b">Venda Hashish (markup altíssimo). Compre mais Sake.</div></div>
+        <div class="tl-i"><div class="tl-tag">Parada 5</div><div class="tl-t">Heng</div><div class="tl-b">Venda Bloodrum nos Shinobi Thieves, Sake nos bares. Compre Cactus Rum. Repita.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARMADURA -->
+  <div class="phase" id="g50-armadura50">
+    <div class="sec">
+      <div class="sec-t">Os 4 conceitos fundamentais</div>
+      <div class="cards">
+        <div class="card"><div class="badge blue">Coverage</div><h3>Cobertura %</h3><p>Chance de a armadura aplicar resistência em um hit. 100% = sempre protege. Sobreposição calculada em sequência: Cabeça → Armadura → Calça → Camisa → Botas.</p></div>
+        <div class="card"><div class="badge green">Resistência</div><h3>Cut/Blunt %</h3><p>Porcentagem do dano negada. 75% cut = 75% do dano de corte negado. Direto ao ponto.</p></div>
+        <div class="card"><div class="badge gold">Eficiência</div><h3>Efficiency %</h3><p>O mais importante! Dano negado que NÃO vira dano blunt. 40% eficiência = 60% do dano "negado" vira blunt imediato ignorando outras camadas.</p></div>
+        <div class="card"><div class="badge red">Penetração</div><h3>Armour Pen</h3><p>+pen reduz sua resistência. Katanas têm -pen e AUMENTAM efetividade da armadura.</p></div>
+      </div>
+    </div>
+    <div class="warn">A maioria das penalidades de armadura SE ACUMULAM. Samurai Armour (-10 AM) + Samurai Legplates (-10 AM) = -20 AM total. Calcule antes de equipar.</div>
+    <div class="sec">
+      <div class="sec-t">Setups por papel</div>
+      <div class="cards">
+        <div class="card"><div class="badge red">Tanque</div><h3>Heavy Armour</h3><p>Foco em cobertura alta e eficiência no Chest/Head. Foreign Sabre +8 Melee Defense. Aceite as penalidades de velocidade.</p></div>
+        <div class="card"><div class="badge gold">DPS</div><h3>Dustcoat + Samurai Clothpants</h3><p>Alta cobertura, bônus de stats, boa proteção. Plated Longboots. Falling Sun como arma principal.</p></div>
+        <div class="card"><div class="badge purple">Furtivo</div><h3>Ninja/Assassin Rags</h3><p>Bônus furtividade. Assassin's Rags +6 AM. Thieves Backpack sem penalidade de stealth.</p></div>
+      </div>
+    </div>
+  </div>
+</div><!-- end wrap -->
+</div><!-- end section guia50 -->
+
+<!-- ================================================================ -->
+<!-- SECTION 2: TREINO COMPLETO -->
+<!-- ================================================================ -->
+<div class="section" id="section-treino">
+<div class="wrap">
+  <div class="pg-header">
+    <div class="eye">// treinamento</div>
+    <h2>Guia Completo de Treino</h2>
+    <p>Todos os métodos, a ordem ideal, metas por fase e builds. Do dia 1 ao dojo de alto nível.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="spT('sistema',0)">Sistema XP</button>
+    <button class="tab" onclick="spT('ordem',1)">Ordem Ideal</button>
+    <button class="tab" onclick="spT('metodos',2)">Métodos</button>
+    <button class="tab" onclick="spT('metas',3)">Metas</button>
+    <button class="tab" onclick="spT('builds',4)">Builds</button>
+    <button class="tab" onclick="spT('dojo',5)">Dojo</button>
+    <button class="tab" onclick="spT('alvos',6)">Alvos</button>
+  </div>
+
+  <!-- SISTEMA XP -->
+  <div class="phase active" id="tr-sistema">
+    <div class="sec">
+      <div class="sec-t">A fórmula de XP</div>
+      <div class="info">XP ganho = (XP Base) × (Multiplicador global 3x) × (Multiplicador racial) × (1 − nível/101)² × (SOL)</div>
+      <div class="cards">
+        <div class="card"><div class="badge blue">XP Base</div><h3>Ação realizada</h3><p>Cada ação tem valor fixo. Falhar em assassinar = 1.5 níveis em nível 0. Não muda com o nível.</p></div>
+        <div class="card"><div class="badge green">Global 3x</div><h3>Constante do jogo</h3><p>Mods de XP modificam esse valor. Com 3x padrão, falhar um assassinato em nível 0 dá 4.5 níveis.</p></div>
+        <div class="card"><div class="badge gold">Level Mult</div><h3>(1 − nível/101)²</h3><p>Quanto mais alto seu nível, menos XP por ação. No nível 50 você ganha ~25% do XP de nível 0.</p></div>
+        <div class="card"><div class="badge red">Teto 20</div><h3>Regra dos 20</h3><p>Se o XP calculado antes do multiplicador de nível exceder 20, você ganha zero XP. Inimigos muito fracos = XP zero.</p></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-t">SOL — Stronger Opponent Logic (só combate)</div>
+      <div class="cards">
+        <div class="card"><div class="badge green">Oponente mais forte</div><h3>+0.1x por nível abaixo</h3><p>Máximo +5x em 50 níveis de diferença = 6x XP total.</p></div>
+        <div class="card"><div class="badge gold">Ser cercado</div><h3>+0.1x por inimigo extra</h3><p>1 vs 8+ = 1.666x bônus adicional. Máximo teórico: 10x XP.</p></div>
+        <div class="card"><div class="badge red">Oponente fraco</div><h3>−0.04x por nível acima</h3><p>Mínimo 0.1x em 22.5 níveis acima. Quase nenhum XP.</p></div>
+        <div class="card"><div class="badge purple">Nível de combate</div><h3>Defesa C.C.</h3><p>O "nível de combate" para SOL é a Defesa C.C. Treinar defesa cedo prejudica XP das outras skills.</p></div>
+      </div>
+    </div>
+    <div class="warn">ARMADILHA CLÁSSICA: Defesa C.C. em 60 vs prisioneiro com Ataque 30 = VOCÊ é o mais forte = XP mínimo. Mantenha a Defesa baixa enquanto treina Ataque e Destreza.</div>
+    <div class="sec">
+      <div class="sec-t">Tabela SOL rápida</div>
+      <div style="overflow-x:auto">
+      <table class="data-table">
+        <tr><th>Diferença</th><th>Mult. SOL</th><th>Com 1v8 (+1.666x)</th><th>Avaliação</th></tr>
+        <tr><td>50+ níveis abaixo</td><td class="good">6.0x</td><td class="good">10.0x</td><td><span class="badge green">máximo</span></td></tr>
+        <tr><td>30 níveis abaixo</td><td class="good">4.0x</td><td class="good">6.66x</td><td><span class="badge green">ótimo</span></td></tr>
+        <tr><td>15 níveis abaixo</td><td class="med">2.5x</td><td class="med">4.16x</td><td><span class="badge gold">bom</span></td></tr>
+        <tr><td>Igual</td><td>1.0x</td><td>1.66x</td><td>normal</td></tr>
+        <tr><td>10 acima</td><td class="bad">0.6x</td><td class="bad">1.0x</td><td><span class="badge rust">fraco</span></td></tr>
+        <tr><td>22+ acima</td><td class="bad">0.1x</td><td class="bad">0.17x</td><td><span class="badge rust">mínimo</span></td></tr>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDEM -->
+  <div class="phase" id="tr-ordem">
+    <div class="sec">
+      <div class="sec-t">A sequência otimizada</div>
+      <div class="tl">
+        <div class="tl-i"><div class="tl-tag">Fase 1 — Dias 1–8</div><div class="tl-t">Força + Atletismo (passivo)</div><div class="tl-b">Carregue alguém (30kg fixo) + mochila cheia de minério NO INVENTÁRIO. 70%+ sobrecarga. Atletismo sobe ao mesmo tempo nos outros sem carga. Treina enquanto você faz outras coisas.</div></div>
+        <div class="tl-i"><div class="tl-tag">Fase 2 — Dias 5–15</div><div class="tl-t">Resistência (Toughness) + Esquiva</div><div class="tl-b">A skill mais importante. Sem ela você vai para coma com qualquer golpe forte. Treine ANTES de subir Defesa C.C. Método: dormindo na cama enquanto inimigo fraco bate. Alvo: Toughness 50+.</div></div>
+        <div class="tl-i"><div class="tl-tag">Fase 3 — Dias 10–20</div><div class="tl-t">Ataque C.C. + Destreza</div><div class="tl-b">Com Toughness 50+, você aguenta as pancadas. Use armaduras com penalidade de Ataque (-30 máx). Armas enferrujadas = mais destreza. Mantenha Defesa C.C. BAIXA.</div></div>
+        <div class="tl-i"><div class="tl-tag">Fase 4 — Dias 20–35</div><div class="tl-t">Artes Marciais (opcional)</div><div class="tl-b">Treine AM com oponentes de nível similar. Use armadura com penalidade. Baby Crabs em Howler's Maze são ideais. Braços robóticos eliminam dano auto-infligido.</div></div>
+        <div class="tl-i"><div class="tl-tag">Fase 5 — Após Ataque 50+</div><div class="tl-t">Defesa Corpo a Corpo</div><div class="tl-b">SÓ AGORA treine Defesa. Com Ataque já alto, a Defesa sobe naturalmente no campo de batalha. Alvo: 40–50.</div></div>
+        <div class="tl-i"><div class="tl-tag">Paralelo</div><div class="tl-t">Skills utilitárias</div><div class="tl-b">Furtividade, Roubo, Arrombamento não interferem nas skills de combate. Desenvolvam em paralelo.</div></div>
+      </div>
+    </div>
+    <div class="warn">ERRO MAIS COMUM: Treinar Defesa C.C. cedo. Muita gente fica presa com Ataque baixo por causa disso.</div>
+    <div class="sec">
+      <div class="sec-t">Skills que treinam passivamente</div>
+      <div class="cards">
+        <div class="card"><div class="badge gold">Força</div><h3>Treina sozinha</h3><p>Carregando pessoas, minerando, correndo sobrecarregado. Não precisa de atenção especial.</p></div>
+        <div class="card"><div class="badge gold">Atletismo</div><h3>Treina sozinha</h3><p>Qualquer movimento sem sobrecarga. Mineiros indo e voltando do nó treinam automaticamente.</p></div>
+        <div class="card"><div class="badge green">Defesa (campo)</div><h3>Sobe no mundo</h3><p>Com Ataque 50+, a Defesa sobe naturalmente nas batalhas. Não precisa de dojo dedicado.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÉTODOS -->
+  <div class="phase" id="tr-metodos">
+    <div class="sec">
+      <div class="sec-t">Skills de combate</div>
+      <div class="method-box"><div class="method-hd" onclick="tog(this)"><span class="badge teal" style="margin:0 8px 0 0;flex-shrink:0">Força</span><h3>Strength</h3><span class="arr">▼</span></div><div class="method-bd"><p><strong>Método:</strong> Mochila cheia de minério NO INVENTÁRIO (não nas costas) + carregue uma pessoa. Sobrecarga 70–90%. Acima de 90% não há ganho adicional. Para armas: use arma 20+ níveis acima do seu requisito = +110% XP.</p><ul><li>Mochila precisa estar no inventário para contar como peso total</li><li>Carregar alguém +50% XP de Força</li><li>Alvo prático: 40–60</li></ul></div></div>
+
+      <div class="method-box"><div class="method-hd" onclick="tog(this)"><span class="badge teal" style="margin:0 8px 0 0;flex-shrink:0">Atletismo</span><h3>Athletics</h3><span class="arr">▼</span></div><div class="method-bd"><p>Correr sem sobrecarga (0%) = 1.5x XP. Um carregando alguém (treina Força), o resto sem carga correndo junto — todos na mesma velocidade lenta mas os sem carga em 1.5x XP.</p><ul><li>Nadar treina atletismo (nunca mais rápido que andar)</li><li>Skeletons nadam a velocidade fixa independente do nível</li></ul></div></div>
+
+      <div class="method-box"><div class="method-hd" onclick="tog(this)"><span class="badge red" style="margin:0 8px 0 0;flex-shrink:0">Resistência</span><h3>Toughness — A mais importante</h3><span class="arr">▼</span></div><div class="method-bd"><p><strong>Métodos por velocidade:</strong></p><ul><li><strong>Mais rápido — Fogmen:</strong> Poste de prisioneiro em Deathyard. Nível 1→40 em minutos. Precisa médico furtivo curando.</li><li><strong>Seguro — Dormir sendo golpeado:</strong> Agroe Starving Bandit com wakizashi enferrujada. Durma na cama. Toughness + Esquiva treinam. Recupera HP quase tão rápido quanto perde.</li><li><strong>Dojo — Prisioneiro:</strong> Lute, KO, levante de "playing dead" ativamente em vez de descansar — enorme bônus de XP.</li><li><strong>Prisão em Rebirth:</strong> Brigas constantes treinam Toughness com segurança.</li></ul><p style="font-size:12px;color:var(--sand-d);margin-top:8px">KO Point = 10 + (Toughness × 0.75). Toughness 50 = KO Point ~47.5</p></div></div>
+
+      <div class="method-box"><div class="method-hd" onclick="tog(this)"><span class="badge gold" style="margin:0 8px 0 0;flex-shrink:0">Ataque C.C.</span><h3>Melee Attack</h3><span class="arr">▼</span></div><div class="method-bd"><p>Equipe armaduras com penalidade máxima de Ataque (-30 total: Tin Can -5, Hive Prisoner Shackles -15, Large Backpack -10). Lute contra oponentes com Defesa alta.</p><ul><li>Armas Rusted Junk — menos dano, inimigos ficam vivos mais tempo = mais hits = mais XP</li><li>Baby Crabs em Howler's Maze: XP baseado em 35 de defesa mas são fracos. Bônus cerco 1.66x</li><li>Método Hit and Run: ataque um inimigo, corra, repita. Treina Ataque + Atletismo</li><li>MANTENHA Defesa baixa durante esta fase</li></ul></div></div>
+
+      <div class="method-box"><div class="method-hd" onclick="tog(this)"><span class="badge gold" style="margin:0 8px 0 0;flex-shrink:0">Destreza</span><h3>Dexterity</h3><span class="arr">▼</span></div><div class="method-bd"><p>XP de Dex = Dano de Corte ÷ (Corte + Contundente). Quanto mais corte relativo, mais Dex por hit.</p><ul><li>Melhores armas: Katanas, Artes Marciais (100% corte para Dex), Sabres, Polearms</li><li>Qualidade Rusted Junk = mais corte proporcional = mais XP</li><li>Scorchlanders: 1.1x XP de Dex</li></ul></div></div>
+
+      <div class="method-box"><div class="method-hd" onclick="tog(this)"><span class="badge purple" style="margin:0 8px 0 0;flex-shrink:0">Artes Marciais</span><h3>Martial Arts + Esquiva</h3><span class="arr">▼</span></div><div class="method-bd"><p>AM depende de 3 skills: Artes Marciais, Força e Toughness. Treine Força antes de investir.</p><ul><li>Penalidade máxima: Samurai Armor -10, Legplates -10, Boots -5, Sobrecarga até -80%</li><li>Baby Crabs em Howler's Maze: ideal para AM 30–50</li><li>Braços robóticos eliminam dano auto-infligido ao socar</li><li>Esquiva treina junto quando desarmado e sendo atingido</li></ul></div></div>
+
+      <div class="method-box"><div class="method-hd" onclick="tog(this)"><span class="badge blue" style="margin:0 8px 0 0;flex-shrink:0">Besta</span><h3>Crossbow + Percepção</h3><span class="arr">▼</span></div><div class="method-bd"><p><strong>Método AFK (sem gastar flechas):</strong> Coloque inimigo sem pernas atrás de 3 personagens bloqueando linha de visão. Os atiradores miram indefinidamente. 1 flecha no inventário é suficiente. Besta + Percepção chegam a ~50 em 1 hora.</p><ul><li>Precisão de Tiro NÃO treina assim — só atirando de verdade</li><li>Use Tooth Pick no início para não machucar aliados com fogo amigo</li></ul></div></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-t">Skills utilitárias</div>
+      <div class="method-box"><div class="method-hd" onclick="tog(this)"><span class="badge purple" style="margin:0 8px 0 0;flex-shrink:0">Furtividade</span><h3>Stealth</h3><span class="arr">▼</span></div><div class="method-bd"><p>Agrupe bandidos perto de uma cidade, ative modo furtivo = 150% mais XP. Os guardas te protegem.</p><ul><li>Precisa estar em MOVIMENTO e perto de NPC ou animal</li><li>Ser visto não interrompe o treino</li><li>Nível 1 → 90 em poucas horas perto de muitos hostis</li></ul></div></div>
+
+      <div class="method-box"><div class="method-hd" onclick="tog(this)"><span class="badge purple" style="margin:0 8px 0 0;flex-shrink:0">Arrombamento</span><h3>Lockpicking</h3><span class="arr">▼</span></div><div class="method-bd"><p>Entre numa gaiola → arrome por dentro → entre de novo → gaiola trava → repita. Sem risco.</p><ul><li>Sucesso = 5x mais XP que falhar</li><li>Bast tem muitas gaiolas para early game</li></ul></div></div>
+
+      <div class="method-box"><div class="method-hd" onclick="tog(this)"><span class="badge purple" style="margin:0 8px 0 0;flex-shrink:0">Roubo</span><h3>Thievery</h3><span class="arr">▼</span></div><div class="method-bd"><p>Só ganha XP com chance de falha. 98% ou mais = zero XP.</p><ul><li>Melhor spot: Território Canibal. Sem timer de 20s de detecção. Roube, devolva, repita em pause.</li><li>Inimigo fingindo de morto com pernas abaixo do KO Point: percebe mas não se levanta.</li></ul></div></div>
+
+      <div class="method-box"><div class="method-hd" onclick="tog(this)"><span class="badge purple" style="margin:0 8px 0 0;flex-shrink:0">Assassinato</span><h3>Assassination</h3><span class="arr">▼</span></div><div class="method-bd"><p><strong>FALHAR dá 3x mais XP do que ter sucesso.</strong></p><ul><li>Fog Heavies durante a "refeição": falhar não os agroe — voltam a comer. Repita.</li><li>Inimigos com pernas quebradas: rastejam quando acordam. Tente KO, falhe, repita.</li><li>Start de escravo: KO companheiros de prisão à noite. Seguro e rápido.</li></ul></div></div>
+    </div>
+  </div>
+
+  <!-- METAS -->
+  <div class="phase" id="tr-metas">
+    <div class="sec">
+      <div class="sec-t">Progressão de skills — combatentes</div>
+      <div style="overflow-x:auto">
+      <table class="phase-tbl">
+        <tr><th>Skill</th><th>Dias 1–10</th><th>Dias 10–25</th><th>Dias 25–50</th><th>50+ dias</th></tr>
+        <tr><td class="hl">Ataque C.C.</td><td>1–15</td><td>20–40</td><td>50–65</td><td>70+</td></tr>
+        <tr><td class="hl">Defesa C.C.</td><td>1–10</td><td>15–25</td><td>35–50</td><td>55+</td></tr>
+        <tr><td class="hl">Resistência ★</td><td>15–30</td><td>40–55</td><td>60–70</td><td>75+</td></tr>
+        <tr><td class="hl">Atletismo</td><td>10–20</td><td>30–50</td><td>60–75</td><td>80+</td></tr>
+        <tr><td class="hl">Força</td><td>10–20</td><td>25–40</td><td>45–60</td><td>65+</td></tr>
+        <tr><td class="hl">Destreza</td><td>1–10</td><td>15–30</td><td>40–60</td><td>65+</td></tr>
+        <tr><td class="hl">Artes Marciais</td><td>—</td><td>10–20</td><td>35–55</td><td>65+</td></tr>
+        <tr><td class="hl">Field Medic</td><td>5–15</td><td>20–35</td><td>40–55</td><td>60+</td></tr>
+      </table>
+      </div>
+      <p style="font-size:11px;color:var(--sand-d);margin-top:6px;font-family:'IBM Plex Mono',monospace">★ Resistência é exceção — priorize acima do normal nos primeiros dias</p>
+    </div>
+    <div class="sec">
+      <div class="sec-t">Mínimos aceitáveis — "esse personagem não vai morrer à toa"</div>
+      <div class="sg">
+        <div class="s"><div class="sv">50</div><div class="sl">Ataque</div></div>
+        <div class="s"><div class="sv">40</div><div class="sl">Defesa</div></div>
+        <div class="s"><div class="sv">50</div><div class="sl">Toughness</div></div>
+        <div class="s"><div class="sv">40</div><div class="sl">Atletismo</div></div>
+        <div class="s"><div class="sv">35</div><div class="sl">Força</div></div>
+        <div class="s"><div class="sv">20</div><div class="sl">Médico</div></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-t">Skills por papel</div>
+      <div style="overflow-x:auto">
+      <table class="phase-tbl">
+        <tr><th>Papel</th><th>Skill principal</th><th>Meta rápida</th><th>Meta final</th></tr>
+        <tr><td class="hl">Tanque</td><td>Toughness + Defesa C.C.</td><td>T:50, D:35</td><td>T:70, D:55</td></tr>
+        <tr><td class="hl">DPS Melee</td><td>Ataque + Dex</td><td>A:40, Dx:30</td><td>A:70, Dx:60</td></tr>
+        <tr><td class="hl">Arqueiro</td><td>Besta + Percepção</td><td>B:30, P:30</td><td>B:70, P:65</td></tr>
+        <tr><td class="hl">Ladrão/Furtivo</td><td>Furtividade + Arrombamento</td><td>F:40, Ar:30</td><td>F:80, Ar:70</td></tr>
+        <tr><td class="hl">Assassino</td><td>Assassinato + Furtividade</td><td>As:30, F:50</td><td>As:70, F:85</td></tr>
+        <tr><td class="hl">Médico de campo</td><td>Field Medic + Atletismo</td><td>M:25, At:50</td><td>M:60, At:75</td></tr>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUILDS -->
+  <div class="phase" id="tr-builds">
+    <div class="sec">
+      <div class="sec-t">Build Tanque (Heavy)</div>
+      <div class="cards">
+        <div class="card"><div class="badge red">Skills foco</div><h3>Toughness → Defesa → Ataque</h3><p>Toughness 70+ é o que faz um tanque funcionar. Defesa 55+ para bloquear a maioria. Ataque importa menos.</p></div>
+        <div class="card"><div class="badge gold">Equipamento</div><h3>Heavy Armour + Foreign Sabre</h3><p>Foreign Sabre: +8 Melee Defense — essencial. Modo Taunt. Cobertura e eficiência > stats ofensivos.</p></div>
+        <div class="card"><div class="badge blue">Raça</div><h3>Shek ou Skeleton</h3><p>Shek: 125 HP, 1.2x XP de Toughness. Skeleton: 150 HP, sem fome. Ambos superam humanos.</p></div>
+      </div>
+      <div style="margin-top:12px">
+        <div class="sk-row"><span class="sk-n">Toughness</span><div class="sk-b"><div class="sk-f" style="width:70%"></div></div><span class="sk-v">70</span></div>
+        <div class="sk-row"><span class="sk-n">Defesa C.C.</span><div class="sk-b"><div class="sk-f" style="width:55%"></div></div><span class="sk-v">55</span></div>
+        <div class="sk-row"><span class="sk-n">Ataque C.C.</span><div class="sk-b"><div class="sk-f" style="width:50%"></div></div><span class="sk-v">50</span></div>
+        <div class="sk-row"><span class="sk-n">Força</span><div class="sk-b"><div class="sk-f" style="width:65%"></div></div><span class="sk-v">65</span></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-t">Build DPS / Swordsman</div>
+      <div class="cards">
+        <div class="card"><div class="badge gold">Skills foco</div><h3>Ataque → Dex → Arma específica</h3><p>Ataque 70+ e Dex 60+ com Katana ou Sabre. Escolha UMA arma e domine.</p></div>
+        <div class="card"><div class="badge green">Equipamento</div><h3>Dustcoat + Samurai Clothpants</h3><p>Alta cobertura, bônus de stats. Falling Sun para dano máximo. Combat Cleaver para 30% penetração.</p></div>
+        <div class="card"><div class="badge blue">Raça</div><h3>Scorchlander</h3><p>1.1x XP de Dex. Natural para katana. Evite território Holy Nation.</p></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-t">Build Furtivo / Assassino</div>
+      <div class="cards">
+        <div class="card"><div class="badge purple">Skills foco</div><h3>Furtividade → Assassinato → Arrombamento</h3><p>Furtividade 80+ = quase invisível. Assassinato 70+ = KOs instantâneos. AM 70+ remove membros.</p></div>
+        <div class="card"><div class="badge teal">Equipamento</div><h3>Assassin's Rags + Thieves Backpack</h3><p>Assassin's Rags: +6 AM, bônus furtividade. Thieves Backpack: sem penalidade de stealth.</p></div>
+        <div class="card"><div class="badge blue">Raça</div><h3>Hive Worker ou Greenlander</h3><p>Hive Worker: velocidade natural para escapar se detectado.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOJO -->
+  <div class="phase" id="tr-dojo">
+    <div class="info">Após Toughness 40 e Ataque 20+, lutar no mundo real fica ineficiente. Um dojo controlado com prisioneiro de alto nível = XP máximo constante, sem risco de morte acidental.</div>
+    <div class="sec">
+      <div class="sec-t">Estrutura básica do dojo</div>
+      <ul class="chk">
+        <li>1 edifício fechado (Stormhouse é ótimo) longe da base principal</li>
+        <li>1–2 gaiolas para prender o prisioneiro entre rounds</li>
+        <li>1 cama para recuperar HP rapidamente (8x cura)</li>
+        <li>1 barril de comida para manter fome sob controle</li>
+        <li>1 médico em modo Passivo na sala</li>
+      </ul>
+    </div>
+    <div class="sec">
+      <div class="sec-t">Melhores prisioneiros de treinamento</div>
+      <div class="cards">
+        <div class="card"><div class="badge gold">Ataque 10–30</div><h3>Dust Bandits</h3><p>Fáceis de capturar. Bons para Toughness e primeiros níveis de Ataque.</p></div>
+        <div class="card"><div class="badge green">Ataque 30–60</div><h3>High Paladins / Shek Berserkers</h3><p>Stats 40–60. Não comem nem escravizam. Excelentes para dojo médio.</p></div>
+        <div class="card"><div class="badge red">Ataque 60+</div><h3>King Gorillo</h3><p>98–101 em tudo, bate rápido mas raramente fatal. O MELHOR alvo para 100 em combat skills.</p></div>
+        <div class="card"><div class="badge purple">Especial</div><h3>Armor King (NPC)</h3><p>95 Toughness. Quase impossível de KO'ar. Perfeito para treino contínuo de alto nível.</p></div>
+      </div>
+    </div>
+    <div class="warn">Nunca treine Defesa C.C. ANTES de Ataque estar em 50+. E nunca deixe prisioneiro praticar AM sem arma — AM 50+ começa a dar Flying Kicks fatais contra Toughness baixa.</div>
+  </div>
+
+  <!-- ALVOS -->
+  <div class="phase" id="tr-alvos">
+    <div class="sec">
+      <div class="sec-t">Progressão de inimigos</div>
+      <div class="tl">
+        <div class="tl-i"><div class="tl-tag">Skills 1–20</div><div class="tl-t">Goats + Hungry Bandits + Starving Bandits</div><div class="tl-b">Starving Bandits em Skinner's Roam não capturam nem escravizam. Perfeitos para Toughness segura.</div></div>
+        <div class="tl-i"><div class="tl-tag">Skills 20–40</div><div class="tl-t">Dust Bandits + Baby Crabs + Fogmen</div><div class="tl-b">Baby Crabs em Howler's Maze: XP como 35 defesa mas fáceis. Fogmen: excelentes para Toughness no poste.</div></div>
+        <div class="tl-i"><div class="tl-tag">Skills 40–60</div><div class="tl-t">Black Gorillas + High Paladins + Shek Berserkers</div><div class="tl-b">Black Gorillas: alta defesa, batem rápido mas não fatal. Excelentes para 40→60 rapidamente.</div></div>
+        <div class="tl-i"><div class="tl-tag">Skills 60–100</div><div class="tl-t">King Gorillo + Kral's Chosen</div><div class="tl-b">King Gorillo: 98–101 em tudo. O MELHOR alvo para qualquer skill acima de 60. Guarde um no dojo.</div></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-t">Locais de treino no mundo</div>
+      <div class="cards">
+        <div class="card"><div class="badge green">Skinner's Roam</div><h3>Starving Bandits</h3><p>Não capturam. Grupos grandes = bônus de cerco. Melhor spot early para Toughness segura.</p></div>
+        <div class="card"><div class="badge blue">Howler's Maze</div><h3>Baby Crabs</h3><p>XP como 35 de defesa, stats reais baixas. Dezenas deles = bônus máximo. Melhor para AM 30–60.</p></div>
+        <div class="card"><div class="badge gold">Border Zone</div><h3>Kral's Chosen</h3><p>Stats 50–70. Não capturam. Ótimo para squad de nível médio treinando junto.</p></div>
+        <div class="card"><div class="badge red">Mongrel</div><h3>Fogmen</h3><p>Excelentes para Toughness. Guardas Shinobi ajudam se a situação sair do controle.</p></div>
+        <div class="card"><div class="badge teal">Bast</div><h3>HN vs UC (PvP)</h3><p>Patrulhas se atacam constantemente. Lute do lado dos vencedores. Treino + renda simultâneos.</p></div>
+        <div class="card"><div class="badge purple">Gut / Shrieking Forest</div><h3>Cortes constantes</h3><p>Zonas com inimigos contínuos. Ótimo para treinar Robotics reparando Skeletons.</p></div>
+      </div>
+    </div>
+    <div class="tip">Use armaduras com penalidade máxima da skill que quer treinar. Reduz seu nível efetivo no SOL, fazendo qualquer inimigo parecer mais forte — mais XP por hit.</div>
+  </div>
+</div><!-- end wrap -->
+</div><!-- end section treino -->
+
+<!-- ================================================================ -->
+<!-- SECTION 3: CALCULADORAS TOOLKIT -->
+<!-- ================================================================ -->
+<div class="section" id="section-toolkit">
+<div class="wrap">
+  <div class="pg-header">
+    <div class="eye">// calculadoras</div>
+    <h2>Toolkit — Calculadoras</h2>
+    <p>Dano real, XP/SOL, KO Point, carga, crafting, armas e armaduras. Tudo interativo.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="spTK('dano',0)">Dano Real</button>
+    <button class="tab" onclick="spTK('xp',1)">XP / SOL</button>
+    <button class="tab" onclick="spTK('ko',2)">KO Point</button>
+    <button class="tab" onclick="spTK('carga',3)">Carga</button>
+    <button class="tab" onclick="spTK('crafting',4)">Crafting</button>
+    <button class="tab" onclick="spTK('armas',5)">Armas</button>
+    <button class="tab" onclick="spTK('armaduras',6)">Armaduras</button>
+    <button class="tab" onclick="spTK('racas',7)">Raças</button>
+  </div>
+
+  <!-- DANO REAL -->
+  <div class="phase active" id="tk-dano">
+    <div class="info">A ordem de cálculo é: Cobertura → Resistência → Eficiência. Dano "negado" com eficiência baixa vira blunt instantâneo ignorando outras camadas.</div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-eye">Ataque</div>
+        <div style="margin-bottom:12px"><label>Dano de corte base</label><input type="number" id="d-cut" value="60" min="0" max="500" oninput="calcDano()"></div>
+        <div style="margin-bottom:12px"><label>Dano contundente base</label><input type="number" id="d-blunt" value="20" min="0" max="500" oninput="calcDano()"></div>
+        <div>
+          <div class="sl-row"><label>Penetração da arma</label><span class="sl-val" id="d-pen-val">0%</span></div>
+          <input type="range" id="d-pen" min="-50" max="50" value="0" oninput="document.getElementById('d-pen-val').textContent=this.value+'%';calcDano()">
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--sand-d);font-family:'IBM Plex Mono',monospace"><span>-50% (katana)</span><span>0</span><span>+50% (penetra)</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-eye">Armadura — camada 1</div>
+        <div style="margin-bottom:12px">
+          <div class="sl-row"><label>Cobertura</label><span class="sl-val" id="d-cov-val">90%</span></div>
+          <input type="range" id="d-cov" min="0" max="100" value="90" oninput="document.getElementById('d-cov-val').textContent=this.value+'%';calcDano()">
+        </div>
+        <div style="margin-bottom:12px">
+          <div class="sl-row"><label>Resistência ao corte</label><span class="sl-val" id="d-res-val">75%</span></div>
+          <input type="range" id="d-res" min="0" max="100" value="75" oninput="document.getElementById('d-res-val').textContent=this.value+'%';calcDano()">
+        </div>
+        <div>
+          <div class="sl-row"><label>Eficiência</label><span class="sl-val" id="d-eff-val">100%</span></div>
+          <input type="range" id="d-eff" min="10" max="100" value="100" oninput="document.getElementById('d-eff-val').textContent=this.value+'%';calcDano()">
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:1rem">
+      <div class="card-eye">Segunda camada (shirt/boots)</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem">
+        <div><div class="sl-row"><label>Cobertura 2</label><span class="sl-val" id="d-cov2-val">50%</span></div><input type="range" id="d-cov2" min="0" max="100" value="50" oninput="document.getElementById('d-cov2-val').textContent=this.value+'%';calcDano()"></div>
+        <div><div class="sl-row"><label>Resistência 2</label><span class="sl-val" id="d-res2-val">30%</span></div><input type="range" id="d-res2" min="0" max="100" value="30" oninput="document.getElementById('d-res2-val').textContent=this.value+'%';calcDano()"></div>
+        <div><div class="sl-row"><label>Eficiência 2</label><span class="sl-val" id="d-eff2-val">100%</span></div><input type="range" id="d-eff2" min="10" max="100" value="100" oninput="document.getElementById('d-eff2-val').textContent=this.value+'%';calcDano()"></div>
+      </div>
+    </div>
+    <div id="dano-result"></div>
+  </div>
+
+  <!-- XP SOL -->
+  <div class="phase" id="tk-xp">
+    <div class="warn">Treinar Defesa C.C. cedo eleva seu nível no SOL e reduz XP de Ataque/Dex. Mantenha Defesa baixa até Ataque 50+.</div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-eye">Seus stats</div>
+        <div style="margin-bottom:12px"><div class="sl-row"><label>Sua Defesa C.C.</label><span class="sl-val" id="x-mydef-val">20</span></div><input type="range" id="x-mydef" min="1" max="100" value="20" oninput="document.getElementById('x-mydef-val').textContent=this.value;calcXP()"></div>
+        <div style="margin-bottom:12px"><div class="sl-row"><label>Penalidade de armadura</label><span class="sl-val" id="x-pen-val">-0</span></div><input type="range" id="x-pen" min="0" max="30" value="0" oninput="document.getElementById('x-pen-val').textContent='-'+this.value;calcXP()"></div>
+        <div><div class="sl-row"><label>Inimigos te atacando</label><span class="sl-val" id="x-num-val">1</span></div><input type="range" id="x-num" min="1" max="10" value="1" oninput="document.getElementById('x-num-val').textContent=this.value;calcXP()"></div>
+      </div>
+      <div class="card">
+        <div class="card-eye">Oponente</div>
+        <div style="margin-bottom:12px"><div class="sl-row"><label>Defesa C.C. do oponente</label><span class="sl-val" id="x-oppdef-val">40</span></div><input type="range" id="x-oppdef" min="1" max="100" value="40" oninput="document.getElementById('x-oppdef-val').textContent=this.value;calcXP()"></div>
+        <div style="margin-bottom:12px"><label>Raça (multiplicador racial)</label>
+          <select id="x-race" onchange="calcXP()">
+            <option value="1.0">Greenlander / Skeleton</option>
+            <option value="1.2">Shek (Toughness)</option>
+            <option value="1.2">Hiver (Toughness)</option>
+            <option value="1.1">Scorchlander (Dex)</option>
+          </select>
+        </div>
+        <div><label>Skill treinada</label>
+          <select id="x-skill" onchange="calcXP()">
+            <option>Ataque C.C.</option><option>Defesa C.C.</option>
+            <option>Resistência</option><option>Destreza</option><option>Artes Marciais</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div id="xp-result"></div>
+  </div>
+
+  <!-- KO POINT -->
+  <div class="phase" id="tk-ko">
+    <div class="info">KO Point = 10 + (Toughness × 0.75). Abaixo desse ponto você entra em Recovery Coma. Quanto maior o Toughness, mais fundo vai antes de desmaiar.</div>
+    <div class="card">
+      <div class="sl-row"><label>Nível de Resistência (Toughness)</label><span class="sl-val" id="t-val">50</span></div>
+      <input type="range" id="t-tough" min="1" max="100" value="50" oninput="document.getElementById('t-val').textContent=this.value;calcKO()">
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--sand-d);font-family:'IBM Plex Mono',monospace;margin-top:4px"><span>1 (iniciante)</span><span>50 (sólido)</span><span>100 (máximo)</span></div>
+    </div>
+    <div id="ko-result"></div>
+    <div class="card" style="margin-top:1rem">
+      <div class="card-eye">Tabela de referência</div>
+      <div style="overflow-x:auto">
+      <table class="data-table">
+        <tr><th>Toughness</th><th>KO Point</th><th>Situação prática</th></tr>
+        <tr><td>10</td><td class="bad">−17.5</td><td>Qualquer golpe forte vai para coma</td></tr>
+        <tr><td>25</td><td class="bad">−28.75</td><td>Ainda muito vulnerável</td></tr>
+        <tr><td>40</td><td class="med">−40</td><td>Aguenta brigas simples</td></tr>
+        <tr><td>50</td><td class="med">−47.5</td><td>Mínimo para combate regular</td></tr>
+        <tr><td>65</td><td class="good">−58.75</td><td>Sobrevive a maioria das situações</td></tr>
+        <tr><td>80</td><td class="good">−70</td><td>Quase nunca vai para coma</td></tr>
+        <tr><td>100</td><td class="good">−85</td><td>Virtualmente inderrubável</td></tr>
+      </table>
+      </div>
+    </div>
+    <div class="card" style="margin-top:1rem">
+      <div class="card-eye">Sangramento e morte por raça</div>
+      <div style="overflow-x:auto">
+      <table class="data-table">
+        <tr><th>Raça</th><th>HP de sangue</th><th>Morte em</th><th>Mult. sangramento</th></tr>
+        <tr><td class="hl">Greenlander</td><td>100</td><td>−100</td><td>1.0x</td></tr>
+        <tr><td class="hl">Scorchlander</td><td>100</td><td>−100</td><td>0.9x</td></tr>
+        <tr><td class="hl">Shek</td><td>125</td><td>−125</td><td>0.9x</td></tr>
+        <tr><td class="hl">Hiver (todos)</td><td class="bad">50</td><td class="bad">−50</td><td class="good">0.3x</td></tr>
+        <tr><td class="hl">Skeleton</td><td>100 (óleo)</td><td>−100</td><td class="good">0.1x</td></tr>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARGA -->
+  <div class="phase" id="tk-carga">
+    <div class="g2">
+      <div class="card">
+        <div class="card-eye">Calculadora de sobrecarga</div>
+        <div style="margin-bottom:12px"><label>Capacidade de carga (kg)</label><input type="number" id="c-cap" value="45" min="1" max="200" oninput="calcCarga()"></div>
+        <div style="margin-bottom:12px"><label>Peso carregado (kg)</label><input type="number" id="c-weight" value="30" min="0" max="500" oninput="calcCarga()"></div>
+        <div><label>Carregando uma pessoa?</label><select id="c-person" onchange="calcCarga()"><option value="0">Não</option><option value="30">Sim (+30kg fixo)</option></select></div>
+        <div id="carga-result" style="margin-top:1rem"></div>
+      </div>
+      <div class="card">
+        <div class="card-eye">Truque do carregador</div>
+        <p style="font-size:13px;color:var(--sand-d);line-height:1.6;margin-bottom:12px">Carregar uma pessoa conta como <strong style="color:var(--bone)">30kg fixo</strong> independente do que ela carrega.</p>
+        <div style="margin-bottom:12px"><label>Capacidade do carregador (kg)</label><input type="number" id="tc-cap" value="50" min="1" max="200" oninput="calcTruque()"></div>
+        <div style="margin-bottom:12px"><label>Mochilas no carregado</label><input type="number" id="tc-bags" value="3" min="1" max="5" oninput="calcTruque()"></div>
+        <div><label>Capacidade por mochila (kg)</label><input type="number" id="tc-bagcap" value="40" min="10" max="100" oninput="calcTruque()"></div>
+        <div id="truque-result" style="margin-top:1rem"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:1rem">
+      <div class="card-eye">Referência velocidade por sobrecarga</div>
+      <div style="overflow-x:auto">
+      <table class="data-table">
+        <tr><th>Sobrecarga</th><th>Efeito na velocidade</th><th>Treino</th></tr>
+        <tr><td>0%</td><td class="good">Máxima</td><td>Atletismo 1.5x XP</td></tr>
+        <tr><td>1–50%</td><td class="med">Levemente reduzida</td><td>Atletismo normal</td></tr>
+        <tr><td>51–70%</td><td class="med">Moderada</td><td>Força começa</td></tr>
+        <tr><td>70–90%</td><td class="bad">Muito reduzida</td><td>Força 50% XP (ótimo)</td></tr>
+        <tr><td>100%+</td><td class="bad">Rastejando</td><td>Sem ganho adicional</td></tr>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- CRAFTING -->
+  <div class="phase" id="tk-crafting">
+    <div class="card">
+      <div class="card-eye">Simulador de ferraria</div>
+      <div class="g2">
+        <div><label>Item fabricado</label>
+          <select id="cr-item" onchange="calcCrafting()">
+            <optgroup label="Armadura">
+              <option value="bandana">Bandana</option>
+              <option value="heart">Heart Protector</option>
+              <option value="chainmail">Chainmail Sheet</option>
+              <option value="leather">Couro de Comerciante</option>
+            </optgroup>
+            <optgroup label="Armas">
+              <option value="sabre">Desert Sabre</option>
+              <option value="staff">Cajado (Staff)</option>
+              <option value="katana">Katana</option>
+            </optgroup>
+            <optgroup label="Refinamento">
+              <option value="steel">Barra de Aço (×51/dia)</option>
+              <option value="skelkit">Skeleton Repair Kit</option>
+            </optgroup>
+          </select>
+        </div>
+        <div><div class="sl-row"><label>Nível do ferreiro</label><span class="sl-val" id="cr-skill-val">50</span></div><input type="range" id="cr-skill" min="1" max="100" value="50" oninput="document.getElementById('cr-skill-val').textContent=this.value;calcCrafting()"></div>
+      </div>
+      <div id="crafting-result" style="margin-top:1rem"></div>
+    </div>
+    <div class="card" style="margin-top:1rem">
+      <div class="card-eye">Tabela de lucro por item</div>
+      <div style="overflow-x:auto">
+      <table class="data-table">
+        <tr><th>Item</th><th>Custo mat.</th><th>Venda Std</th><th>Venda Spec</th><th>Nível rec.</th></tr>
+        <tr><td class="hl">Bandana</td><td>~63c</td><td class="bad">175c</td><td class="good">692c</td><td>40+</td></tr>
+        <tr><td class="hl">Heart Protector</td><td>~200c</td><td class="med">~800c</td><td class="good">~3.500c</td><td>50+ Eng. Research</td></tr>
+        <tr><td class="hl">Desert Sabre</td><td>675c</td><td class="bad">942c</td><td class="good">~4.000c</td><td>Blueprint 12k</td></tr>
+        <tr><td class="hl">Cajado</td><td>~100c</td><td class="med">~400c</td><td class="good">~1.600c</td><td>20+</td></tr>
+        <tr><td class="hl">Barra Aço (×51/dia)</td><td>~600c/un</td><td class="good">648c/un</td><td>—</td><td>Refinaria III</td></tr>
+        <tr><td class="hl">Skeleton Repair Kit</td><td>~3.486c</td><td class="good">4.341c</td><td>—</td><td>Robotics research</td></tr>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARMAS -->
+  <div class="phase" id="tk-armas">
+    <div class="filter-row">
+      <div><label>Filtrar tipo</label><select id="w-type" onchange="filterWeapons()"><option value="">Todos</option><option value="katana">Katana</option><option value="sabre">Sabre</option><option value="heavy">Heavy (2h)</option><option value="polearm">Polearm</option><option value="blunt">Blunt</option><option value="short">Short Blade</option></select></div>
+      <div><label>Ordenar por</label><select id="w-sort" onchange="filterWeapons()"><option value="name">Nome</option><option value="cut">Dano corte</option><option value="blunt">Dano blunt</option><option value="pen">Penetração</option><option value="str">Req. Força</option></select></div>
+    </div>
+    <div style="overflow-x:auto"><table class="data-table" id="weapon-table"></table></div>
+  </div>
+
+  <!-- ARMADURAS -->
+  <div class="phase" id="tk-armaduras">
+    <div class="filter-row">
+      <div><label>Slot</label><select id="a-slot" onchange="filterArmours()"><option value="">Todos</option><option value="head">Cabeça</option><option value="chest">Peito</option><option value="legs">Pernas</option><option value="shirt">Camisa</option><option value="boots">Botas</option></select></div>
+      <div><label>Tipo</label><select id="a-type" onchange="filterArmours()"><option value="">Todos</option><option value="light">Leve</option><option value="medium">Média</option><option value="heavy">Pesada</option></select></div>
+      <div><label>Ordenar por</label><select id="a-sort" onchange="filterArmours()"><option value="name">Nome</option><option value="coverage">Cobertura</option><option value="cut">Resist. Corte</option><option value="eff">Eficiência</option></select></div>
+    </div>
+    <div style="overflow-x:auto"><table class="data-table" id="armour-table"></table></div>
+  </div>
+
+  <!-- RAÇAS -->
+  <div class="phase" id="tk-racas">
+    <div style="overflow-x:auto">
+    <table class="data-table">
+      <tr><th>Raça</th><th>HP base</th><th>Fome</th><th>Sangramento</th><th>Mult. XP notável</th><th>Especial</th><th>Rec. para</th></tr>
+      <tr><td class="hl">Greenlander</td><td>100</td><td>1.0x</td><td>1.0x</td><td>—</td><td>Universal, sem bônus/penalidades</td><td><span class="badge green">Iniciante</span></td></tr>
+      <tr><td class="hl">Scorchlander</td><td>100</td><td>0.9x</td><td>0.9x</td><td>Dex +1.1x</td><td>Melhor ferreiro. Perseguido pela Holy Nation.</td><td><span class="badge blue">DPS/Ferreiro</span></td></tr>
+      <tr><td class="hl">Shek</td><td class="good">125</td><td>1.25x</td><td>0.9x</td><td>Toughness +1.2x</td><td>Melhor combatente puro.</td><td><span class="badge rust">Tanque</span></td></tr>
+      <tr><td class="hl">Hive Worker</td><td class="bad">75</td><td>0.5x</td><td class="good">0.3x</td><td>Atletismo +</td><td>Perde membros fácil. Imune ao ácido.</td><td><span class="badge blue">Ladrão</span></td></tr>
+      <tr><td class="hl">Hive Soldier</td><td class="bad">75</td><td>0.6x</td><td class="good">0.3x</td><td>Combate +</td><td>Bônus em skills de combate.</td><td><span class="badge gold">Especializado</span></td></tr>
+      <tr><td class="hl">Skeleton</td><td class="good">150</td><td class="good">0x</td><td class="good">0.1x</td><td>—</td><td>Não come. Wear damage. Detestado por fações.</td><td><span class="badge purple">Avançado</span></td></tr>
+    </table>
+    </div>
+    <div class="card" style="margin-top:1rem">
+      <div class="card-eye">HP comparado</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+        <div style="display:flex;align-items:center;gap:10px"><span style="min-width:120px;font-size:13px;color:var(--sand-d)">Skeleton</span><div class="race-bar" style="width:100px"><div class="race-bar-fill" style="width:100%;background:var(--green-l)"></div></div><span style="font-family:'IBM Plex Mono',monospace;font-size:12px">150</span></div>
+        <div style="display:flex;align-items:center;gap:10px"><span style="min-width:120px;font-size:13px;color:var(--sand-d)">Shek</span><div class="race-bar" style="width:100px"><div class="race-bar-fill" style="width:83%"></div></div><span style="font-family:'IBM Plex Mono',monospace;font-size:12px">125</span></div>
+        <div style="display:flex;align-items:center;gap:10px"><span style="min-width:120px;font-size:13px;color:var(--sand-d)">Humanos</span><div class="race-bar" style="width:100px"><div class="race-bar-fill" style="width:67%"></div></div><span style="font-family:'IBM Plex Mono',monospace;font-size:12px">100</span></div>
+        <div style="display:flex;align-items:center;gap:10px"><span style="min-width:120px;font-size:13px;color:var(--sand-d)">Hivers</span><div class="race-bar" style="width:100px"><div class="race-bar-fill" style="width:50%;background:var(--red-l)"></div></div><span style="font-family:'IBM Plex Mono',monospace;font-size:12px">75</span></div>
+      </div>
+    </div>
+  </div>
+</div><!-- end wrap -->
+</div><!-- end section toolkit -->
+
+<!-- ================================================================ -->
+<!-- SECTION 4: SIMULADOR DE COMBATE -->
+<!-- ================================================================ -->
+<div class="section" id="section-simulador">
+<div class="wrap">
+  <div class="pg-header">
+    <div class="eye">// build & combate</div>
+    <h2>Simulador de Combate</h2>
+    <p>Monte seu personagem, equipe armas e armaduras, e veja sua expectativa de sobrevivência contra inimigos típicos de Kenshi. O jogo tem RNG alto, as classificações são estimativas de "Poder de Combate".</p>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-eye">Atributos do Personagem</div>
+      <div style="margin-bottom:12px">
+        <div class="sl-row"><label>Ataque C.C.</label><span class="sl-val" id="sim-atk-val">30</span></div>
+        <input type="range" id="sim-atk" min="1" max="100" value="30" oninput="document.getElementById('sim-atk-val').textContent=this.value;updateSimulator()">
+      </div>
+      <div style="margin-bottom:12px">
+        <div class="sl-row"><label>Defesa C.C.</label><span class="sl-val" id="sim-def-val">30</span></div>
+        <input type="range" id="sim-def" min="1" max="100" value="30" oninput="document.getElementById('sim-def-val').textContent=this.value;updateSimulator()">
+      </div>
+      <div style="margin-bottom:12px">
+        <div class="sl-row"><label>Resistência (Toughness)</label><span class="sl-val" id="sim-tou-val">30</span></div>
+        <input type="range" id="sim-tou" min="1" max="100" value="30" oninput="document.getElementById('sim-tou-val').textContent=this.value;updateSimulator()">
+      </div>
+      <div style="margin-bottom:12px">
+        <div class="sl-row"><label>Força</label><span class="sl-val" id="sim-str-val">30</span></div>
+        <input type="range" id="sim-str" min="1" max="100" value="30" oninput="document.getElementById('sim-str-val').textContent=this.value;updateSimulator()">
+      </div>
+      <div>
+        <div class="sl-row"><label>Destreza</label><span class="sl-val" id="sim-dex-val">30</span></div>
+        <input type="range" id="sim-dex" min="1" max="100" value="30" oninput="document.getElementById('sim-dex-val').textContent=this.value;updateSimulator()">
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-eye">Equipamentos (+ Punições/Bônus)</div>
+      <div style="margin-bottom:12px">
+        <label>Arma</label>
+        <select id="sim-weapon" onchange="updateSimulator()">
+          <option value="">Desarmado (Artes Marciais)</option>
+        </select>
+      </div>
+      <div style="margin-bottom:12px">
+        <label>Armadura (Peito)</label>
+        <select id="sim-armor-chest" onchange="updateSimulator()">
+          <option value="">Roupas comuns (Nenhuma)</option>
+        </select>
+      </div>
+      <div style="margin-bottom:12px">
+        <label>Armadura (Pernas)</label>
+        <select id="sim-armor-legs" onchange="updateSimulator()">
+          <option value="">Calças comuns (Nenhuma)</option>
+        </select>
+      </div>
+      <div style="margin-bottom:12px">
+        <label>Armadura (Cabeça)</label>
+        <select id="sim-armor-head" onchange="updateSimulator()">
+          <option value="">Descoberto (Nenhum)</option>
+        </select>
+      </div>
+      <div style="font-size:11px;color:var(--sand-d);margin-top:10px">As estatísticas de armadura serão calculadas tirando a média. Bônus e debuffs afetam suas chances no duelo.</div>
+    </div>
+  </div>
+
+  <div class="card" id="sim-hints-box" style="display:none;margin-top:1rem;background:var(--ash)">
+    <div class="card-eye" style="margin-bottom:12px">Avisos da Build</div>
+    <div id="sim-hints"></div>
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <div class="card-eye">Avaliação contra Inimigos</div>
+    <div style="overflow-x:auto">
+      <table class="data-table" id="sim-enemies-table">
+        <tr><th>Inimigo</th><th>Nível Médio</th><th>Equipamento Base</th><th>Dificuldade</th><th>Análise</th></tr>
+      </table>
+    </div>
+  </div>
+</div><!-- end wrap -->
+</div><!-- end section simulador -->
+
+<!-- ================================================================ -->
+<!-- SECTION 4: ARTEFATOS -->
+<!-- ================================================================ -->
+<div class="section" id="section-artefatos">
+<div class="wrap">
+  <div class="pg-header">
+    <div class="eye">// artefatos & localizações</div>
+    <h2>Artefatos Garantidos</h2>
+    <p>Lista de artefatos com localizações garantidas no jogo base. Agora cada linha pode abrir o mapa direto no ponto certo.</p>
+  </div>
+  <div class="info" style="margin-bottom:1rem">Abra o mapa pelo item para ver todos os drops conhecidos ou pelo local para centralizar a camera no mapa interativo.</div>
+  <div class="filter-row">
+    <div><label>Filtrar zona</label><select id="art-zone" onchange="filterArtefatos()"><option value="">Todas as zonas</option></select></div>
+    <div><label>Filtrar tipo</label><select id="art-type" onchange="filterArtefatos()"><option value="">Todos os tipos</option><option value="weapon">Arma</option><option value="armour">Armadura</option><option value="research">Pesquisa</option><option value="limb">Membro Robótico</option><option value="map">Mapa</option></select></div>
+  </div>
+  <div id="art-count" style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--sand-d);margin-bottom:10px"></div>
+  <div style="overflow-x:auto"><table class="data-table" id="artefatos-table"></table></div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- JAVASCRIPT -->
+<!-- ================================================================ -->
+<script src="kenshi-reference-data.js"></script>
+<script src="kenshi-map-data.js"></script>
+<script>
+// ===== MAIN NAV =====
+function showSection(id, idx){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('section-'+id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach((b,i)=>b.classList.toggle('active',i===idx));
+  window.scrollTo(0,0);
+}
+
+// ===== GUIA 50 DIAS TABS =====
+function sp50(id,idx){
+  const prefix='g50-';
+  document.querySelectorAll('#section-guia50 .phase').forEach(p=>p.classList.remove('active'));
+  document.getElementById(prefix+id).classList.add('active');
+  document.querySelectorAll('#section-guia50 .tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+}
+
+// ===== TREINO TABS =====
+function spT(id,idx){
+  const prefix='tr-';
+  document.querySelectorAll('#section-treino .phase').forEach(p=>p.classList.remove('active'));
+  document.getElementById(prefix+id).classList.add('active');
+  document.querySelectorAll('#section-treino .tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+}
+
+// ===== TOOLKIT TABS =====
+function spTK(id,idx){
+  const prefix='tk-';
+  document.querySelectorAll('#section-toolkit .phase').forEach(p=>p.classList.remove('active'));
+  document.getElementById(prefix+id).classList.add('active');
+  document.querySelectorAll('#section-toolkit .tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+}
+
+// ===== COLLAPSE =====
+function tog(hd){
+  const bd=hd.nextElementSibling;
+  const arr=hd.querySelector('.arr');
+  const open=bd.classList.toggle('open');
+  arr.style.transform=open?'rotate(180deg)':'';
+}
+
+// ===== DANO REAL =====
+function calcDano(){
+  const cut=+document.getElementById('d-cut').value||0;
+  const blunt=+document.getElementById('d-blunt').value||0;
+  const pen=+document.getElementById('d-pen').value/100;
+  const cov=+document.getElementById('d-cov').value/100;
+  const res=Math.min(1,Math.max(0,(+document.getElementById('d-res').value/100)-pen));
+  const eff=+document.getElementById('d-eff').value/100;
+  const cov2=+document.getElementById('d-cov2').value/100;
+  const res2=+document.getElementById('d-res2').value/100;
+  const eff2=+document.getElementById('d-eff2').value/100;
+  const cut_negated_l1=cut*cov*res;
+  const cut_passed_l1=cut*cov*(1-res)+cut*(1-cov);
+  const cut_blocked=cut_negated_l1*eff;
+  const conv_blunt_l1=cut_negated_l1*(1-eff);
+  const protected2=cut_passed_l1*cov2;
+  const unprotected2=cut_passed_l1*(1-cov2);
+  const cut_negated_l2=protected2*res2;
+  const cut_passed_l2=protected2*(1-res2)+unprotected2;
+  const cut_blocked2=cut_negated_l2*eff2;
+  const conv_blunt_l2=cut_negated_l2*(1-eff2);
+  const final_cut=Math.max(0,cut_passed_l2);
+  const final_blunt=blunt+conv_blunt_l1+conv_blunt_l2;
+  const total=final_cut+final_blunt;
+  const total_raw=cut+blunt;
+  const blocked_pct=total_raw>0?((total_raw-total)/total_raw*100):0;
+  const qualCol=blocked_pct>70?'var(--green-l)':blocked_pct>40?'var(--gold-l)':'var(--red-l)';
+  document.getElementById('dano-result').innerHTML=`
+    <div class="result">
+      <div class="result-grid">
+        <div><div class="rval">${total.toFixed(1)}</div><div class="rlbl">dano recebido</div></div>
+        <div><div class="rval" style="color:${qualCol}">${blocked_pct.toFixed(0)}%</div><div class="rlbl">bloqueado</div></div>
+        <div><div class="rval">${final_cut.toFixed(1)}</div><div class="rlbl">corte (enfaixar)</div></div>
+        <div><div class="rval">${final_blunt.toFixed(1)}</div><div class="rlbl">blunt (cura só)</div></div>
+      </div>
+    </div>
+    <div style="margin-top:.75rem">
+      <div style="font-size:11px;font-family:'IBM Plex Mono',monospace;color:var(--sand-d);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Distribuição</div>
+      <div class="dmg-bar-wrap">
+        <div class="dmg-seg blocked" style="width:${blocked_pct.toFixed(1)}%">${blocked_pct>10?blocked_pct.toFixed(0)+'%':''}</div>
+        <div class="dmg-seg blunt-conv" style="width:${total_raw>0?((conv_blunt_l1+conv_blunt_l2)/total_raw*100).toFixed(1):0}%"></div>
+        <div class="dmg-seg cut" style="width:${total_raw>0?(final_cut/total_raw*100).toFixed(1):0}%"></div>
+      </div>
+      <div class="dmg-leg">
+        <div class="dmg-leg-item"><div class="dmg-leg-dot" style="background:var(--green)"></div>Bloqueado (${(cut_blocked+cut_blocked2).toFixed(1)})</div>
+        <div class="dmg-leg-item"><div class="dmg-leg-dot" style="background:var(--sand-d)"></div>Conv. blunt (${(conv_blunt_l1+conv_blunt_l2).toFixed(1)})</div>
+        <div class="dmg-leg-item"><div class="dmg-leg-dot" style="background:var(--rust-l)"></div>Corte direto (${final_cut.toFixed(1)})</div>
+      </div>
+    </div>`;
+}
+
+// ===== XP/SOL =====
+function calcXP(){
+  const mydef=+document.getElementById('x-mydef').value;
+  const pen=+document.getElementById('x-pen').value;
+  const num=+document.getElementById('x-num').value;
+  const oppdef=+document.getElementById('x-oppdef').value;
+  const racial=+document.getElementById('x-race').value;
+  const effective_level=Math.max(1,mydef-pen);
+  const diff=effective_level-oppdef;
+  let sol=1.0;
+  if(diff<0) sol=1.0+Math.min(5,Math.abs(diff))*0.1;
+  else sol=Math.max(0.1,1.0-diff*0.04);
+  const outnumbered_bonus=Math.min(1.666,(num-1)*0.1);
+  const total_sol=sol+outnumbered_bonus;
+  const level_mult=Math.pow(1-effective_level/101,2);
+  const qualColor=total_sol>3?'var(--green-l)':total_sol>1.5?'var(--gold-l)':'var(--red-l)';
+  const qualLabel=total_sol>4?'EXCELENTE':total_sol>2.5?'MUITO BOM':total_sol>1.5?'BOM':total_sol>0.8?'NORMAL':'FRACO';
+  document.getElementById('xp-result').innerHTML=`
+    <div class="result">
+      <div class="result-grid">
+        <div><div class="rval">${total_sol.toFixed(2)}x</div><div class="rlbl">mult. SOL total</div></div>
+        <div><div class="rval" style="color:${qualColor}">${qualLabel}</div><div class="rlbl">qualidade treino</div></div>
+        <div><div class="rval">${effective_level}</div><div class="rlbl">nível efetivo</div></div>
+        <div><div class="rval">${diff<0?'+'+Math.abs(diff):diff}</div><div class="rlbl">${diff<0?'oponente +forte':'você +forte'}</div></div>
+      </div>
+    </div>
+    <div class="xp-bar-wrap" style="margin-top:.75rem">
+      <div class="xp-bar" style="width:${Math.min(100,(total_sol/10)*100)}%"><span>${total_sol.toFixed(2)}x SOL</span></div>
+    </div>
+    <div style="font-size:12px;color:var(--sand-d);margin-top:8px;font-family:'IBM Plex Mono',monospace">
+      SOL base: ${sol.toFixed(3)}x | Cerco (${num}v1): +${outnumbered_bonus.toFixed(3)}x | Racial: ${racial}x | Mult. nível: ${(level_mult*100).toFixed(1)}%
+    </div>
+    ${num>=8?'<div class="tip" style="margin-top:8px;margin-bottom:0">Cercado por 8+ inimigos: bônus máximo de 1.666x!</div>':''}`;
+}
+
+// ===== KO POINT =====
+function calcKO(){
+  const t=+document.getElementById('t-tough').value;
+  const ko=10+t*0.75;
+  const qual=ko<30?'var(--red-l)':ko<50?'var(--gold-l)':'var(--green-l)';
+  const qualLabel=ko<30?'PERIGOSO':ko<40?'FRACO':ko<55?'ACEITÁVEL':ko<70?'BOM':'ÓTIMO';
+  document.getElementById('ko-result').innerHTML=`
+    <div class="result" style="margin-top:.75rem">
+      <div class="result-grid">
+        <div><div class="rval">−${ko.toFixed(1)}</div><div class="rlbl">KO point</div></div>
+        <div><div class="rval" style="color:${qual}">${qualLabel}</div><div class="rlbl">classificação</div></div>
+        <div><div class="rval">${t}</div><div class="rlbl">toughness</div></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:.75rem"><div style="font-size:13px;color:var(--sand-d);line-height:1.7">Aguenta até <strong style="color:var(--bone)">−${ko.toFixed(1)} HP</strong> em partes vitais antes de entrar em coma.<br>Fórmula: 10 + (${t} × 0.75) = <strong style="color:var(--rust-l)">${ko.toFixed(1)}</strong></div></div>`;
+}
+
+// ===== CARGA =====
+function calcCarga(){
+  const cap=+document.getElementById('c-cap').value||1;
+  const weight=+document.getElementById('c-weight').value||0;
+  const person=+document.getElementById('c-person').value||0;
+  const total=weight+person;
+  const pct=Math.round((total/cap)*100);
+  const col=pct<50?'var(--green-l)':pct<75?'var(--gold-l)':'var(--red-l)';
+  let effect,train;
+  if(pct===0){effect='Velocidade máxima (1.5x atletismo)';train='Atletismo 1.5x XP';}
+  else if(pct<50){effect='Levemente reduzida';train='Atletismo normal';}
+  else if(pct<70){effect='Moderadamente reduzida';train='Força começa';}
+  else if(pct<90){effect='Muito reduzida';train='Força 50% XP (ótimo)';}
+  else{effect='Rastejando';train='Força mesmo nível';}
+  document.getElementById('carga-result').innerHTML=`
+    <div class="result"><div class="rval" style="color:${col}">${pct}%</div><div class="rlbl">${total.toFixed(0)}kg / ${cap}kg</div></div>
+    <div style="font-size:13px;color:var(--sand-d);margin-top:8px;line-height:1.7"><strong style="color:var(--bone)">Efeito:</strong> ${effect}<br><strong style="color:var(--bone)">Treino:</strong> ${train}</div>`;
+}
+function calcTruque(){
+  const cap=+document.getElementById('tc-cap').value||50;
+  const bags=+document.getElementById('tc-bags').value||3;
+  const bagcap=+document.getElementById('tc-bagcap').value||40;
+  const remaining=cap-30;
+  const total_cargo=bags*bagcap+(remaining>0?remaining:0);
+  document.getElementById('truque-result').innerHTML=`
+    <div class="result"><div class="rval">${total_cargo.toFixed(0)} kg</div><div class="rlbl">carga total transportada</div></div>
+    <div style="font-size:12px;color:var(--sand-d);margin-top:8px;line-height:1.6">Pessoa = 30kg fixo. ${bags} mochilas no carregado = ${(bags*bagcap)}kg + ${remaining>0?remaining.toFixed(0):0}kg no carregador = <strong style="color:var(--rust-l)">${total_cargo.toFixed(0)}kg</strong></div>`;
+}
+
+// ===== CRAFTING =====
+const craftData={
+  bandana:{name:'Bandana',cost:63,prices:[0,100,175,450,692,1500],mats:'0.4 fabric'},
+  heart:{name:'Heart Protector',cost:200,prices:[0,300,800,1800,3500,7000],mats:'Iron Plate + componentes'},
+  chainmail:{name:'Chainmail Sheet',cost:1944,prices:[0,0,2527,4000,6000,9000],mats:'3× Steel Bar'},
+  leather:{name:'Couro de Comerciante',cost:50,prices:[0,80,200,450,800,1400],mats:'Fabric + animal hide'},
+  sabre:{name:'Desert Sabre',cost:675,prices:[0,942,1500,2800,5000,9000],mats:'Iron Plate'},
+  staff:{name:'Cajado (Staff)',cost:100,prices:[0,300,600,1200,2200,4000],mats:'Iron Plate'},
+  katana:{name:'Katana',cost:400,prices:[0,800,1600,3000,5500,10000],mats:'Iron Plate + Steel'},
+  steel:{name:'Barras de Aço (×51/dia)',cost:600,prices:[648,648,648,648,648,648],mats:'Raw Iron + carvão'},
+  skelkit:{name:'Skeleton Repair Kit',cost:3486,prices:[4341,4341,4341,4341,4341,4341],mats:'Steel Bar + Robotics Comp.'},
+};
+const gradeNames=['Proto','Shoddy','Standard','High','Specialist','Masterwork'];
+const gradeColors=['var(--red-l)','var(--red-l)','var(--gold-l)','var(--gold-l)','var(--green-l)','var(--green-l)'];
+
+function calcCrafting(){
+  const key=document.getElementById('cr-item').value;
+  const skill=+document.getElementById('cr-skill').value;
+  const d=craftData[key];if(!d)return;
+  let gi=skill<20?0:skill<35?1:skill<50?2:skill<65?3:skill<80?4:5;
+  const price=d.prices[gi];
+  const profit=price-d.cost;
+  const margin=d.cost>0?((profit/d.cost)*100):0;
+  const rows=gradeNames.map((g,i)=>{
+    const p=d.prices[i],pr=p-d.cost,isC=i===gi;
+    return`<tr style="${isC?'background:rgba(200,184,154,.05)':''}"><td style="color:${gradeColors[i]};font-weight:${isC?700:400}">${g}${isC?' ◀':''}</td><td>${p>0?p.toLocaleString('pt-BR')+'c':'—'}</td><td style="color:${pr>0?'var(--green-l)':'var(--red-l)'}">${pr>0?'+'+pr.toLocaleString('pt-BR')+'c':pr+'c'}</td></tr>`;
+  }).join('');
+  document.getElementById('crafting-result').innerHTML=`
+    <div class="result">
+      <div class="result-grid">
+        <div><div class="rval" style="color:${gradeColors[gi]}">${gradeNames[gi]}</div><div class="rlbl">qualidade (skill ${skill})</div></div>
+        <div><div class="rval">${price>0?price.toLocaleString('pt-BR'):'—'}c</div><div class="rlbl">preço de venda</div></div>
+        <div><div class="rval" style="color:${profit>0?'var(--green-l)':'var(--red-l)'}">${profit>0?'+'+profit.toLocaleString('pt-BR'):profit.toLocaleString('pt-BR')}c</div><div class="rlbl">lucro por peça</div></div>
+        <div><div class="rval">${margin.toFixed(0)}%</div><div class="rlbl">margem</div></div>
+      </div>
+    </div>
+    <table class="data-table" style="margin-top:.75rem"><tr><th>Grau</th><th>Venda</th><th>Lucro</th></tr>${rows}</table>
+    <div style="font-size:12px;color:var(--sand-d);margin-top:8px">Materiais: ${d.mats} (~${d.cost.toLocaleString('pt-BR')}c)</div>`;
+}
+
+// ===== WEAPONS =====
+const weapons=[
+  {name:'Katana',type:'katana',cut:39,blunt:12,pen:-15,str:0,indoor:'+8',best:'Dex, Defesa alta'},
+  {name:'Nodachi',type:'katana',cut:52,blunt:14,pen:-20,str:20,indoor:'-30',best:'Dex, dano alto'},
+  {name:'Wakizashi',type:'short',cut:26,blunt:8,pen:-10,str:0,indoor:'+16',best:'Ladrão, indoor'},
+  {name:'Guardless Katana',type:'katana',cut:40,blunt:11,pen:-15,str:0,indoor:'+8',best:'Build Dex'},
+  {name:'Ringed Sabre',type:'sabre',cut:38,blunt:9,pen:0,str:0,indoor:'+6',best:'Iniciante'},
+  {name:'Foreign Sabre',type:'sabre',cut:35,blunt:8,pen:0,str:0,indoor:'+8',best:'Tanque (+8 MD)'},
+  {name:'Desert Sabre',type:'sabre',cut:36,blunt:9,pen:5,str:5,indoor:'+6',best:'Early, craftável'},
+  {name:'Falling Sun',type:'heavy',cut:55,blunt:60,pen:0,str:50,indoor:'-60',best:'Dano máximo'},
+  {name:'Combat Cleaver',type:'heavy',cut:48,blunt:20,pen:30,str:40,indoor:'-40',best:'Anti-armadura'},
+  {name:'Horse Chopper',type:'heavy',cut:40,blunt:35,pen:0,str:35,indoor:'-50',best:'Treino força'},
+  {name:'Fragment Axe',type:'heavy',cut:52,blunt:15,pen:20,str:30,indoor:'-45',best:'Penetração'},
+  {name:'Polearm',type:'polearm',cut:45,blunt:10,pen:0,str:20,indoor:'-40',best:'Alcance, AoE'},
+  {name:'Naginata',type:'polearm',cut:50,blunt:10,pen:0,str:25,indoor:'-50',best:'Máx. alcance'},
+  {name:'Naginata Katana',type:'polearm',cut:48,blunt:10,pen:-10,str:20,indoor:'-35',best:'Alcance + Dex'},
+  {name:'Iron Club',type:'blunt',cut:5,blunt:45,pen:0,str:15,indoor:'+4',best:'Anti-arm., leve'},
+  {name:'Spring Bat',type:'blunt',cut:10,blunt:55,pen:25,str:30,indoor:'-20',best:'Blunt + pen.'},
+  {name:'Staff',type:'blunt',cut:8,blunt:30,pen:0,str:10,indoor:'-40',best:'Treino, craftável'},
+  {name:'Jitte',type:'blunt',cut:5,blunt:35,pen:15,str:10,indoor:'+12',best:'Indoor, anti-arm.'},
+  {name:'Tooth Pick',type:'short',cut:20,blunt:5,pen:0,str:0,indoor:'+20',best:'Sidearm besta'},
+  {name:'Moon Cleaver',type:'heavy',cut:50,blunt:25,pen:10,str:45,indoor:'-45',best:'Dano pesado'},
+];
+
+function filterWeapons(){
+  const type=document.getElementById('w-type').value;
+  const sort=document.getElementById('w-sort').value;
+  let data=weapons.filter(w=>!type||w.type===type);
+  data.sort((a,b)=>typeof a[sort]==='string'?a[sort].localeCompare(b[sort]):b[sort]-a[sort]);
+  const rows=data.map(w=>`<tr>
+    <td class="hl">${w.name}</td><td>${w.type}</td>
+    <td style="color:var(--rust-l)">${w.cut}</td><td>${w.blunt}</td>
+    <td style="color:${w.pen>0?'var(--red-l)':w.pen<0?'var(--green-l)':'var(--sand-d)'}">${w.pen>0?'+'+w.pen:w.pen}%</td>
+    <td>${w.str>0?w.str:'—'}</td>
+    <td style="color:${w.indoor.startsWith('+')?'var(--green-l)':'var(--red-l)'}">${w.indoor}</td>
+    <td style="font-size:12px;color:var(--sand-d)">${w.best}</td>
+  </tr>`).join('');
+  document.getElementById('weapon-table').innerHTML=`<tr><th>Arma</th><th>Tipo</th><th>Corte</th><th>Blunt</th><th>Penetração</th><th>Req. Força</th><th>Indoor</th><th>Melhor para</th></tr>${rows}`;
+}
+
+// ===== ARMADURAS =====
+const armours=[
+  {name:'Samurai Armour',slot:'chest',type:'heavy',coverage:100,cut:80,eff:80,pen:'Ataque -8, AM -10',note:'Armadura mais completa'},
+  {name:'Dustcoat',slot:'chest',type:'medium',coverage:95,cut:55,eff:90,pen:'Nenhuma',note:'Melhor custo-benefício DPS'},
+  {name:'Holy Chest Plate',slot:'chest',type:'heavy',coverage:100,cut:75,eff:75,pen:'Ataque -6',note:'UC/Holy Nation'},
+  {name:'Mercenary Plate',slot:'chest',type:'heavy',coverage:100,cut:70,eff:70,pen:'Ataque -4',note:'Boa proteção'},
+  {name:"Assassin's Rags",slot:'chest',type:'light',coverage:65,cut:25,eff:100,pen:'AM +6',note:'Build furtivo'},
+  {name:'Ninja Rags',slot:'chest',type:'light',coverage:60,cut:20,eff:100,pen:'Stealth +',note:'Stealth puro'},
+  {name:'Blackened Chain Shirt',slot:'shirt',type:'medium',coverage:70,cut:40,eff:85,pen:'Ataque -2',note:'Boa camada secundária'},
+  {name:'Hive Prisoner Shackles',slot:'chest',type:'special',coverage:0,cut:0,eff:0,pen:'Ataque/Def -15',note:'Treino (penalidade máx)'},
+  {name:'Samurai Helmet',slot:'head',type:'heavy',coverage:100,cut:70,eff:75,pen:'FoV -',note:'Melhor capacete'},
+  {name:'Tin Can',slot:'head',type:'heavy',coverage:90,cut:55,eff:70,pen:'Ataque -5',note:'Alternativa barata'},
+  {name:'Armoured Hood',slot:'head',type:'medium',coverage:85,cut:40,eff:85,pen:'Defesa -2',note:'Penalidade pequena'},
+  {name:'Bandana',slot:'head',type:'light',coverage:50,cut:10,eff:100,pen:'Nenhuma',note:'Craftável, zero penalidade'},
+  {name:'Samurai Legplates',slot:'legs',type:'heavy',coverage:95,cut:65,eff:75,pen:'AM -10',note:'Proteção máxima'},
+  {name:'Samurai Clothpants',slot:'legs',type:'medium',coverage:80,cut:40,eff:90,pen:'Nenhuma',note:'Melhor perna DPS'},
+  {name:'Gi Pants',slot:'legs',type:'light',coverage:60,cut:15,eff:100,pen:'AM +',note:'Build AM'},
+  {name:'Plated Longboots',slot:'boots',type:'heavy',coverage:80,cut:45,eff:80,pen:'Velocidade leve',note:'Melhor proteção pés'},
+  {name:'Samurai Boots',slot:'boots',type:'heavy',coverage:85,cut:50,eff:75,pen:'AM -5',note:'Proteção pesada'},
+  {name:'Wooden Sandals',slot:'boots',type:'light',coverage:30,cut:5,eff:100,pen:'Atletismo +',note:'Bônus atletismo'},
+];
+
+function filterArmours(){
+  const slot=document.getElementById('a-slot').value;
+  const type=document.getElementById('a-type').value;
+  const sort=document.getElementById('a-sort').value;
+  let data=armours.filter(a=>(!slot||a.slot===slot)&&(!type||a.type===type));
+  data.sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):b[sort]-a[sort]);
+  const rows=data.map(a=>`<tr>
+    <td class="hl">${a.name}</td><td>${a.slot}</td><td>${a.type}</td>
+    <td>${a.coverage}%</td>
+    <td style="color:${a.cut>60?'var(--green-l)':a.cut>35?'var(--gold-l)':'var(--sand-d)'}">${a.cut}%</td>
+    <td style="color:${a.eff>=90?'var(--green-l)':a.eff>=70?'var(--gold-l)':'var(--red-l)'}">${a.eff>0?a.eff+'%':'—'}</td>
+    <td style="font-size:12px;color:${a.pen==='Nenhuma'?'var(--sand-d)':'var(--gold-l)'}">${a.pen}</td>
+    <td style="font-size:12px;color:var(--sand-d)">${a.note}</td>
+  </tr>`).join('');
+  document.getElementById('armour-table').innerHTML=`<tr><th>Armadura</th><th>Slot</th><th>Tipo</th><th>Cobertura</th><th>Resist. Corte</th><th>Eficiência</th><th>Penalidades</th><th>Nota</th></tr>${rows}`;
+}
+
+// ===== SIMULADOR =====
+const enemiesData = [
+  { name: 'Starving Bandit', lvl: 10, gear: 'Clubs enferrujados / Trapos', hp: 75, atk: 10, def: 5, toug: 10, dmg: 10, res: 0 },
+  { name: 'Dust Bandit', lvl: 20, gear: 'Sabres / Armadura Couro Leve', hp: 100, atk: 20, def: 20, toug: 20, dmg: 25, res: 15 },
+  { name: 'Cannibal', lvl: 25, gear: 'Cleavers / Sem Armadura', hp: 100, atk: 25, def: 15, toug: 25, dmg: 32, res: 0 },
+  { name: 'Holy Nation Sentinel', lvl: 40, gear: 'Heavy Weapons / Arm. Média', hp: 100, atk: 40, def: 35, toug: 40, dmg: 55, res: 35 },
+  { name: 'Beak Thing (Animal)', lvl: 45, gear: 'Ataque AoE Rápido (Bico)', hp: 200, atk: 45, def: 30, toug: 45, dmg: 65, res: 20, animal: true },
+  { name: 'Ninja Guard', lvl: 55, gear: 'Katanas / Arm. Leve Stealth', hp: 100, atk: 55, def: 60, toug: 45, dmg: 55, res: 20 },
+  { name: 'Paladin Inquisitor', lvl: 65, gear: 'Paladin Cross / Arm. Pesada', hp: 100, atk: 65, def: 60, toug: 65, dmg: 85, res: 70 },
+  { name: 'Eyegore (Boss UC)', lvl: 90, gear: 'Meitou / Arm. Samurai MW', hp: 175, atk: 90, def: 85, toug: 90, dmg: 140, res: 85 },
+  { name: 'Cat-Lon (Boss)', lvl: 100, gear: 'Falling Sun / Arm. Ancestral', hp: 200, atk: 100, def: 100, toug: 100, dmg: 160, res: 100 },
+];
+
+function initSimulator() {
+  const wSelect = document.getElementById('sim-weapon');
+  weapons.forEach((w, idx) => {
+    let opt = document.createElement('option');
+    opt.value = idx;
+    opt.textContent = w.name + ' (' + w.type + ')';
+    wSelect.appendChild(opt);
+  });
+
+  const armorsChest = armours.filter(a => a.slot === 'chest');
+  const armorsLegs = armours.filter(a => a.slot === 'legs');
+  const armorsHead = armours.filter(a => a.slot === 'head');
+
+  const populateSelect = (id, items) => {
+    const sel = document.getElementById(id);
+    items.forEach((a) => {
+      let opt = document.createElement('option');
+      opt.value = a.name;
+      opt.textContent = a.name;
+      sel.appendChild(opt);
+    });
+  };
+
+  populateSelect('sim-armor-chest', armorsChest);
+  populateSelect('sim-armor-legs', armorsLegs);
+  populateSelect('sim-armor-head', armorsHead);
+
+  updateSimulator();
+}
+
+function updateSimulator() {
+  const atk = +document.getElementById('sim-atk').value;
+  const def = +document.getElementById('sim-def').value;
+  const tou = +document.getElementById('sim-tou').value;
+  const str = +document.getElementById('sim-str').value;
+  const dex = +document.getElementById('sim-dex').value;
+
+  const wIdx = document.getElementById('sim-weapon').value;
+  const chestName = document.getElementById('sim-armor-chest').value;
+  const legsName = document.getElementById('sim-armor-legs').value;
+  const headName = document.getElementById('sim-armor-head').value;
+
+  const w = wIdx ? weapons[wIdx] : null;
+  const chest = armours.find(a => a.name === chestName);
+  const legs = armours.find(a => a.name === legsName);
+  const head = armours.find(a => a.name === headName);
+
+  let finalAtk = atk;
+  let finalDef = def;
+  let avgResist = 0;
+  let hints = [];
+
+  let playerRawDmg = 5 + (str * 0.2) + (dex * 0.2); 
+  if (w) {
+    if (str < w.str) {
+      finalAtk -= (w.str - str);
+      hints.push('<div class="warn">Sua <strong>Força ('+str+')</strong> é menor que a necessária para <strong>'+w.name+' ('+w.str+')</strong>. Penalidade altíssima de atque e bloqueio do seu personagem.</div>');
+    }
+    let strScale = Math.min(str, 100) / 100;
+    let dexScale = Math.min(dex, 100) / 100;
+    playerRawDmg = (w.cut * (0.2 + 0.8 * dexScale)) + (w.blunt * (0.2 + 0.8 * strScale));
+  } else {
+    // Artes Marciais
+    playerRawDmg = 10 + (str * 0.5) + (tou * 0.3);
+    hints.push('<div class="info">Usando <strong>Artes Marciais</strong>. Seu dano depende primariamente da Força e da Resistência.</div>');
+  }
+
+  const eqArmors = [chest, legs, head].filter(Boolean);
+  let chestCoverage = 0;
+  eqArmors.forEach(a => {
+    if(a.pen !== 'Nenhuma'){
+      const parts = a.pen.split(',');
+      parts.forEach(p => {
+        if (p.includes('Ataque -')) finalAtk -= parseInt(p.split('-')[1]);
+        if (p.includes('Defesa -')) finalDef -= parseInt(p.split('-')[1]);
+        if (p.includes('AM -') && !w) finalAtk -= parseInt(p.split('-')[1]); 
+      });
+    }
+    avgResist += a.cut * (a.coverage / 100);
+    if(a.slot === 'chest') chestCoverage = a.coverage;
+  });
+  
+  avgResist = avgResist / (eqArmors.length || 1); 
+  if (eqArmors.length === 0) avgResist = 0;
+
+  if (eqArmors.length > 0 && chestCoverage < 70 && chest) {
+    hints.push('<div class="warn">A cobertura da sua armadura principal ('+chest.name+') é baixa. Ataques vitais têm chance de passar ignorando sua proteção.</div>');
+  }
+
+  if (tou < 35) {
+    hints.push('<div class="warn">Resistência crítica! Com apenas <strong>'+tou+' Toughness</strong>, seu KO Point é baixo e armas pesadas podem te derrubar num Hit.</div>');
+  }
+
+  const hp = 100 * (1 + tou/100);
+
+  const tbody = enemiesData.map(e => {
+    let p_hit = Math.max(0.1, Math.min(0.9, 0.5 + (finalAtk - e.def) * 0.05));
+    let e_hit = Math.max(0.1, Math.min(0.9, 0.5 + (e.atk - finalDef) * 0.05));
+
+    let p_dmg_taken = Math.max(2, e.dmg * (1 - (avgResist/100)*0.7)); 
+    let e_dmg_taken = Math.max(2, playerRawDmg * (1 - (e.res/100)*0.7));
+
+    let p_htk = e.hp / e_dmg_taken;
+    let e_htk = hp / p_dmg_taken;
+
+    let p_time_to_kill = p_htk / p_hit;
+    let e_time_to_kill = e_htk / e_hit;
+
+    let ratio = e_time_to_kill / p_time_to_kill;
+
+    let diffLabel, qualColor, analysis;
+    if (ratio > 3.0) { diffLabel = 'Trivial'; qualColor = 'var(--blue-l)'; analysis = 'Vence rápido sem tomar dano letal.'; }
+    else if (ratio > 1.5) { diffLabel = 'Fácil'; qualColor = 'var(--green-l)'; analysis = 'Boa vantagem. Controle total da luta.'; }
+    else if (ratio > 0.8) { diffLabel = 'Equilibrado'; qualColor = 'var(--sand)'; analysis = 'Luta justa. Curativos serão necessários.'; }
+    else if (ratio > 0.4) { diffLabel = 'Difícil'; qualColor = 'var(--rust-l)'; analysis = 'Alta chance de entrar em Recovery Coma.'; }
+    else { diffLabel = 'Suicídio'; qualColor = 'var(--red-l)'; analysis = 'Fugir ou Morrer. Vitória impossível.'; }
+
+    if(e.animal && ratio > 0.6 && ratio < 1.8) {
+      diffLabel = 'Atenção'; qualColor = 'var(--sand)'; analysis = 'Animais atacam em AoE. Não bloqueável como humano. Risco elevado.';
+    }
+
+    return '<tr>'+
+      '<td class="hl">'+e.name+'</td>'+
+      '<td>Lvl '+e.lvl+'</td>'+
+      '<td><span style="font-size:11px;color:var(--sand-d)">'+e.gear+'</span></td>'+
+      '<td style="color:'+qualColor+';font-weight:600">'+diffLabel+'</td>'+
+      '<td style="font-size:12px;color:var(--sand-d)">'+analysis+'</td>'+
+    '</tr>';
+  }).join('');
+
+  document.getElementById('sim-enemies-table').innerHTML = '<tr><th>Inimigo</th><th>Nível Médio</th><th>Equipamento Base</th><th>Dificuldade</th><th>Análise</th></tr>' + tbody;
+
+  const hintsBox = document.getElementById('sim-hints-box');
+  const hintsDiv = document.getElementById('sim-hints');
+  if (hints.length > 0) {
+    hintsBox.style.display = 'block';
+    hintsDiv.innerHTML = hints.join('');
+  } else {
+    hintsBox.style.display = 'none';
+  }
+}
+
+// ===== ARTEFATOS DATA =====
+const artefatosData=[
+  {zone:'Deadlands',local:'Deadland Workshop (West)',item:'Iron Club',tipo:'weapon',quality:'Skeleton Smiths',notes:''},
+  {zone:'Deadlands',local:'Deadland Workshop (West)',item:'Jitte',tipo:'weapon',quality:'Skeleton Smiths',notes:''},
+  {zone:'Deadlands',local:'Deadland Workshop (West)',item:'Combat Cleaver',tipo:'weapon',quality:'Catun Scrapmaster',notes:''},
+  {zone:'Deadlands',local:'Deadland Workshop (West)',item:'Ancient Science Book',tipo:'research',quality:'×4',notes:''},
+  {zone:'Deadlands',local:'Deadland Workshop (West)',item:'Engineering Research',tipo:'research',quality:'×2',notes:''},
+  {zone:'Deadlands',local:'Scraphouse',item:'Falling Sun',tipo:'weapon',quality:'Edgewalker',notes:'Sempre no armário mais próximo dos Ancient Safes'},
+  {zone:'Deadlands',local:'Scraphouse',item:'Flesh Cleaver',tipo:'weapon',quality:'Catun Scrapmaster',notes:''},
+  {zone:'Deadlands',local:'Scraphouse',item:'Stealth Leg',tipo:'limb',quality:'Specialist R',notes:''},
+  {zone:'Deadlands',local:'Scraphouse',item:'Map of the Ashlands',tipo:'map',quality:'—',notes:''},
+  {zone:'Deadlands',local:'Scraphouse',item:'Ancient Science Book',tipo:'research',quality:'×13',notes:''},
+  {zone:'Deadlands',local:'Scraphouse',item:'Engineering Research',tipo:'research',quality:'×3',notes:''},
+  {zone:'Deadlands',local:'Scraphouse',item:'AI Core',tipo:'research',quality:'×3',notes:''},
+  {zone:'Ashlands',local:'Ashland Dome IV',item:'AI Core',tipo:'research',quality:'×7',notes:'Mais AI Cores em um só lugar'},
+  {zone:'Ashlands',local:'Ashland Dome I',item:'AI Core',tipo:'research',quality:'×3',notes:''},
+  {zone:'Ashlands',local:'Ashland Dome I',item:'Engineering Research',tipo:'research',quality:'×3',notes:''},
+  {zone:'Ashlands',local:'Ashland Dome III',item:"Assassin's Rags",tipo:'armour',quality:'Masterwork',notes:'Ancient safe no topo'},
+  {zone:'Ashlands',local:'Catlon\'s Exile',item:'Nodachi',tipo:'weapon',quality:'Edgewalkers',notes:'Ancient Safe no topo do Cat-Lon\'s Dome'},
+  {zone:'The Iron Trail',local:'Ancient Tech Lab',item:'Ancient Science Book',tipo:'research',quality:'×17',notes:'Ruína mais rica em livros'},
+  {zone:'The Iron Trail',local:'Ancient Tech Lab',item:'Engineering Research',tipo:'research',quality:'×3',notes:''},
+  {zone:'The Iron Trail',local:'Ancient Tech Lab',item:'AI Core',tipo:'research',quality:'×4',notes:'Top floor containers'},
+  {zone:'Shun',local:'Ancient Tech Lab',item:'Ancient Science Book',tipo:'research',quality:'×16',notes:''},
+  {zone:'Shun',local:'Ancient Tech Lab',item:'AI Core',tipo:'research',quality:'×4',notes:''},
+  {zone:'Iron Valleys',local:"Narko's Trap",item:'Ancient Science Book',tipo:'research',quality:'×13',notes:''},
+  {zone:'Iron Valleys',local:"Narko's Trap",item:'AI Core',tipo:'research',quality:'×3',notes:'Ancient Safes no topo'},
+  {zone:'Iron Valleys',local:"Narko's Trap",item:'Falling Sun',tipo:'weapon',quality:'Skeleton Smiths',notes:'Lado Holy Nation'},
+  {zone:'Iron Valleys',local:'Lost Armoury',item:'Stealth Leg',tipo:'limb',quality:'Masterwork L',notes:''},
+  {zone:'Leviathan Coast',local:'Lost Armoury (East)',item:'Spring Bat',tipo:'weapon',quality:'Masterwork',notes:'Top floor, unlocked cabinet'},
+  {zone:'Leviathan Coast',local:'Lost Armoury (East)',item:'Samurai Legplates',tipo:'armour',quality:'Masterwork',notes:''},
+  {zone:'Fog Islands',local:'Mongrel',item:'Samurai Armour',tipo:'armour',quality:'Masterwork',notes:'Compra no Weapon Shop'},
+  {zone:'Flats Lagoon',local:'Flats Lagoon',item:'Eagle\'s Cross',tipo:'weapon',quality:'Masterwork',notes:''},
+  {zone:'Flats Lagoon',local:'Flats Lagoon',item:'Ancient Science Book',tipo:'research',quality:'×8',notes:'Travel and Repairs Shop'},
+  {zone:'Venge',local:'Tower of Abuse',item:'Ancient Science Book',tipo:'research',quality:'×14',notes:''},
+  {zone:'Venge',local:'Tower of Abuse',item:'AI Core',tipo:'research',quality:'×3',notes:''},
+  {zone:'Venge',local:'Tower of Abuse',item:'Industrial Lifter Arm',tipo:'limb',quality:'Masterwork R',notes:'Locked chest no topo'},
+  {zone:'Fishman Island',local:'Island Lab',item:'Ancient Science Book',tipo:'research',quality:'×12',notes:''},
+  {zone:'Fishman Island',local:'Island Lab',item:'AI Core',tipo:'research',quality:'×3',notes:''},
+  {zone:'Fishman Island',local:'Island Lab',item:'KLR Series Arm',tipo:'limb',quality:'Masterwork R',notes:''},
+  {zone:'The Crags',local:'Iron HQ',item:'Oldworld Bow MKII',tipo:'weapon',quality:'Masterwork',notes:''},
+  {zone:'The Crags',local:'Iron HQ',item:'Thief\'s Arm',tipo:'limb',quality:'Specialist R',notes:''},
+  {zone:'Sonorous Dark',local:'Skinhouse HQ',item:'Ancient Science Book',tipo:'research',quality:'×7',notes:''},
+  {zone:'Cannibal Plains',local:'Cannibal Capital',item:'KLR Series Arm',tipo:'limb',quality:'Masterwork L',notes:'Chest behind Grand Wizard'},
+  {zone:'Spine Canyon',local:'Cactus Den',item:'Steady Arm',tipo:'limb',quality:'Masterwork L',notes:''},
+  {zone:'Spine Canyon',local:'Cactus Den',item:'Ranger',tipo:'armour',quality:'Masterwork',notes:''},
+  {zone:'Border Zone',local:'The Hub',item:'The Pacifier',tipo:'map',quality:'Book',notes:'Vendido no bar do Hub'},
+  {zone:'The Pits East',local:'Crab Town',item:'KLR Series Leg',tipo:'limb',quality:'Masterwork R',notes:'Edifício da Crab Queen'},
+  {zone:'The Pits East',local:'Crab Town',item:'Moon Cleaver',tipo:'weapon',quality:'Edgewalkers',notes:'Edifício da Crab Queen'},
+  {zone:'Forbidden Isle',local:'Spider Factory',item:'AI Core',tipo:'research',quality:'×3',notes:''},
+  {zone:'Southern Hive',local:'Southern Hive',item:'Dustcoat',tipo:'armour',quality:'Masterwork',notes:'Locked safe next to Queen'},
+  {zone:'Southern Hive',local:'Southern Hive',item:'Ancient Science Book',tipo:'research',quality:'×9',notes:''},
+  {zone:'Stobe\'s Gamble',local:'Old Empire Supply Outpost',item:'Oldworld Bow MKI',tipo:'weapon',quality:'Specialist',notes:''},
+  {zone:'Stobe\'s Gamble',local:'Lost Armour Store',item:'Black Plate Jacket',tipo:'armour',quality:'Masterwork',notes:''},
+  {zone:'Arm of Okran',local:"World's End",item:'Samurai Clothpants',tipo:'armour',quality:'Masterwork',notes:'Ronin Armor Shop'},
+];
+
+function filterArtefatos(){
+  const zone=document.getElementById('art-zone').value;
+  const type=document.getElementById('art-type').value;
+  const mapData=window.KENSHI_MAP_DATA;
+  let data=artefatosData.filter(a=>(!zone||a.zone===zone)&&(!type||a.tipo===type));
+  document.getElementById('art-count').textContent=`Mostrando ${data.length} de ${artefatosData.length} artefatos`;
+  const typeColors={weapon:'var(--rust-l)',armour:'var(--blue-l)',research:'var(--green-l)',limb:'var(--purple-l)',map:'var(--gold-l)'};
+  const rows=data.map(a=>{
+    const mapEntry=mapData?mapData.artefacts.find(entry=>entry.zone===a.zone&&entry.local===a.local&&entry.item===a.item):null;
+    const localLabel=mapEntry&&mapEntry.locationId?`<a href="${mapData.getLocationUrl(mapEntry.locationId)}" style="color:var(--blue-l);text-decoration:none">${a.local}</a>`:a.local;
+    const itemLabel=mapData?`<a href="${mapData.getItemUrl(a.item)}" style="color:var(--bone);text-decoration:none">${a.item}</a>`:a.item;
+    const mapLabel=mapData?`<a href="${mapData.getItemUrl(a.item)}" style="color:var(--rust-l);text-decoration:none">Abrir</a>`:'-';
+    return `<tr>
+    <td style="font-size:12px;color:var(--sand-d);font-family:'IBM Plex Mono',monospace">${a.zone}</td>
+    <td style="font-size:12px;color:var(--sand-d)">${localLabel}</td>
+    <td class="hl">${itemLabel}</td>
+    <td><span style="color:${typeColors[a.tipo]||'var(--sand-d)'}">- ${a.tipo}</span></td>
+    <td style="font-size:12px;color:var(--gold-l)">${a.quality}</td>
+    <td style="font-size:12px;color:var(--sand-d)">${a.notes||'-'}</td>
+    <td style="font-size:12px">${mapLabel}</td>
+  </tr>`;
+  }).join('');
+  document.getElementById('artefatos-table').innerHTML=`<tr><th>Zona</th><th>Local</th><th>Item</th><th>Tipo</th><th>Qualidade</th><th>Notas</th><th>Mapa</th></tr>${rows}`;
+}
+
+// Populate zone filter
+(function(){
+  const zones=[...new Set(artefatosData.map(a=>a.zone))].sort();
+  const sel=document.getElementById('art-zone');
+  zones.forEach(z=>{const o=document.createElement('option');o.value=z;o.textContent=z;sel.appendChild(o);});
+})();
+
+// ===== INIT =====
+window.addEventListener('DOMContentLoaded',()=>{
+  calcDano();
+  calcXP();
+  calcKO();
+  calcCarga();
+  calcTruque();
+  calcCrafting();
+  filterWeapons();
+  filterArmours();
+  filterArtefatos();
+  initSimulator();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kenshi BR — Itens & Equipamento</title>
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & ROOT ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sand:#c8b89a;--sand-l:#f0e4cc;--sand-d:#8c7a62;
+  --rust:#b85c2a;--rust-l:#d4784a;--rust-d:#7a3a18;
+  --ash:#1e1b18;--ash-l:#2e2a24;--ash-m:#3d3830;
+  --bone:#f5ede0;--bone-d:#e0d4c0;
+  --ink:#0f0e0c;
+  --border:rgba(200,184,154,0.15);
+  --border2:rgba(200,184,154,0.28);
+  --glass:rgba(30,27,24,0.7);
+  --r:6px;--r-lg:12px;
+}
+
+/* ===== BASE ===== */
+html{scroll-behavior:smooth}
+body{
+  font-family:'IBM Plex Sans',sans-serif;
+  background:var(--ash);
+  color:var(--bone);
+  min-height:100vh;
+  overflow-x:hidden;
+  display:flex;
+  flex-direction:column;
+}
+
+/* ===== GRAIN & BACKGROUND ===== */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  pointer-events:none;z-index:9999;
+  opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.bg-texture{
+  position:fixed;inset:0;
+  background:url('https://static.wikia.nocookie.net/kenshi/images/f/f6/Kenshi_Main_Menu_Background.jpg/revision/latest?cb=20181206193532') center/cover no-repeat;
+  filter:grayscale(0.4) brightness(0.2) contrast(1.1);
+  opacity:0.6;
+  z-index:-1;
+}
+.bg-gradient{
+  position:fixed;inset:0;
+  background:radial-gradient(circle at 50% 50%, transparent 0%, rgba(15,14,12,0.85) 100%);
+  z-index:-1;
+}
+
+/* ===== HEADER ===== */
+header{
+  padding:4rem 2rem 2rem;
+  text-align:center;
+  position:relative;
+}
+header .eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;color:var(--rust-l);
+  letter-spacing:.3em;text-transform:uppercase;
+  margin-bottom:12px;
+  animation:fadeDown 0.8s ease backwards;
+}
+header h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(60px,10vw,120px);
+  line-height:0.9;
+  letter-spacing:.02em;
+  color:var(--bone);
+  text-shadow:0 0 30px rgba(184,92,42,0.2);
+  animation:fadeDown 0.8s ease 0.1s backwards;
+}
+header h1 em{color:var(--rust-l);font-style:normal}
+header p{
+  font-size:16px;color:var(--sand-d);
+  max-width:600px;margin:1.5rem auto 0;
+  line-height:1.6;
+  animation:fadeDown 0.8s ease 0.2s backwards;
+}
+
+/* ===== HUB GRID ===== */
+.hub-grid{
+  max-width:1200px;
+  width:100%;
+  margin:2rem auto 4rem;
+  padding:0 2rem;
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:2rem;
+}
+
+/* ===== HUB CARD ===== */
+.hub-card{
+  position:relative;
+  aspect-ratio:3/4;
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  text-decoration:none;
+  cursor:pointer;
+  border:1px solid var(--border);
+  transition:border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.16,1,0.3,1);
+  animation:fadeUp 0.8s ease backwards;
+}
+.hub-card:nth-child(1){animation-delay:0.3s}
+.hub-card:nth-child(2){animation-delay:0.4s}
+.hub-card:nth-child(3){animation-delay:0.5s}
+
+.hub-card img{
+  width:100%;height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform 0.7s cubic-bezier(0.16,1,0.3,1), filter 0.4s ease;
+  filter:brightness(0.85) saturate(0.9);
+}
+
+.hub-card::after{
+  content:'';
+  position:absolute;inset:0;
+  background:rgba(184,92,42,0.18);
+  opacity:0;
+  transition:opacity 0.4s ease;
+  pointer-events:none;
+}
+
+.hub-card:hover{
+  border-color:var(--rust-l);
+  box-shadow:0 20px 50px rgba(0,0,0,0.6), 0 0 0 1px rgba(184,92,42,0.3), 0 0 60px rgba(184,92,42,0.12);
+  transform:translateY(-6px);
+}
+.hub-card:hover img{
+  transform:scale(1.06);
+  filter:brightness(1) saturate(1.1);
+}
+.hub-card:hover::after{
+  opacity:1;
+}
+
+/* ===== UNIFIED SITE NAV ===== */
+.site-nav{position:sticky;top:0;z-index:500;background:rgba(10,9,8,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(200,184,154,.18)}
+.site-nav-inner{display:flex;align-items:center;padding:0 1.5rem;min-height:48px}
+.site-nav-brand{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:.06em;color:#f5ede0;text-decoration:none;padding:13px 0;flex-shrink:0;margin-right:18px}
+.site-nav-brand em{color:#d4784a;font-style:normal}
+.site-nav-vbar{width:1px;height:22px;background:rgba(200,184,154,.2);flex-shrink:0;margin-right:4px}
+.site-nav-links{display:flex;align-items:center;flex:1;overflow-x:auto;scrollbar-width:none}
+.site-nav-links::-webkit-scrollbar{display:none}
+.site-nav-link{position:relative;display:inline-flex;align-items:center;padding:14px 16px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8c7a62;text-decoration:none;white-space:nowrap;transition:color .18s;flex-shrink:0}
+.site-nav-link::after{content:'';position:absolute;bottom:0;left:8px;right:8px;height:2px;background:#d4784a;transform:scaleX(0);transform-origin:center;transition:transform .22s cubic-bezier(.4,0,.2,1)}
+.site-nav-link:hover{color:#f0e4cc}
+.site-nav-link.active{color:#d4784a}
+.site-nav-link.active::after{transform:scaleX(1)}
+.site-nav-vsep{width:1px;height:16px;background:rgba(200,184,154,.12);flex-shrink:0}
+/* ===== PARTNER TICKER ===== */
+.partner-ticker{background:#080706;border-bottom:1px solid rgba(200,184,154,.08);display:flex;align-items:center;height:34px;overflow:hidden;flex-shrink:0}
+.ticker-badge{flex-shrink:0;display:flex;align-items:center;gap:7px;padding:0 14px;height:100%;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#d4784a;border-right:1px solid rgba(212,120,74,.22);background:linear-gradient(90deg,rgba(184,92,42,.14),rgba(184,92,42,.04));white-space:nowrap}
+.ticker-badge-dot{width:5px;height:5px;border-radius:50%;background:#d4784a;animation:td-pulse 2.4s ease-in-out infinite;flex-shrink:0}
+@keyframes td-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.65)}}
+.ticker-track{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,black 56px,black calc(100% - 56px),transparent);mask-image:linear-gradient(to right,transparent,black 56px,black calc(100% - 56px),transparent)}
+.ticker-scroll{display:flex;align-items:center;width:max-content;animation:td-scroll 40s linear infinite}
+.ticker-scroll:hover{animation-play-state:paused}
+@keyframes td-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{display:inline-flex;align-items:center;gap:9px;padding:0 28px;text-decoration:none;transition:opacity .2s;flex-shrink:0}
+.ticker-item:hover{opacity:.7}
+.ticker-yt-logo{display:flex;align-items:center;justify-content:center;width:22px;height:15px;background:#FF0000;border-radius:3px;flex-shrink:0}
+.ticker-yt-logo svg{width:10px;height:10px;fill:#fff}
+.ticker-tag{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:#8c7a62;background:rgba(200,184,154,.08);border:.5px solid rgba(200,184,154,.12);border-radius:2px;padding:1px 5px;flex-shrink:0}
+.ticker-name{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;color:#f0e4cc;letter-spacing:.02em;flex-shrink:0}
+.ticker-arrow{color:#d4784a;font-size:11px;flex-shrink:0}
+.ticker-sep{color:rgba(200,184,154,.25);font-size:11px;flex-shrink:0}
+.ticker-desc{font-family:'IBM Plex Sans',sans-serif;font-size:11px;color:#8c7a62;flex-shrink:0}
+.ticker-gem{color:rgba(212,120,74,.3);font-size:13px;padding:0 20px;flex-shrink:0}
+@media(max-width:640px){.site-nav-brand{font-size:17px}.site-nav-link{padding:12px 10px;font-size:10px}.ticker-desc,.ticker-sep{display:none}.ticker-badge{padding:0 10px;font-size:8px}}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeDown{
+  from{opacity:0;transform:translateY(-20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .hub-grid{grid-template-columns:1fr;max-width:500px}
+  header h1{font-size:80px}
+}
+
+/* ===== FOOTER ===== */
+footer{
+  margin-top:auto;
+  padding:3rem 2rem;
+  text-align:center;
+  border-top:1px solid var(--border);
+  background:rgba(15,14,12,0.4);
+}
+footer p{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ash-m);letter-spacing:.1em}
+
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="site-nav-inner">
+    <a href="index.html" class="site-nav-brand">KENSHI<em>BR</em></a>
+    <div class="site-nav-vbar"></div>
+    <div class="site-nav-links">
+      <a href="index.html" class="site-nav-link">Início</a>
+      <div class="site-nav-vsep"></div>
+      <a href="mapa.html" class="site-nav-link">Mapa</a>
+      <div class="site-nav-vsep"></div>
+      <a href="itens-hub.html" class="site-nav-link active">Itens</a>
+      <div class="site-nav-vsep"></div>
+      <a href="kenshi_toolkit.html" class="site-nav-link">Toolkit</a>
+    </div>
+  </div>
+</nav>
+<div class="partner-ticker">
+  <div class="ticker-badge"><div class="ticker-badge-dot"></div>Parceiros</div>
+  <div class="ticker-track">
+    <div class="ticker-scroll">
+      <a href="https://www.youtube.com/@APranchetaDoTT" target="_blank" rel="noopener" class="ticker-item"><div class="ticker-yt-logo"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.03 0 11.83 0 11.83s0 3.8.5 5.64a3.02 3.02 0 0 0 2.12 2.14C4.46 20.16 12 20.16 12 20.16s7.54 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14c.5-1.84.5-5.64.5-5.64s0-3.8-.5-5.64zM9.75 15.02V8.64l6.28 3.19-6.28 3.19z"/></svg></div><span class="ticker-tag">Canal</span><span class="ticker-name">A Prancheta do TT</span><span class="ticker-arrow">↗</span><span class="ticker-sep">—</span><span class="ticker-desc">Estratégia, Builds e Lore de Kenshi</span></a>
+      <span class="ticker-gem">✦</span>
+      <a href="https://www.youtube.com/@APranchetaDoTT" target="_blank" rel="noopener" class="ticker-item"><div class="ticker-yt-logo"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.03 0 11.83 0 11.83s0 3.8.5 5.64a3.02 3.02 0 0 0 2.12 2.14C4.46 20.16 12 20.16 12 20.16s7.54 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14c.5-1.84.5-5.64.5-5.64s0-3.8-.5-5.64zM9.75 15.02V8.64l6.28 3.19-6.28 3.19z"/></svg></div><span class="ticker-tag">Canal</span><span class="ticker-name">A Prancheta do TT</span><span class="ticker-arrow">↗</span><span class="ticker-sep">—</span><span class="ticker-desc">Estratégia, Builds e Lore de Kenshi</span></a>
+      <span class="ticker-gem">✦</span>
+    </div>
+  </div>
+</div>
+
+<div class="bg-texture"></div>
+<div class="bg-gradient"></div>
+
+<header>
+  <div class="eyebrow">// base de dados de equipamento</div>
+  <h1>EQUIPA<em>MENTO</em></h1>
+  <p>Explore o catálogo completo de ferramentas de sobrevivência nas Terras de Fora. De lâminas do Mundo Antigo a armaduras de placas forjadas no deserto.</p>
+</header>
+
+<main class="hub-grid">
+  <a href="itens.html" class="hub-card">
+    <img src="assets/armas.png" alt="Armas">
+  </a>
+
+  <a href="armaduras.html" class="hub-card">
+    <img src="assets/armaduras.png" alt="Armaduras">
+  </a>
+
+  <div class="hub-card" style="cursor:not-allowed;">
+    <img src="assets/itens.png" alt="Itens">
+  </div>
+</main>
+
+<footer>
+  <p>KENSHI BR // TODAS AS ARTES SÃO PROPRIEDADE DA LO-FI GAMES</p>
+</footer>
+
+<script>
+// Micro-interação de parallax sutil no fundo
+document.addEventListener('mousemove', (e) => {
+  const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+  const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+  document.querySelector('.bg-texture').style.transform = `translate(${moveX}px, ${moveY}px) scale(1.05)`;
+});
+</script>
+
+</body>
+</html>

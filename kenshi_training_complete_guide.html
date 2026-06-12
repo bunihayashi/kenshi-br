@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kenshi — Guia Completo de Treinamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --color-bg:#ffffff;--color-bg2:#f5f4f0;--color-bg3:#eeede8;
+  --color-text:#1a1a18;--color-text2:#5a5a56;--color-text3:#9a9a94;
+  --color-border:rgba(0,0,0,0.12);--color-border2:rgba(0,0,0,0.22);
+  --radius-md:8px;--radius-lg:12px;
+  --gold:#BA7517;--gold-bg:#FAEEDA;--gold-b:#FAC775;
+  --green-bg:#EAF3DE;--green:#3B6D11;
+  --blue-bg:#E6F1FB;--blue:#185FA5;
+  --red-bg:#FCEBEB;--red:#A32D2D;
+  --purple-bg:#EEEDFE;--purple:#534AB7;
+  --teal-bg:#E1F5EE;--teal:#0F6E56;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --color-bg:#1c1c1a;--color-bg2:#252522;--color-bg3:#2e2e2a;
+    --color-text:#e8e6de;--color-text2:#a0a09a;--color-text3:#666660;
+    --color-border:rgba(255,255,255,0.1);--color-border2:rgba(255,255,255,0.2);
+    --gold-bg:#2a1f00;--gold:#FAC775;
+    --green-bg:#0d1f05;--green:#90c45a;
+    --blue-bg:#051525;--blue:#6aaff5;
+    --red-bg:#1f0505;--red:#f09595;
+    --purple-bg:#12103a;--purple:#afa9ec;
+    --teal-bg:#031510;--teal:#5dcaa5;
+  }
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--color-bg);color:var(--color-text);line-height:1.6}
+.container{max-width:840px;margin:0 auto;padding:2rem 1.25rem 4rem}
+.hero{background:var(--color-bg2);border:0.5px solid var(--color-border);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:1.25rem}
+.hero h1{font-size:22px;font-weight:500;margin-bottom:6px}
+.hero p{font-size:14px;color:var(--color-text2);line-height:1.6}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.25rem}
+.tab{padding:6px 16px;border-radius:20px;font-size:13px;border:0.5px solid var(--color-border2);background:transparent;color:var(--color-text2);cursor:pointer;font-family:inherit;transition:all .15s}
+.tab:hover:not(.active){background:var(--color-bg2)}
+.tab.active{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.phase{display:none}.phase.active{display:block}
+.ph{border-left:3px solid var(--color-text);padding-left:14px;margin-bottom:1.25rem}
+.ph .tag{font-size:11px;color:var(--color-text3)}
+.ph h2{font-size:18px;font-weight:500}
+.ph .sub{font-size:13px;color:var(--color-text2);margin-top:3px}
+.sec{margin-bottom:1.5rem}
+.sec-t{font-size:11px;font-weight:500;color:var(--color-text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.card{background:var(--color-bg2);border:0.5px solid var(--color-border);border-radius:var(--radius-md);padding:14px}
+.card h3{font-size:14px;font-weight:500;margin-bottom:5px}
+.card p{font-size:13px;color:var(--color-text2);line-height:1.5}
+.badge{display:inline-block;font-size:11px;padding:2px 9px;border-radius:10px;margin-bottom:7px;font-weight:500}
+.gold{background:var(--gold-bg);color:var(--gold)}
+.green{background:var(--green-bg);color:var(--green)}
+.blue{background:var(--blue-bg);color:var(--blue)}
+.red{background:var(--red-bg);color:var(--red)}
+.purple{background:var(--purple-bg);color:var(--purple)}
+.teal{background:var(--teal-bg);color:var(--teal)}
+.tip{background:var(--gold-bg);border-left:3px solid var(--gold-b);border-radius:0 var(--radius-md) var(--radius-md) 0;padding:11px 15px;font-size:13px;color:var(--gold);line-height:1.6;margin-bottom:12px}
+.warn{background:var(--red-bg);border-left:3px solid var(--red);border-radius:0 var(--radius-md) var(--radius-md) 0;padding:11px 15px;font-size:13px;color:var(--red);line-height:1.6;margin-bottom:12px}
+.info{background:var(--blue-bg);border-left:3px solid var(--blue);border-radius:0 var(--radius-md) var(--radius-md) 0;padding:11px 15px;font-size:13px;color:var(--blue);line-height:1.6;margin-bottom:12px}
+.tl{position:relative;padding-left:22px}
+.tl::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:var(--color-border2)}
+.tl-i{position:relative;margin-bottom:16px}
+.tl-i::before{content:'';position:absolute;left:-19px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--color-text);border:2px solid var(--color-bg)}
+.tl-tag{font-size:11px;color:var(--color-text3);margin-bottom:2px}
+.tl-t{font-size:14px;font-weight:500;margin-bottom:3px}
+.tl-b{font-size:13px;color:var(--color-text2);line-height:1.5}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-bottom:12px}
+.s{background:var(--color-bg2);border-radius:var(--radius-md);padding:12px 8px;text-align:center;border:0.5px solid var(--color-border)}
+.sv{font-size:20px;font-weight:500}
+.sl{font-size:11px;color:var(--color-text2);margin-top:3px}
+.sk-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.sk-n{font-size:13px;min-width:150px}
+.sk-b{flex:1;height:5px;background:var(--color-border2);border-radius:3px;overflow:hidden}
+.sk-f{height:100%;border-radius:3px;background:var(--color-text)}
+.sk-v{font-size:12px;color:var(--color-text2);min-width:44px;text-align:right}
+.chk{list-style:none}
+.chk li{display:flex;gap:10px;font-size:13px;padding:6px 0;border-bottom:0.5px solid var(--color-border);color:var(--color-text2);line-height:1.5}
+.chk li::before{content:'○';color:var(--color-text3);flex-shrink:0}
+.method-box{border:0.5px solid var(--color-border);border-radius:var(--radius-md);margin-bottom:10px;overflow:hidden}
+.method-hd{padding:11px 14px;background:var(--color-bg2);display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+.method-hd h3{font-size:14px;font-weight:500;flex:1;margin:0}
+.method-hd .arr{font-size:12px;color:var(--color-text3);transition:transform .2s;flex-shrink:0}
+.method-bd{padding:14px;border-top:0.5px solid var(--color-border);display:none}
+.method-bd.open{display:block}
+.method-bd p{font-size:13px;color:var(--color-text2);line-height:1.6}
+.method-bd ul{padding-left:16px;margin-top:8px}
+.method-bd li{font-size:13px;color:var(--color-text2);line-height:1.5;margin-bottom:5px}
+.phase-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.phase-tbl th{text-align:left;padding:8px 10px;font-weight:500;border-bottom:0.5px solid var(--color-border2);font-size:12px;color:var(--color-text2)}
+.phase-tbl td{padding:7px 10px;border-bottom:0.5px solid var(--color-border);color:var(--color-text2);vertical-align:top}
+.phase-tbl tr:last-child td{border-bottom:none}
+.phase-tbl .hl{color:var(--color-text);font-weight:500}
+@media(max-width:520px){.cards{grid-template-columns:1fr}.sg{grid-template-columns:repeat(3,1fr)}.tabs{gap:4px}.tab{padding:5px 10px;font-size:12px}}
+
+/* ===== UNIFIED SITE NAV ===== */
+.site-nav{position:sticky;top:0;z-index:500;background:rgba(10,9,8,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(200,184,154,.18)}
+.site-nav-inner{display:flex;align-items:center;padding:0 1.5rem;min-height:48px}
+.site-nav-brand{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:.06em;color:#f5ede0;text-decoration:none;padding:13px 0;flex-shrink:0;margin-right:18px}
+.site-nav-brand em{color:#d4784a;font-style:normal}
+.site-nav-vbar{width:1px;height:22px;background:rgba(200,184,154,.2);flex-shrink:0;margin-right:4px}
+.site-nav-links{display:flex;align-items:center;flex:1;overflow-x:auto;scrollbar-width:none}
+.site-nav-links::-webkit-scrollbar{display:none}
+.site-nav-link{position:relative;display:inline-flex;align-items:center;padding:14px 16px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8c7a62;text-decoration:none;white-space:nowrap;transition:color .18s;flex-shrink:0}
+.site-nav-link::after{content:'';position:absolute;bottom:0;left:8px;right:8px;height:2px;background:#d4784a;transform:scaleX(0);transform-origin:center;transition:transform .22s cubic-bezier(.4,0,.2,1)}
+.site-nav-link:hover{color:#f0e4cc}
+.site-nav-link.active{color:#d4784a}
+.site-nav-link.active::after{transform:scaleX(1)}
+.site-nav-vsep{width:1px;height:16px;background:rgba(200,184,154,.12);flex-shrink:0}
+/* ===== PARTNER TICKER ===== */
+.partner-ticker{background:#080706;border-bottom:1px solid rgba(200,184,154,.08);display:flex;align-items:center;height:34px;overflow:hidden;flex-shrink:0}
+.ticker-badge{flex-shrink:0;display:flex;align-items:center;gap:7px;padding:0 14px;height:100%;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#d4784a;border-right:1px solid rgba(212,120,74,.22);background:linear-gradient(90deg,rgba(184,92,42,.14),rgba(184,92,42,.04));white-space:nowrap}
+.ticker-badge-dot{width:5px;height:5px;border-radius:50%;background:#d4784a;animation:td-pulse 2.4s ease-in-out infinite;flex-shrink:0}
+@keyframes td-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.65)}}
+.ticker-track{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,black 56px,black calc(100% - 56px),transparent);mask-image:linear-gradient(to right,transparent,black 56px,black calc(100% - 56px),transparent)}
+.ticker-scroll{display:flex;align-items:center;width:max-content;animation:td-scroll 40s linear infinite}
+.ticker-scroll:hover{animation-play-state:paused}
+@keyframes td-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{display:inline-flex;align-items:center;gap:9px;padding:0 28px;text-decoration:none;transition:opacity .2s;flex-shrink:0}
+.ticker-item:hover{opacity:.7}
+.ticker-yt-logo{display:flex;align-items:center;justify-content:center;width:22px;height:15px;background:#FF0000;border-radius:3px;flex-shrink:0}
+.ticker-yt-logo svg{width:10px;height:10px;fill:#fff}
+.ticker-tag{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:#8c7a62;background:rgba(200,184,154,.08);border:.5px solid rgba(200,184,154,.12);border-radius:2px;padding:1px 5px;flex-shrink:0}
+.ticker-name{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;color:#f0e4cc;letter-spacing:.02em;flex-shrink:0}
+.ticker-arrow{color:#d4784a;font-size:11px;flex-shrink:0}
+.ticker-sep{color:rgba(200,184,154,.25);font-size:11px;flex-shrink:0}
+.ticker-desc{font-family:'IBM Plex Sans',sans-serif;font-size:11px;color:#8c7a62;flex-shrink:0}
+.ticker-gem{color:rgba(212,120,74,.3);font-size:13px;padding:0 20px;flex-shrink:0}
+@media(max-width:640px){.site-nav-brand{font-size:17px}.site-nav-link{padding:12px 10px;font-size:10px}.ticker-desc,.ticker-sep{display:none}.ticker-badge{padding:0 10px;font-size:8px}}
+</style>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-inner">
+    <a href="index.html" class="site-nav-brand">KENSHI<em>BR</em></a>
+    <div class="site-nav-vbar"></div>
+    <div class="site-nav-links">
+      <a href="index.html" class="site-nav-link active">Início</a>
+      <div class="site-nav-vsep"></div>
+      <a href="mapa.html" class="site-nav-link">Mapa</a>
+      <div class="site-nav-vsep"></div>
+      <a href="itens-hub.html" class="site-nav-link">Itens</a>
+      <div class="site-nav-vsep"></div>
+      <a href="kenshi_toolkit.html" class="site-nav-link">Toolkit</a>
+    </div>
+  </div>
+</nav>
+<div class="partner-ticker">
+  <div class="ticker-badge"><div class="ticker-badge-dot"></div>Parceiros</div>
+  <div class="ticker-track">
+    <div class="ticker-scroll">
+      <a href="https://www.youtube.com/@APranchetaDoTT" target="_blank" rel="noopener" class="ticker-item"><div class="ticker-yt-logo"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.03 0 11.83 0 11.83s0 3.8.5 5.64a3.02 3.02 0 0 0 2.12 2.14C4.46 20.16 12 20.16 12 20.16s7.54 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14c.5-1.84.5-5.64.5-5.64s0-3.8-.5-5.64zM9.75 15.02V8.64l6.28 3.19-6.28 3.19z"/></svg></div><span class="ticker-tag">Canal</span><span class="ticker-name">A Prancheta do TT</span><span class="ticker-arrow">↗</span><span class="ticker-sep">—</span><span class="ticker-desc">Estratégia, Builds e Lore de Kenshi</span></a>
+      <span class="ticker-gem">✦</span>
+      <a href="https://www.youtube.com/@APranchetaDoTT" target="_blank" rel="noopener" class="ticker-item"><div class="ticker-yt-logo"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.03 0 11.83 0 11.83s0 3.8.5 5.64a3.02 3.02 0 0 0 2.12 2.14C4.46 20.16 12 20.16 12 20.16s7.54 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14c.5-1.84.5-5.64.5-5.64s0-3.8-.5-5.64zM9.75 15.02V8.64l6.28 3.19-6.28 3.19z"/></svg></div><span class="ticker-tag">Canal</span><span class="ticker-name">A Prancheta do TT</span><span class="ticker-arrow">↗</span><span class="ticker-sep">—</span><span class="ticker-desc">Estratégia, Builds e Lore de Kenshi</span></a>
+      <span class="ticker-gem">✦</span>
+    </div>
+  </div>
+</div>
+<div class="container">
+
+<div class="hero">
+  <h1>Kenshi — Guia Completo de Treinamento</h1>
+  <p>Todos os métodos, a ordem ideal de progressão, metas por fase e builds por classe. Do dia 1 ao dojo de alto nível.</p>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="sp('sistema',0)">Sistema de XP</button>
+  <button class="tab" onclick="sp('ordem',1)">Ordem Ideal</button>
+  <button class="tab" onclick="sp('metodos',2)">Métodos</button>
+  <button class="tab" onclick="sp('metas',3)">Metas por Fase</button>
+  <button class="tab" onclick="sp('builds',4)">Builds</button>
+  <button class="tab" onclick="sp('dojo',5)">Dojo</button>
+  <button class="tab" onclick="sp('inimigos',6)">Alvos</button>
+</div>
+
+<!-- SISTEMA DE XP -->
+<div class="phase active" id="phase-sistema">
+  <div class="ph"><div class="tag">Fundamento</div><h2>Como o Sistema de XP Funciona</h2><div class="sub">Entender isso é mais importante que qualquer método individual</div></div>
+  <div class="sec">
+    <div class="sec-t">A fórmula de XP</div>
+    <div class="info">XP ganho = (XP Base) × (Multiplicador global 3x) × (Multiplicador racial) × (1 − nível/101)² × (SOL)</div>
+    <div class="cards">
+      <div class="card"><div class="badge blue">XP Base</div><h3>Ação realizada</h3><p>Cada ação tem um valor base fixo. Falhar em assassinar = 1.5 níveis em nível 0. Esse valor não muda com o nível.</p></div>
+      <div class="card"><div class="badge green">Multiplicador Global</div><h3>3x padrão</h3><p>Constante do jogo. Mods de XP modificam esse valor. Com 3x padrão, falhar um assassinato em nível 0 dá 4.5 níveis (1.5 × 3).</p></div>
+      <div class="card"><div class="badge gold">Level Multiplier</div><h3>(1 − nível/101)²</h3><p>Quanto mais alto seu nível, menos XP por ação. No nível 50 você ganha ~25% do XP de nível 0. O ganho nunca para completamente.</p></div>
+      <div class="card"><div class="badge red">Teto de XP</div><h3>Regra dos 20</h3><p>Se o XP calculado antes do multiplicador de nível exceder 20, você ganha zero XP. Oponentes muito fracos para seu nível = XP zero.</p></div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sec-t">SOL — Stronger Opponent Logic (só para combate)</div>
+    <div class="cards">
+      <div class="card"><div class="badge green">Oponente mais forte</div><h3>+0.1x por nível abaixo</h3><p>Máximo de +5x em 50 níveis de diferença = 6x XP total. Lutar contra inimigos muito mais fortes é a forma mais eficiente de treinar.</p></div>
+      <div class="card"><div class="badge gold">Ser cercado</div><h3>+0.1x por inimigo extra</h3><p>Lutar 1 contra 8+ dá 1.666x de bônus adicional. Combinado com SOL: máximo teórico de 10x XP.</p></div>
+      <div class="card"><div class="badge red">Oponente mais fraco</div><h3>−0.04x por nível acima</h3><p>Mínimo de 0.1x em 22.5 níveis acima de você. Quase nenhum XP contra inimigos muito fracos.</p></div>
+      <div class="card"><div class="badge purple">Cálculo do nível</div><h3>Defesa Corpo a Corpo</h3><p>O "nível de combate" para SOL é baseado na Defesa C.C. do oponente. Por isso treinar defesa cedo prejudica ganho de XP nas outras skills.</p></div>
+    </div>
+  </div>
+  <div class="warn">ARMADILHA CLÁSSICA: Se sua Defesa estiver em 60 e o prisioneiro tiver Ataque em 30, o jogo considera VOCÊ o mais forte — e você ganha XP mínimo. Mantenha a Defesa baixa enquanto treina Ataque e Destreza.</div>
+  <div class="sec">
+    <div class="sec-t">Multiplicadores raciais relevantes</div>
+    <div class="cards">
+      <div class="card"><h3>Shek + Hiver</h3><p>1.2x XP de Resistência. Melhores raças para treinar Toughness rapidamente.</p></div>
+      <div class="card"><h3>Scorchlander</h3><p>1.1x XP de Destreza. Melhor raça para ferraria e builds de katana.</p></div>
+      <div class="card"><h3>Skeleton</h3><p>Penalidade em esquiva, mas pode deitar na cama de reparos enquanto é atacado — treino passivo único.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ORDEM IDEAL -->
+<div class="phase" id="phase-ordem">
+  <div class="ph"><div class="tag">Estratégia</div><h2>Ordem Ideal de Treinamento</h2><div class="sub">Por que a sequência importa tanto quanto o método</div></div>
+  <div class="sec">
+    <div class="sec-t">A sequência otimizada</div>
+    <div class="tl">
+      <div class="tl-i">
+        <div class="tl-tag">Fase 1 — Dias 1–8</div>
+        <div class="tl-t">Força + Atletismo (passivo)</div>
+        <div class="tl-b">Carregue alguém (30kg fixo) + mochila de madeira cheia de minério no inventário (não nas costas). Mantenha 70%+ de sobrecarga. Atletismo sobe ao mesmo tempo se os outros do grupo estiverem sem carga. Esses dois treinam enquanto você faz outras coisas — não gaste tempo ativo nisso.</div>
+      </div>
+      <div class="tl-i">
+        <div class="tl-tag">Fase 2 — Dias 5–15</div>
+        <div class="tl-t">Resistência (Toughness) + Esquiva</div>
+        <div class="tl-b">A skill mais importante do jogo. Sem ela você vai para coma com qualquer golpe forte. Treine ANTES de subir Defesa Corpo a Corpo. Método: dormindo na cama enquanto inimigo fraco bate. Ou: Fogmen no poste de prisioneiro. Alvo: Toughness 50 antes de qualquer outra coisa de combate.</div>
+      </div>
+      <div class="tl-i">
+        <div class="tl-tag">Fase 3 — Dias 10–20</div>
+        <div class="tl-t">Ataque Corpo a Corpo + Destreza</div>
+        <div class="tl-b">Com Toughness 50+, você aguenta as pancadas de treinar Ataque. Use armaduras com penalidade de Ataque (-30 máximo) para maximizar SOL. Armas enferrujadas de baixa qualidade = mais destreza, menos blunt. Mantenha Defesa C.C. BAIXA aqui.</div>
+      </div>
+      <div class="tl-i">
+        <div class="tl-tag">Fase 4 — Dias 20–35</div>
+        <div class="tl-t">Artes Marciais (se quiser)</div>
+        <div class="tl-b">Treine AM com oponentes de nível similar. Use armadura com penalidade de AM. Baby Crabs em Howler's Maze dão XP como se tivessem 35 de defesa mas são fáceis de matar. Bônus 1.66x de ser cercado. Braços robóticos eliminam dano auto-infligido ao socar.</div>
+      </div>
+      <div class="tl-i">
+        <div class="tl-tag">Fase 5 — Após Ataque 50+</div>
+        <div class="tl-t">Defesa Corpo a Corpo</div>
+        <div class="tl-b">SÓ AGORA treine Defesa. Deixe ser atingido por oponentes de alta defesa enquanto armado e bem protegido. Com Ataque já alto, a Defesa sobe naturalmente no campo de batalha. Alvo: 40–50.</div>
+      </div>
+      <div class="tl-i">
+        <div class="tl-tag">Paralelo — qualquer fase</div>
+        <div class="tl-t">Skills utilitárias (Furtividade, Roubo, Arrombamento)</div>
+        <div class="tl-b">Treinam de forma completamente separada. Não interferem nas skills de combate. Podem ser desenvolvidas em paralelo com qualquer fase acima.</div>
+      </div>
+    </div>
+  </div>
+  <div class="warn">ERRO MAIS COMUM: Treinar Defesa Corpo a Corpo cedo. Ela eleva seu "nível de combate" calculado pelo SOL, reduzindo drasticamente o XP de Ataque e Destreza. Muita gente fica presa com Ataque baixo por causa disso.</div>
+  <div class="sec">
+    <div class="sec-t">Skills que treinam passivamente — não gaste tempo ativo</div>
+    <div class="cards">
+      <div class="card"><div class="badge gold">Força</div><h3>Treina sozinha</h3><p>Carregando pessoas, minerando, correndo sobrecarregado. Não precisa de atenção especial — sobe enquanto você faz outras coisas.</p></div>
+      <div class="card"><div class="badge gold">Atletismo</div><h3>Treina sozinha</h3><p>Qualquer movimento sem sobrecarga. Mineiros indo e voltando do nó treinam atletismo automaticamente.</p></div>
+      <div class="card"><div class="badge green">Defesa (campo)</div><h3>Sobe no mundo</h3><p>Com Ataque 50+, a Defesa sobe naturalmente nas batalhas. Não precisa de dojo dedicado para ela.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- MÉTODOS -->
+<div class="phase" id="phase-metodos">
+  <div class="ph"><div class="tag">Referência</div><h2>Métodos de Treino por Skill</h2><div class="sub">Clique em cada skill para expandir o método completo</div></div>
+
+  <div class="sec">
+    <div class="sec-t">Skills de combate</div>
+
+    <div class="method-box">
+      <div class="method-hd" onclick="tog(this)"><span class="badge teal" style="margin:0 8px 0 0;flex-shrink:0">Força</span><h3>Strength</h3><span class="arr">▼</span></div>
+      <div class="method-bd">
+        <p><strong>Método mais eficiente:</strong> Mochila de madeira cheia de minério de ferro NO INVENTÁRIO (não nas costas). Carregue também um personagem — corpo vivo dá +50% de XP de Força. Mantenha sobrecarga entre 70–90%. Acima de 90% não há ganho adicional.</p>
+        <ul>
+          <li>Não use a mochila no slot de mochila — ela precisa estar no inventário para contar como peso total</li>
+          <li>Carregar um corpo dá +50% de XP — sempre carregue alguém junto quando possível</li>
+          <li>Alvo prático: 40–60. Além disso o ganho é muito lento para o tempo investido</li>
+          <li>Para armas: cada arma tem um requisito de Força. A melhor arma para treinar Força é aquela que você não tem Força suficiente para usar — até 20 níveis abaixo do requisito = +110% XP</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="method-box">
+      <div class="method-hd" onclick="tog(this)"><span class="badge teal" style="margin:0 8px 0 0;flex-shrink:0">Atletismo</span><h3>Athletics</h3><span class="arr">▼</span></div>
+      <div class="method-bd">
+        <p><strong>Método mais eficiente:</strong> Correr sem sobrecarga (0%) = 1.5x XP. Suba para o grupo: um carregando alguém (70% sobrecarga para treinar Força), o resto sem carga correndo junto. Todos se movem na mesma velocidade lenta, mas os sem carga treinam Atletismo em 1.5x.</p>
+        <ul>
+          <li>Nadar também treina atletismo — nunca mais rápido que andar, mas funciona</li>
+          <li>Mineiros correndo de e para o nó treinam atletismo automaticamente se não estiverem sobrecarregados</li>
+          <li>Skeletons nadam na mesma velocidade fixa (6.7mph) independente do nível</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="method-box">
+      <div class="method-hd" onclick="tog(this)"><span class="badge red" style="margin:0 8px 0 0;flex-shrink:0">Resistência</span><h3>Toughness — A mais importante</h3><span class="arr">▼</span></div>
+      <div class="method-bd">
+        <p><strong>Regra fundamental:</strong> Você precisa ser golpeado. Quanto mais dano INTENCIONADO você recebe, mais XP. A armadura reduz o dano mas não reduz o XP — use a melhor armadura que tiver para aguentar mais tempo sem morrer.</p>
+        <p style="margin-top:8px"><strong>Métodos por velocidade (do mais rápido ao mais lento):</strong></p>
+        <ul>
+          <li><strong>Mais rápido — Fogmen:</strong> Coloque seu personagem no poste de prisioneiro de um Deathyard. Fogmen comem seus membros. XP de Toughness sobe absurdamente rápido. Nível 1 → 40 em minutos. Precisa de um médico furtivo do lado curando para durar mais.</li>
+          <li><strong>Seguro — Dormir sendo golpeado:</strong> Agroe um Starving Bandit com wakizashi enferrujada. Coloque seu personagem para dormir na cama. Ele recebe golpes enquanto dorme = treina Toughness + Esquiva. Recupera HP quase tão rápido quanto perde.</li>
+          <li><strong>Dojo — Prisioneiro:</strong> Monte um dojo, coloque um prisioneiro forte, lute sem armas. A cada KO, levante de "playing dead" em vez de descansar — levantar no meio da batalha dá enorme bônus de XP.</li>
+          <li><strong>Prisão:</strong> Seja escravizado ou preso. As brigas constantes treinam Toughness com segurança (eles curam você depois). Rebirth é o melhor local para esse método no early game.</li>
+        </ul>
+        <p style="margin-top:8px;font-size:12px;color:var(--color-text3)">KO Point = 10 + (Toughness × 0.75). Em Toughness 50, seu KO Point é ~47.5 — você vai muito mais fundo antes de desmaiar.</p>
+      </div>
+    </div>
+
+    <div class="method-box">
+      <div class="method-hd" onclick="tog(this)"><span class="badge gold" style="margin:0 8px 0 0;flex-shrink:0">Ataque C.C.</span><h3>Melee Attack</h3><span class="arr">▼</span></div>
+      <div class="method-bd">
+        <p><strong>Método principal:</strong> Equipe armaduras com penalidade máxima de Ataque (-30 total: Tin Can -5, Hive Prisoner Shackles -15, Large Backpack -10) para maximizar SOL. Lute contra oponentes com Defesa alta.</p>
+        <ul>
+          <li>Use armas de qualidade Rusted Junk — causam menos dano por hit, mantendo inimigos vivos mais tempo = mais hits = mais XP</li>
+          <li>Baby Crabs em Howler's Maze: XP baseado em 35 de defesa, mas são fracos. Bônus de ser cercado 1.66x. Ótimo early-mid game.</li>
+          <li>Método "Hit and Run": ataque um inimigo, corra, repita. Treina Ataque + Atletismo simultaneamente.</li>
+          <li>MANTENHA Defesa Corpo a Corpo baixa durante esta fase — não treine defesa ainda</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="method-box">
+      <div class="method-hd" onclick="tog(this)"><span class="badge gold" style="margin:0 8px 0 0;flex-shrink:0">Destreza</span><h3>Dexterity</h3><span class="arr">▼</span></div>
+      <div class="method-bd">
+        <p><strong>Fórmula:</strong> XP de Dex = Dano de Corte / (Corte + Contundente) da arma. Quanto mais corte relativo ao total, mais Dex você ganha por hit.</p>
+        <ul>
+          <li>Melhores armas para Dex: Katanas, Artes Marciais (100% corte para Dex), Sabres, Polearms (exceto cajados)</li>
+          <li>Qualidade Rusted Junk = mais corte proporcional = mais XP de Dex</li>
+          <li>Scorchlanders: 1.1x XP de Dex — melhor raça para builds de katana</li>
+          <li>Recarregar besta também treina Dex (muito lento, para de dar XP antes de 100)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="method-box">
+      <div class="method-hd" onclick="tog(this)"><span class="badge purple" style="margin:0 8px 0 0;flex-shrink:0">Artes Marciais</span><h3>Martial Arts + Esquiva</h3><span class="arr">▼</span></div>
+      <div class="method-bd">
+        <p><strong>Dano AM depende de 3 skills:</strong> Artes Marciais, Força e Toughness. Treine Força antes de investir em AM para dar mais golpes antes de KO o inimigo.</p>
+        <ul>
+          <li>Use armaduras com penalidade de AM para maximizar SOL: Samurai Armor -10, Samurai Legplates -10, Samurai Boots -5, Sobrecarga até -80%</li>
+          <li>Baby Crabs em Howler's Maze: ideal para AM 30–50. Bônus 1.66x de ser cercado.</li>
+          <li>Braços robóticos eliminam o dano auto-infligido ao socar — essenciais para AM 70+</li>
+          <li>Esquiva treina junto: você precisa estar desarmado, interagindo com algo (dormindo, arrombando) ou sendo atingido sem arma equipada</li>
+          <li>Se tem armas equipadas = usa bloqueio, não esquiva</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="method-box">
+      <div class="method-hd" onclick="tog(this)"><span class="badge green" style="margin:0 8px 0 0;flex-shrink:0">Defesa C.C.</span><h3>Melee Defense — Treine por último</h3><span class="arr">▼</span></div>
+      <div class="method-bd">
+        <p><strong>Treine por último.</strong> Defesa alta eleva seu "nível de combate" no SOL, prejudicando XP de Ataque e Dex. Com Ataque 50+, ela sobe naturalmente no mundo.</p>
+        <ul>
+          <li>Para treinar ativamente no dojo: equipe armadura pesada + arma de defesa ruim (Horse Chopper). Deixe o prisioneiro bater em você repetidamente enquanto você tenta bloquear.</li>
+          <li>Penalidade máxima de Defesa: Armoured Hood -2, Hive Prisoner Shackles -15, Large Backpack -10 = -27 total</li>
+          <li>Nunca treine Defesa apenas em modo bloco puro — o prisioneiro vai subir Ataque rápido demais e começar a te matar</li>
+          <li>Alvo realista: 40–55. Passar disso tem retorno muito decrescente para o tempo investido.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="method-box">
+      <div class="method-hd" onclick="tog(this)"><span class="badge blue" style="margin:0 8px 0 0;flex-shrink:0">Besta</span><h3>Crossbow + Percepção</h3><span class="arr">▼</span></div>
+      <div class="method-bd">
+        <p><strong>Método AFK (sem gastar flechas):</strong> Coloque um inimigo sem pernas atrás de 3 personagens que bloqueiam a linha de visão. Os atiradores vão mirar indefinidamente sem conseguir atirar. 1 flecha no inventário é suficiente. Treina Besta + Percepção para ~50 em 1 hora.</p>
+        <ul>
+          <li>Precisão de Tiro (Precision Shooting) NÃO treina assim — só treina atirando de verdade</li>
+          <li>Turret de treinamento ou turret defensiva contra inimigos treina Besta + Turrets</li>
+          <li>Use Tooth Pick (fraca) no início para não machucar aliados com fogo amigo acidental</li>
+          <li>Liberte o inimigo da gaiola se ele estiver fingindo de morto — ele precisa estar de pé para o bloqueio funcionar</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">Skills utilitárias</div>
+
+    <div class="method-box">
+      <div class="method-hd" onclick="tog(this)"><span class="badge purple" style="margin:0 8px 0 0;flex-shrink:0">Furtividade</span><h3>Stealth</h3><span class="arr">▼</span></div>
+      <div class="method-bd">
+        <p><strong>Método mais rápido:</strong> Agrupe bandidos perto de uma cidade, ative modo furtivo. Enquanto em furtividade perto de NPCs que podem te ver, você ganha 150% mais XP do que o normal. Os guardas te protegem.</p>
+        <ul>
+          <li>Precisa estar em MOVIMENTO e perto de um NPC ou animal — parado não treina</li>
+          <li>Ser visto não interrompe o treino — furtividade melhora mesmo quando detectado</li>
+          <li>Em modo furtivo fazendo mineração fora de uma cidade amiga: treina furtividade passivamente</li>
+          <li>Nível 1 → 90 em poucas horas de jogo se usado perto de muitos inimigos hostis</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="method-box">
+      <div class="method-hd" onclick="tog(this)"><span class="badge purple" style="margin:0 8px 0 0;flex-shrink:0">Arrombamento</span><h3>Lockpicking</h3><span class="arr">▼</span></div>
+      <div class="method-bd">
+        <p><strong>Método mais fácil:</strong> Entre numa gaiola de prisão → arrome por dentro → entre de novo → gaiola trava automaticamente → repita. Sem risco. Postos de polícia em qualquer cidade têm gaiolas disponíveis.</p>
+        <ul>
+          <li>Sucesso = 5x mais XP do que falhar — tente sempre ter sucesso</li>
+          <li>A dificuldade do cadeado não muda o XP ganho</li>
+          <li>Bast tem muitas gaiolas — ótimo spot early game</li>
+          <li>Carregue ferramentas ao explorar ruínas para compensar nível baixo</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="method-box">
+      <div class="method-hd" onclick="tog(this)"><span class="badge purple" style="margin:0 8px 0 0;flex-shrink:0">Roubo</span><h3>Thievery</h3><span class="arr">▼</span></div>
+      <div class="method-bd">
+        <p><strong>Regra crítica:</strong> Você só ganha XP com chance de falha. Se a chance de roubar for 98% ou mais = zero XP.</p>
+        <ul>
+          <li>Melhor spot: Território Canibal. Eles não têm o timer de 20 segundos de detecção normal. Roube do baú, devolva, roube de novo em pause. XP infinito.</li>
+          <li>Roubar itens do chão (prateleiras de lojas) dá XP pequeno mas sem risco se não for visto</li>
+          <li>Inimigo caído fingindo de morto com pernas abaixo do KO Point: percebe mas não se levanta. Coloque e tire o mesmo item repetidamente em pause = XP rápido.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="method-box">
+      <div class="method-hd" onclick="tog(this)"><span class="badge purple" style="margin:0 8px 0 0;flex-shrink:0">Assassinato</span><h3>Assassination</h3><span class="arr">▼</span></div>
+      <div class="method-bd">
+        <p><strong>FALHAR dá 3x mais XP do que ter sucesso.</strong> Priorize situações onde você vai falhar repetidamente.</p>
+        <ul>
+          <li>Fog Heavies durante a "refeição" deles: falha não os agroe — eles voltam a comer. Repita indefinidamente.</li>
+          <li>Inimigos com pernas quebradas: rastejam quando acordam. Tente KO, falhe, espere acordar, tente de novo.</li>
+          <li>Wandering Assassins: não reagem a tentativas de assassinato. Atenção: reduz relação com Shinobi Thieves.</li>
+          <li>Start de escravo: tente KO os companheiros de prisão à noite. Completamente seguro, muito rápido.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="method-box">
+      <div class="method-hd" onclick="tog(this)"><span class="badge green" style="margin:0 8px 0 0;flex-shrink:0">Médico</span><h3>Field Medic</h3><span class="arr">▼</span></div>
+      <div class="method-bd">
+        <p><strong>XP baseado em tempo curando</strong>, não em quantidade curada. Kits básicos (lentos) = mais tempo = mais XP por ferimento curado.</p>
+        <ul>
+          <li>Kit básico é MELHOR para treinar (mais lento = mais XP por ferimento)</li>
+          <li>Cure animais encontrados no campo — pools enormes de HP, sem armadura</li>
+          <li>Cure inimigos inconscientes ou fingindo de morto</li>
+          <li>Workbench médico: craftar kits treina Field Medic (mais lento que curar)</li>
+          <li>Distribua kits para todos — vários médicos curando ao mesmo tempo é mais eficiente que um especialista</li>
+          <li>Cuidado: ferimentos na cabeça reduzem Field Medic temporariamente</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- METAS POR FASE -->
+<div class="phase" id="phase-metas">
+  <div class="ph"><div class="tag">Referência</div><h2>Metas de Skills por Fase</h2><div class="sub">O que cada personagem deve ter em cada momento do jogo</div></div>
+  <div class="sec">
+    <div class="sec-t">Tabela de progressão — combatentes</div>
+    <div style="overflow-x:auto">
+    <table class="phase-tbl">
+      <tr>
+        <th>Skill</th>
+        <th>Dias 1–10<br><span style="font-weight:400">Sobrevivência</span></th>
+        <th>Dias 10–25<br><span style="font-weight:400">Crescimento</span></th>
+        <th>Dias 25–50<br><span style="font-weight:400">Domínio</span></th>
+        <th>Endgame 50+<br><span style="font-weight:400">Invencível</span></th>
+      </tr>
+      <tr><td class="hl">Ataque C.C.</td><td>1–15</td><td>20–40</td><td>50–65</td><td>70+</td></tr>
+      <tr><td class="hl">Defesa C.C.</td><td>1–10</td><td>15–25</td><td>35–50</td><td>55+</td></tr>
+      <tr><td class="hl">Resistência ★</td><td>15–30</td><td>40–55</td><td>60–70</td><td>75+</td></tr>
+      <tr><td class="hl">Atletismo</td><td>10–20</td><td>30–50</td><td>60–75</td><td>80+</td></tr>
+      <tr><td class="hl">Força</td><td>10–20</td><td>25–40</td><td>45–60</td><td>65+</td></tr>
+      <tr><td class="hl">Destreza</td><td>1–10</td><td>15–30</td><td>40–60</td><td>65+</td></tr>
+      <tr><td class="hl">Artes Marciais</td><td>—</td><td>10–20</td><td>35–55</td><td>65+</td></tr>
+      <tr><td class="hl">Field Medic</td><td>5–15</td><td>20–35</td><td>40–55</td><td>60+</td></tr>
+    </table>
+    </div>
+    <p style="font-size:12px;color:var(--color-text3);margin-top:6px">★ Resistência é a exceção — priorize acima do normal nos primeiros dias</p>
+  </div>
+  <div class="sec">
+    <div class="sec-t">Metas mínimas aceitáveis — "esse personagem não vai morrer à toa"</div>
+    <div class="sg">
+      <div class="s"><div class="sv">50</div><div class="sl">Ataque</div></div>
+      <div class="s"><div class="sv">40</div><div class="sl">Defesa</div></div>
+      <div class="s"><div class="sv">50</div><div class="sl">Toughness</div></div>
+      <div class="s"><div class="sv">40</div><div class="sl">Atletismo</div></div>
+      <div class="s"><div class="sv">35</div><div class="sl">Força</div></div>
+      <div class="s"><div class="sv">20</div><div class="sl">Médico</div></div>
+    </div>
+    <div class="info">Com essas stats + armadura High ou superior, seu personagem vai consistentemente sobreviver brigas contra inimigos comuns e grupos médios. Abaixo disso é loteria.</div>
+  </div>
+  <div class="sec">
+    <div class="sec-t">Skills especializadas por papel</div>
+    <div style="overflow-x:auto">
+    <table class="phase-tbl">
+      <tr><th>Papel</th><th>Skill principal</th><th>Meta rápida</th><th>Meta final</th></tr>
+      <tr><td class="hl">Tanque</td><td>Toughness + Defesa C.C.</td><td>T:50, D:35</td><td>T:70, D:55</td></tr>
+      <tr><td class="hl">DPS Melee</td><td>Ataque + Dex + Arma específica</td><td>A:40, Dx:30</td><td>A:70, Dx:60</td></tr>
+      <tr><td class="hl">Arqueiro</td><td>Besta + Percepção</td><td>B:30, P:30</td><td>B:70, P:65</td></tr>
+      <tr><td class="hl">Ladrão/Furtivo</td><td>Furtividade + Arrombamento</td><td>F:40, Ar:30</td><td>F:80, Ar:70</td></tr>
+      <tr><td class="hl">Assassino</td><td>Assassinato + Furtividade</td><td>As:30, F:50</td><td>As:70, F:85</td></tr>
+      <tr><td class="hl">Médico de campo</td><td>Field Medic + Atletismo</td><td>M:25, At:50</td><td>M:60, At:75</td></tr>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- BUILDS -->
+<div class="phase" id="phase-builds">
+  <div class="ph"><div class="tag">Builds</div><h2>Builds por Classe</h2><div class="sub">Skills prioritárias, equipamento e raça ideal para cada papel</div></div>
+
+  <div class="sec">
+    <div class="sec-t">Build Tanque (Heavy)</div>
+    <div class="cards">
+      <div class="card"><div class="badge red">Skills foco</div><h3>Toughness → Defesa → Ataque</h3><p>Toughness 70+ é o que faz um tanque funcionar. Defesa 55+ para bloquear a maioria dos hits. Ataque importa menos — o tanque distrai, não destrói.</p></div>
+      <div class="card"><div class="badge gold">Equipamento</div><h3>Heavy Armour + Foreign Sabre</h3><p>Foreign Sabre: +8 Melee Defense — essencial. Use modo Taunt. Aceite as penalidades de velocidade. Cobertura e eficiência da armadura > stats ofensivos.</p></div>
+      <div class="card"><div class="badge blue">Raça ideal</div><h3>Shek ou Skeleton</h3><p>Shek: 125 HP base, 1.2x XP de Toughness. Skeleton: 150 HP, sem fome, cura em repair bed. Ambos superam humanos para tanque.</p></div>
+    </div>
+    <div class="sec" style="margin-top:12px">
+      <div class="sk-row"><span class="sk-n">Toughness (meta)</span><div class="sk-b"><div class="sk-f" style="width:70%"></div></div><span class="sk-v">70</span></div>
+      <div class="sk-row"><span class="sk-n">Defesa C.C. (meta)</span><div class="sk-b"><div class="sk-f" style="width:55%"></div></div><span class="sk-v">55</span></div>
+      <div class="sk-row"><span class="sk-n">Ataque C.C. (meta)</span><div class="sk-b"><div class="sk-f" style="width:50%"></div></div><span class="sk-v">50</span></div>
+      <div class="sk-row"><span class="sk-n">Força (meta)</span><div class="sk-b"><div class="sk-f" style="width:65%"></div></div><span class="sk-v">65</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">Build DPS / Swordsman (Medium)</div>
+    <div class="cards">
+      <div class="card"><div class="badge gold">Skills foco</div><h3>Ataque → Dex → Arma específica</h3><p>Ataque 70+ e Dex 60+ com Katana ou Sabre. Escolha UMA arma e domine ela. As skills de arma sobem naturalmente com Ataque e Dex.</p></div>
+      <div class="card"><div class="badge green">Equipamento</div><h3>Dustcoat + Samurai Clothpants</h3><p>Alta cobertura, bônus de stats, peso razoável. Falling Sun para dano máximo. Combat Cleaver para 30% penetração de armadura. Plated Longboots.</p></div>
+      <div class="card"><div class="badge blue">Raça ideal</div><h3>Scorchlander</h3><p>1.1x XP de Dex. Natural para katana. Boa velocidade base. Evite território Holy Nation.</p></div>
+    </div>
+    <div class="sec" style="margin-top:12px">
+      <div class="sk-row"><span class="sk-n">Ataque C.C. (meta)</span><div class="sk-b"><div class="sk-f" style="width:70%"></div></div><span class="sk-v">70</span></div>
+      <div class="sk-row"><span class="sk-n">Destreza (meta)</span><div class="sk-b"><div class="sk-f" style="width:60%"></div></div><span class="sk-v">60</span></div>
+      <div class="sk-row"><span class="sk-n">Toughness (meta)</span><div class="sk-b"><div class="sk-f" style="width:60%"></div></div><span class="sk-v">60</span></div>
+      <div class="sk-row"><span class="sk-n">Defesa C.C. (meta)</span><div class="sk-b"><div class="sk-f" style="width:45%"></div></div><span class="sk-v">45</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">Build Furtivo / Assassino</div>
+    <div class="cards">
+      <div class="card"><div class="badge purple">Skills foco</div><h3>Furtividade → Assassinato → Arrombamento</h3><p>Furtividade 80+ torna você quase invisível. Assassinato 70+ = KOs instantâneos. Arrombar 60+ para ruínas e prisões. AM é bônus — nocautes em AM 70+ removem membros.</p></div>
+      <div class="card"><div class="badge teal">Equipamento</div><h3>Assassin's Rags + Thieves Backpack</h3><p>Assassin's Rags: +6 AM, bônus de furtividade. Thieves Backpack: sem penalidade de furtividade. Ninja Rags como alternativa. Evite qualquer coisa que penalize Stealth.</p></div>
+      <div class="card"><div class="badge blue">Raça ideal</div><h3>Hive Worker ou Greenlander</h3><p>Hive Worker: velocidade e atletismo naturais — ótimo para escapar se detectado. Greenlander funciona igualmente bem sem penalidades.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">Build Arqueiro (Bowman)</div>
+    <div class="cards">
+      <div class="card"><div class="badge blue">Skills foco</div><h3>Besta → Percepção → Precisão</h3><p>Besta 60+ para dano consistente. Percepção 50+ aumenta alcance efetivo. Precisão treina apenas atirando de fato — mais difícil de subir.</p></div>
+      <div class="card"><div class="badge green">Equipamento</div><h3>Oldworld Bow MkII + Longsword</h3><p>Melhor arco disponível. Longsword como arma secundária defensiva. Armadura leve/média para não penalizar Besta.</p></div>
+    </div>
+    <div class="tip">Use Tooth Pick no início do treino para reduzir dano de fogo amigo enquanto sobe o nível. Troque para Oldworld MkII quando Besta atingir 40+.</div>
+  </div>
+</div>
+
+<!-- DOJO -->
+<div class="phase" id="phase-dojo">
+  <div class="ph"><div class="tag">Avançado</div><h2>Montando um Dojo de Treinamento</h2><div class="sub">O método mais eficiente para treinar combat skills de nível médio ao alto</div></div>
+
+  <div class="sec">
+    <div class="sec-t">Por que montar um dojo?</div>
+    <div class="info">Após Toughness 40 e Ataque 20+, lutar no mundo real começa a ficar ineficiente. Inimigos fracos = SOL negativo = XP mínimo. Um dojo controlado com prisioneiro de alto nível = XP máximo constante, sem risco de morte acidental.</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">Estrutura básica do dojo</div>
+    <ul class="chk">
+      <li>1 edifício fechado (Stormhouse é ótimo) longe o suficiente da base principal para não atrair NPCs</li>
+      <li>1–2 gaiolas dentro para prender o prisioneiro entre rounds</li>
+      <li>1 cama para o treinando recuperar HP rapidamente entre rounds (8x de cura)</li>
+      <li>1 barril de comida para manter fome sob controle durante treinos longos</li>
+      <li>1 médico em modo Passivo na sala — cura todos depois que os inimigos saírem</li>
+      <li>Coloque uma cama na frente da porta para bloquear aliados de entrar durante o treino (não precisa estar completa)</li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">Os melhores prisioneiros de treinamento</div>
+    <div class="cards">
+      <div class="card"><div class="badge gold">Iniciante (Ataque 10–30)</div><h3>Dust Bandits / Hungry Bandits</h3><p>Fáceis de capturar, stats baixas o suficiente para iniciantes sobrevivirem. Bons para treinar Toughness e primeiros níveis de Ataque.</p></div>
+      <div class="card"><div class="badge green">Intermediário (Ataque 30–60)</div><h3>High Paladins / Shek Berserkers</h3><p>Stats na faixa 40–60. Não comem nem escravizam. Paladins têm armadura ruim, Berserkers são mais rápidos. Excelentes para dojo médio.</p></div>
+      <div class="card"><div class="badge red">Avançado (Ataque 60+)</div><h3>Kral's Chosen / King Gorillo</h3><p>Kral's Chosen: humano forte, não come. King Gorillo: 98–101 em tudo, bate rápido mas raramente fatal. O melhor alvo para 100 em combat skills. Precisa de gaiola especial — ele é grande.</p></div>
+      <div class="card"><div class="badge purple">Especial</div><h3>Armor King (NPC)</h3><p>95 Toughness. Quase impossível de KO'ar. Perfeito para treino contínuo de alto nível. Nocauteia, coloca na gaiola. Recrutas fracos treinam contra ele.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">Protocolo de treino no dojo — passo a passo</div>
+    <div class="tl">
+      <div class="tl-i">
+        <div class="tl-tag">Preparação</div>
+        <div class="tl-t">Configure o equipamento certo</div>
+        <div class="tl-b">Treinando: armadura com penalidade máxima da skill alvo. Arma de qualidade Rusted Junk (Katana para Dex, Wakizashi para Dex+AM, Horse Chopper para Força). Prisioneiro: armadura pesada + arma fraca (Iron Club) — não queremos que ele te mate, só que machuque.</div>
+      </div>
+      <div class="tl-i">
+        <div class="tl-tag">Treino de Toughness</div>
+        <div class="tl-t">Fase desarmada</div>
+        <div class="tl-b">Treinando sem armas (Esquiva + Toughness treinam juntas). Prisioneiro com pernas cortadas numa cama — libere sem pegar. Médico na sala em Passivo. Quando KO, levante de "playing dead" ativamente em vez de descansar — isso dá bônus enorme de XP de Toughness.</div>
+      </div>
+      <div class="tl-i">
+        <div class="tl-tag">Treino de Ataque/Dex</div>
+        <div class="tl-t">Fase armada</div>
+        <div class="tl-b">Treinando com Rusted Junk Katana. Prisioneiro com arma também (não muito forte). Com Toughness já alta, você aguenta mais pancadas = mais hits = mais Dex XP. Monitore: não queremos que o prisioneiro suba muito rápido em Ataque.</div>
+      </div>
+      <div class="tl-i">
+        <div class="tl-tag">Rotação</div>
+        <div class="tl-t">Heal e reinicie</div>
+        <div class="tl-b">Quando alguém cair, médico cura todos. Prisioneiro volta para gaiola. Treinado descansa na cama. Quando ambos estiverem curados, reinicie o round. Acelere o tempo durante treino, pause quando alguém cair para avaliar a situação.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="warn">Nunca treine Defesa Corpo a Corpo ANTES de Ataque estar em 50+. E nunca deixe o prisioneiro praticar Artes Marciais sem arma — AM 50+ começa a dar Flying Kicks que matam instantaneamente personagens com Toughness baixa.</div>
+
+  <div class="sec">
+    <div class="sec-t">Expectativa de resultados com dojo otimizado</div>
+    <div class="cards">
+      <div class="card"><div class="badge green">Dias 5–10 de dojo</div><h3>Toughness 0 → 50</h3><p>Possível em poucos dias de jogo com método Fogman ou dojo intensivo com bom prisioneiro.</p></div>
+      <div class="card"><div class="badge gold">Dias 10–20 de dojo</div><h3>Ataque 0 → 50</h3><p>Com prisioneiro de nível adequado e penalidades de armadura corretas.</p></div>
+      <div class="card"><div class="badge red">Dias 20–40</div><h3>Ataque 50 → 70</h3><p>Retorno decrescente. King Gorillo + Kral's Chosen mantêm o SOL positivo nessa faixa difícil.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ALVOS -->
+<div class="phase" id="phase-inimigos">
+  <div class="ph"><div class="tag">Referência</div><h2>Melhores Alvos por Fase</h2><div class="sub">Quem lutar, onde encontrar, e qual skill focar em cada inimigo</div></div>
+
+  <div class="sec">
+    <div class="sec-t">Progressão de inimigos recomendada</div>
+    <div class="tl">
+      <div class="tl-i">
+        <div class="tl-tag">Skills 1–20 — Iniciante absoluto</div>
+        <div class="tl-t">Goats + Hungry Bandits + Starving Bandits</div>
+        <div class="tl-b">Cabras são surpreendentemente boas para treino inicial. Starving Bandits em Skinner's Roam: não capturam, não escravizam. Perfeitos para Toughness segura. Rebel Farmers e Vagrants na Great Desert: fáceis de derrotar, bom loot básico.</div>
+      </div>
+      <div class="tl-i">
+        <div class="tl-tag">Skills 20–40 — Early-mid</div>
+        <div class="tl-t">Dust Bandits + Baby Crabs + Fogmen</div>
+        <div class="tl-b">Baby Crabs em Howler's Maze: XP baseado em 35 de defesa mas fáceis de matar. Bônus 1.66x de ser cercado. Fogmen: excelentes para Toughness com o método do poste. Dust Bandits perto de cidades: treino + loot.</div>
+      </div>
+      <div class="tl-i">
+        <div class="tl-tag">Skills 40–60 — Mid game</div>
+        <div class="tl-t">Black Gorillas + High Paladins + Shek Berserkers</div>
+        <div class="tl-b">Black Gorillas: alta defesa, batem rápido mas não fatal. Excelentes para subir skills de 40 para 60 rapidamente. Shek Berserkers e Kral's Chosen: não capturam, stats 40–70. Perfeitos para dojo.</div>
+      </div>
+      <div class="tl-i">
+        <div class="tl-tag">Skills 60–100 — Late game</div>
+        <div class="tl-t">King Gorillo + Kral's Chosen + Garras de UC/HN</div>
+        <div class="tl-b">King Gorillo: 98–101 em tudo, bate rápido mas raramente fatal para Toughness 60+. O MELHOR alvo para qualquer skill de combate acima de 60. Guarde um no dojo. Tenha braços robóticos reserva — ele arranca membros.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">Locais de treino no mundo</div>
+    <div class="cards">
+      <div class="card"><div class="badge green">Skinner's Roam</div><h3>Starving Bandits</h3><p>Não capturam nem escravizam. Grupos grandes = bônus de ser cercado. Melhor spot early para Toughness segura.</p></div>
+      <div class="card"><div class="badge blue">Howler's Maze</div><h3>Baby Crabs</h3><p>XP como 35 de defesa, stats reais baixas. Dezenas deles = bônus de cerco máximo. Melhor spot para AM 30–60.</p></div>
+      <div class="card"><div class="badge gold">Border Zone</div><h3>Kral's Chosen</h3><p>Stats 50–70. Não capturam. Grupos médios. Ótimo para squad de nível médio treinando em conjunto.</p></div>
+      <div class="card"><div class="badge red">Mongrel (Fog Islands)</div><h3>Fogmen</h3><p>Excelentes para Toughness. Guardas Shinobi ajudam se a situação sair do controle. Poste de prisioneiro perto = método rápido.</p></div>
+      <div class="card"><div class="badge purple">Gut / Shrieking Forest</div><h3>Cortes constantes</h3><p>Zonas com inimigos contínuos. Ótimo para treinar Robotics (reparar Skeletons) continuamente.</p></div>
+      <div class="card"><div class="badge teal">Bast</div><h3>HN vs UC (PvP)</h3><p>Patrulhas HN e UC se atacam constantemente. Lute do lado dos vencedores, saquie os perdedores. Treino + renda simultâneos.</p></div>
+    </div>
+  </div>
+
+  <div class="tip">Dica de ouro para qualquer fase: use armaduras com penalidade máxima da skill que quer treinar. Isso reduz seu "nível efetivo" para SOL, fazendo qualquer inimigo parecer mais forte — mais XP por hit.</div>
+</div>
+
+</div>
+
+<script>
+function sp(id,idx){
+  document.querySelectorAll('.phase').forEach(p=>p.classList.remove('active'));
+  document.getElementById('phase-'+id).classList.add('active');
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+  window.scrollTo(0,0);
+}
+function tog(hd){
+  const bd=hd.nextElementSibling;
+  const arr=hd.querySelector('.arr');
+  const open=bd.classList.toggle('open');
+  arr.style.transform=open?'rotate(180deg)':'';
+}
+</script>
+</body>
+</html>
